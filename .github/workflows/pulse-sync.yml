@@ -209,5 +209,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           echo "pulse-sync: $(date -u '+%Y-%m-%d %H:%M UTC')" > .pulse-keepalive
           git add .pulse-keepalive
-          git diff --staged --quiet || git commit -m "chore: pulse keepalive $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git diff --staged --quiet || git commit -m "chore: pulse keepalive [skip netlify] $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push

@@ -3,8 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Academy | Research Junction</title>
-    <meta name="description" content="A structured 3-month transition from passive consumer to active producer of medical literature. $30/mo.">
+    <!-- SEO -->
+    <link rel="canonical" href="https://researchjunction.org/academy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Research Junction Institute">
+    <meta property="og:title" content="The Academy: Research Training for Health Students | Research Junction Institute">
+    <meta property="og:description" content="A structured programme that takes medical, nursing and pharmacy students from no research experience to a submission-ready manuscript. Start free.">
+    <meta property="og:url" content="https://researchjunction.org/academy.html">
+    <meta property="og:image" content="https://researchjunction.org/research.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"The Academy","description":"A structured programme that takes medical, nursing and pharmacy students from no research experience to a submission-ready manuscript. Start free.","url":"https://researchjunction.org/academy.html","provider":{"@type":"EducationalOrganization","name":"Research Junction Institute","sameAs":"https://researchjunction.org/"}}</script>
+    <!-- /SEO -->
+        <title>The Academy: Research Training for Health Students | Research Junction Institute</title>
+    <meta name="description" content="A structured programme that takes medical, nursing and pharmacy students from no research experience to a submission-ready manuscript. Start free.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -47,9 +59,9 @@
 <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
-            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+            <a href="/" class="flex items-center gap-3 cursor-pointer">
                 <div class="w-10 h-10 rounded-full border-2 border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] overflow-hidden shrink-0">
-                    <img src="logo.png" class="w-6 h-6 object-contain">
+                    <img src="logo.png" alt="Research Junction Institute" class="w-6 h-6 object-contain">
                 </div>
                 <div class="flex flex-col">
                     <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
@@ -58,7 +70,7 @@
             </a>
 
             <div class="hidden md:flex space-x-8 items-center text-sm">
-                <a href="index.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
+                <a href="/" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
                 <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
                 <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
@@ -66,6 +78,7 @@
             </div>
 
             <div class="hidden md:flex">
+                <a href="https://portal.siewaves.com/login/signup.php" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
                 <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
             </div>
 
@@ -79,11 +92,12 @@
 
     <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full">
         <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-sm">
-            <a href="index.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
+            <a href="/" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
             <a href="about.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
+            <a href="https://portal.siewaves.com/login/signup.php" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
         </div>
     </div>
@@ -195,11 +209,9 @@
         </div>
 
         <div class="mt-20 text-center">
-            <button onclick="document.getElementById('agreementModal').classList.remove('hidden')"
-                    class="bg-blue-600 text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-black transition-all shadow-xl shadow-blue-900/20">
-                Enroll in the Academy ($30/mo)
-            </button>
-            <p class="text-gray-400 text-xs mt-6 uppercase tracking-widest font-bold">Limited Cohort Slots Available</p>
+            <a href="https://portal.siewaves.com/login/signup.php" class="inline-block bg-blue-600 text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-black transition-all shadow-xl shadow-blue-900/20">Create your free account to join</a>
+            <p class="text-gray-500 text-sm mt-6 max-w-xl mx-auto">Enrolment, plans and student discounts are all in the Research Junction portal. Create your account first, then choose The Academy.</p>
+            <p class="text-gray-400 text-xs mt-6 uppercase tracking-widest font-bold">Already a member? <a href="https://portal.siewaves.com/login/index.php" class="text-blue-600 hover:underline">Sign in to the portal</a></p>
         </div>
     </section>
 
@@ -212,7 +224,7 @@
             <div class="lg:col-span-1">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 rounded-full border border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] shrink-0 overflow-hidden">
-                        <img src="logo.png" class="w-5 h-5 object-contain">
+                        <img src="logo.png" alt="Research Junction Institute" class="w-5 h-5 object-contain">
                     </div>
                     <span class="font-bold text-lg tracking-tight">Research Junction</span>
                 </div>
@@ -229,7 +241,7 @@
             <div>
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Organisation</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
-                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="/" class="hover:text-white transition">Home</a></li>
                     <li><a href="about.html" class="hover:text-white transition">About</a></li>
                     <li><a href="programmes_page.html" class="hover:text-white transition">Programmes</a></li>
                     <li><a href="partnership_page.html" class="hover:text-white transition">Partners</a></li>
@@ -273,160 +285,6 @@
     </div>
 </footer>
 
-
-<!-- AGREEMENT MODAL -->
-<div id="agreementModal" class="fixed inset-0 z-[100] bg-slate-900/90 backdrop-blur-sm flex items-center justify-center hidden p-4">
-    <div class="bg-white rounded-[40px] w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        <div class="p-8 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-            <h3 class="text-xl font-bold">Ethical Attestation &amp; Rules</h3>
-            <button onclick="document.getElementById('agreementModal').classList.add('hidden')" class="text-gray-400 hover:text-black">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-        </div>
-        <div class="p-8 overflow-y-auto">
-            <p class="text-sm text-gray-500 mb-6">Please read and accept the Community Guidelines before moving to the payment portal.</p>
-            <div class="space-y-6">
-                <label class="flex gap-4 cursor-pointer group">
-                    <input type="checkbox" class="agreement-check w-5 h-5 mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                    <span class="text-sm text-gray-600 leading-relaxed group-hover:text-black transition">
-                        <b>AI Prohibition:</b> I understand that generative AI for drafting research manuscripts is strictly prohibited. Usage leads to permanent removal from authorship lists.
-                    </span>
-                </label>
-                <label class="flex gap-4 cursor-pointer group">
-                    <input type="checkbox" class="agreement-check w-5 h-5 mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                    <span class="text-sm text-gray-600 leading-relaxed group-hover:text-black transition">
-                        <b>Integrity &amp; Verification:</b> I agree to maintain a similarity index below 10% and verify every reference via PubMed.
-                    </span>
-                </label>
-                <label class="flex gap-4 cursor-pointer group">
-                    <input type="checkbox" class="agreement-check w-5 h-5 mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                    <span class="text-sm text-gray-600 leading-relaxed group-hover:text-black transition">
-                        <b>The Thick Skin Rule:</b> I am prepared for repeated revisions and understand the "Map vs. Miles" philosophy.
-                    </span>
-                </label>
-                <label class="flex gap-4 cursor-pointer group">
-                    <input type="checkbox" class="agreement-check w-5 h-5 mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                    <span class="text-sm text-gray-600 leading-relaxed group-hover:text-black transition">
-                        <b>No-Refund Policy:</b> I acknowledge that all subscription fees and course payments are final and non-refundable.
-                    </span>
-                </label>
-            </div>
-        </div>
-        <div class="p-8 bg-gray-50 border-t border-gray-100">
-            <button onclick="proceedToAcademyCheckout()"
-                    class="w-full bg-blue-600 text-white py-5 rounded-full font-bold hover:bg-black transition-all">
-                Agree &amp; Proceed to Checkout
-            </button>
-            <div class="text-center mt-4">
-                <a href="https://billing.stripe.com/p/login/dRm4gsbiB4q76sf5rp8N200"
-                   target="_blank" rel="noopener noreferrer"
-                   class="text-sm text-gray-400 hover:text-blue-600 transition">
-                    Already subscribed? Manage subscription / update payment method →
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-function proceedToAcademyCheckout() {
-    const checks = document.querySelectorAll('.agreement-check');
-    const allChecked = Array.from(checks).every(c => c.checked);
-    if (!allChecked) {
-        alert('Please agree to all terms before proceeding.');
-        return;
-    }
-    // Redirect behavior (including the session_id) is configured on the
-    // Payment Link itself in the Stripe Dashboard under "After payment" —
-    // do not override success_url/cancel_url here, or it will replace that
-    // configuration and the session_id will be lost.
-    window.location.href = 'https://buy.stripe.com/dRm4gsbiB4q76sf5rp8N200';
-}
-
-// ── Trigger invitation email after payment ──────────────────────
-(function() {
-    const params = new URLSearchParams(window.location.search);
-    const sessionId = params.get('session_id');
-
-    if (params.get('paid') === 'true' && sessionId) {
-        window.history.replaceState({}, '', '/academy.html');
-
-        // Avoid re-sending if this exact session was already processed
-        // (e.g. user refreshes the page after landing here).
-        const alreadySent = sessionStorage.getItem('academyInviteSent_' + sessionId);
-        if (alreadySent) {
-            showAcademyConfirmation();
-            return;
-        }
-
-        showAcademyConfirmation(true); // show loading state while we send
-
-        fetch('/.netlify/functions/send-academy-invite', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ sessionId })
-        })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    sessionStorage.setItem('academyInviteSent_' + sessionId, 'true');
-                    showAcademyConfirmation(false, data.email);
-                } else {
-                    showAcademyConfirmation(false, null, data.error);
-                }
-            })
-            .catch(err => showAcademyConfirmation(false, null, err.message));
-    }
-})();
-
-function showAcademyConfirmation(loading, email, errorMsg) {
-    const container = document.getElementById('academyFormContainer');
-    if (!container) return;
-    container.classList.remove('hidden');
-    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    const body = document.getElementById('academyConfirmationBody');
-    if (!body) return;
-
-    if (loading) {
-        body.innerHTML = `
-            <div class="text-center py-12">
-                <i class="fas fa-circle-notch fa-spin text-4xl text-blue-600 mb-6"></i>
-                <p class="text-slate-500">Confirming your payment and sending your classroom invitation…</p>
-            </div>`;
-    } else if (errorMsg) {
-        body.innerHTML = `
-            <div class="text-center py-12">
-                <i class="fas fa-triangle-exclamation text-4xl text-amber-500 mb-6"></i>
-                <p class="text-slate-700 font-medium mb-2">We couldn't send your invitation automatically.</p>
-                <p class="text-slate-500 text-sm">Please contact us at <a href="mailto:help@researchjunction.org" class="text-blue-600 underline">help@researchjunction.org</a> with your payment confirmation and we'll get you set up right away.</p>
-            </div>`;
-    } else {
-        body.innerHTML = `
-            <div class="text-center py-12">
-                <i class="fas fa-circle-check text-4xl text-green-600 mb-6"></i>
-                <p class="text-slate-700 font-medium mb-2">You're in! 🎉</p>
-                <p class="text-slate-500 text-sm">We've sent your classroom invitation to <b>${email || 'your email'}</b>. Check your inbox (and spam folder, just in case) for a link to join.</p>
-            </div>`;
-    }
-}
-</script>
-
-<!-- Academy payment confirmation — hidden until payment completes -->
-<div id="academyFormContainer" class="hidden fixed inset-0 z-50 bg-white overflow-y-auto flex flex-col items-center py-16 px-4">
-    <div class="max-w-2xl w-full">
-        <div class="text-center mb-8">
-            <div class="text-3xl font-bold text-slate-900 mb-2">Welcome to The Academy!</div>
-            <p class="text-slate-500">Here's what happens next.</p>
-        </div>
-        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
-            <div id="academyConfirmationBody"></div>
-        </div>
-        <div class="text-center mt-6">
-            <button onclick="document.getElementById('academyFormContainer').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-sm underline">Close and return to page</button>
-        </div>
-    </div>
-</div>
 
 </body>
 </html>
