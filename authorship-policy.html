@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorship & Research Integrity Policy | Research Junction Institute</title>
+    <meta name="description" content="Research Junction Institute's policy on authorship attribution, ICMJE criteria, academic integrity, and plagiarism.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0D1425',
+                            green: '#2F6BE8',
+                            forest: '#154982',
+                            orange: '#72AEF4',
+                            cream: '#F4F6F7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F4F6F7; color: #0D1425; }
+        .legal-prose h2 { font-size: 1.125rem; font-weight: 700; color: #0D1425; margin-top: 2rem; margin-bottom: 0.5rem; }
+        .legal-prose h3 { font-size: 0.95rem; font-weight: 600; color: #154982; margin-top: 1.25rem; margin-bottom: 0.25rem; }
+        .legal-prose p { font-size: 0.9375rem; line-height: 1.75; color: #374151; margin-bottom: 0.75rem; }
+        .legal-prose ol { list-style: none; padding: 0; }
+        .legal-prose li { font-size: 0.9375rem; line-height: 1.75; color: #374151; margin-bottom: 0.5rem; padding-left: 0; }
+        .toc-link { display: block; padding: 0.35rem 0; font-size: 0.875rem; color: #374151; border-left: 2px solid #e5e7eb; padding-left: 0.75rem; transition: all 0.2s; text-decoration: none; }
+        .toc-link:hover { border-left-color: #2F6BE8; color: #2F6BE8; }
+        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(13,20,37,0.1); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen pt-20">
+
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-full border-2 border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] overflow-hidden shrink-0">
+                    <img src="logo.png" class="w-6 h-6 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
+                </div>
+            </a>
+            <div class="hidden md:flex space-x-8 items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
+                <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
+                <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
+                <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
+            </div>
+            <div class="hidden md:flex">
+                <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
+            </div>
+            <div class="md:hidden flex items-center">
+                <button class="text-[#0D1425] hover:text-[#2F6BE8] focus:outline-none p-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full">
+        <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-sm">
+            <a href="index.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
+            <a href="about.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
+            <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
+            <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
+            <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
+            <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow">
+    <!-- Hero -->
+    <section class="bg-[#0D1425] text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-[#72AEF4] text-xs font-bold uppercase tracking-widest mb-3">Research Junction Institute</p>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="font-family:'Montserrat',sans-serif;">Authorship & Research Integrity Policy</h1>
+            <p class="text-gray-300 text-sm">Effective from launch. Applies to all members and research participants.</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex gap-10 items-start">
+
+            <!-- Table of Contents (sticky sidebar) -->
+            <aside class="hidden lg:block w-64 shrink-0 sticky top-24">
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#2F6BE8] mb-4">On this page</p>
+                    <nav class="space-y-0.5">
+                        <a href="#purpose" class="toc-link">1. Purpose</a>
+<a href="#icmje" class="toc-link">2. ICMJE Criteria</a>
+<a href="#eligibility" class="toc-link">3. Eligibility</a>
+<a href="#order" class="toc-link">4. Author Order</a>
+<a href="#corresponding" class="toc-link">5. Corresponding Author</a>
+<a href="#acknowledgments" class="toc-link">6. Acknowledgments</a>
+<a href="#disputes" class="toc-link">7. Disputes</a>
+<a href="#ai" class="toc-link">8. AI & Integrity</a>
+<a href="#enforcement" class="toc-link">9. Enforcement</a>
+<a href="#contact" class="toc-link">10. Contact</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main content -->
+            <div class="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm p-8 md:p-10 legal-prose">
+                
+<h2 id="purpose">1. Purpose</h2>
+<p>Research Junction Institute is committed to the highest standards of research integrity and transparency in academic publication. This Authorship and Research Integrity Policy establishes the criteria, process, and standards governing the attribution of authorship on all manuscripts developed, coordinated, or submitted through Institute programs, and sets out the Institute's expectations with respect to research integrity, academic honesty, and ethical conduct in all research activities.</p>
+<p>This Policy applies to all Members, mentors, Lead Investigators, Methodology Experts, and other participants involved in any research project coordinated by the Institute.</p>
+
+<h2 id="icmje">2. ICMJE Authorship Criteria</h2>
+<p>The Institute adopts the authorship criteria established by the International Committee of Medical Journal Editors (ICMJE). To qualify for authorship credit on an Institute-coordinated manuscript, an individual must satisfy <strong>all four</strong> of the following criteria:</p>
+<p><strong>(a)</strong> Substantial contributions to the conception or design of the work; or the acquisition, analysis, or interpretation of data for the work;</p>
+<p><strong>(b)</strong> Drafting the work or revising it critically for important intellectual content;</p>
+<p><strong>(c)</strong> Final approval of the version to be published; and</p>
+<p><strong>(d)</strong> Agreement to be accountable for all aspects of the work, including appropriate investigation and resolution of questions related to the accuracy or integrity of any part of the work.</p>
+<p>Individuals who contribute to a project but do not satisfy all four criteria may be recognized in the Acknowledgments section of the manuscript but shall not be listed as authors.</p>
+
+<h2 id="eligibility">3. Eligibility and Merit-Based Award</h2>
+<p>Authorship at Research Junction Institute is awarded solely on merit, in strict accordance with the ICMJE criteria set out in Section 2. No individual may acquire authorship credit by reason of:</p>
+<p>(a) payment of membership fees or any other financial contribution to the Institute;</p>
+<p>(b) seniority, title, or institutional affiliation alone;</p>
+<p>(c) honorary recognition or collegial gesture;</p>
+<p>(d) administrative or managerial role unaccompanied by substantive intellectual contribution; or</p>
+<p>(e) any arrangement inconsistent with the ICMJE criteria.</p>
+<p>Conversely, no individual who has made a substantive intellectual contribution meeting the ICMJE criteria may be excluded from authorship without that individual's informed consent. Any allegation of inappropriate exclusion from authorship may be raised under Section 7 of this Policy.</p>
+
+<h2 id="order">4. Author Order</h2>
+<p>The order in which authors are listed on a manuscript reflects each author's relative contribution to the work and is determined by the Lead Investigator in consultation with the project team, having regard to the level and nature of each author's contribution.</p>
+<p>The Institute recognizes that conventions for author order vary across disciplines. Lead Investigators will apply the convention appropriate to the target journal and discipline, and will communicate the proposed author order to all listed authors for review prior to manuscript submission.</p>
+
+<h2 id="corresponding">5. Corresponding Author</h2>
+<p>The corresponding author is the individual responsible for ongoing communication with the journal's editorial office, from submission through peer review, revision, and post-publication correspondence. The corresponding author is typically, though not invariably, the Lead Investigator or a Senior Mentor.</p>
+<p>The corresponding author must ensure that all listed authors have reviewed and approved the final manuscript and have consented to submission. The corresponding author also undertakes responsibility for ensuring that Institute acknowledgment requirements are met in accordance with Section 6.</p>
+
+<h2 id="acknowledgments">6. Institute Acknowledgment Requirements</h2>
+<p>Every manuscript submitted through, or with the support of, Institute programs must include a formal acknowledgment of Research Junction Institute's role in the project. The acknowledgment must be included in the Acknowledgments section of the manuscript and must:</p>
+<p>(a) identify Research Junction Institute by its full name;</p>
+<p>(b) acknowledge the Institute's role in coordinating the research project or supporting the research team; and</p>
+<p>(c) be consistent with the acknowledgment guidelines of the target journal.</p>
+<p>The following is an example of an appropriate acknowledgment statement: <em>"The authors acknowledge Research Junction Institute for coordinating the research team and supporting the development of this manuscript."</em></p>
+<p>The Lead Investigator and corresponding author are jointly responsible for ensuring compliance with this requirement prior to submission.</p>
+
+<h2 id="disputes">7. Authorship Disputes</h2>
+<p>The Institute takes authorship disputes seriously and encourages prompt, good-faith resolution.</p>
+<p><strong>Step 1 — Direct Discussion.</strong> In the first instance, Members involved in a dispute regarding authorship attribution or exclusion are encouraged to raise the matter directly and professionally within the project team.</p>
+<p><strong>Step 2 — Institute Mediation.</strong> Where direct discussion does not resolve the dispute, any affected Member may request Institute mediation by submitting a written account of the dispute to help@researchjunction.org. The Institute will review submissions from all relevant parties and facilitate a structured resolution process.</p>
+<p><strong>Step 3 — Determination.</strong> Where mediation does not produce a resolution, the Institute reserves the right to make a final determination regarding authorship attribution, having regard to the ICMJE criteria and the evidence submitted by the parties.</p>
+<p>Members are reminded that authorship determinations under this Policy are final subject only to applicable law, and that participation in an authorship dispute process does not suspend a Member's obligations under these Terms and the applicable Policies.</p>
+
+<h2 id="ai">8. Artificial Intelligence, Academic Integrity, and Plagiarism</h2>
+<p><strong>AI-Generated Content.</strong> The Institute discourages the use of artificial intelligence language tools to generate substantive manuscript content presented as a Member's own intellectual contribution. Members may use AI tools for limited, assistive purposes — such as grammar checking or reference formatting — provided the core intellectual content, analysis, and argumentation of the manuscript represents the Member's genuine effort.</p>
+<p>Manuscripts submitted for Institute review that are found to contain excessive AI-generated content will be returned to the responsible Member for correction within a reasonable period. Where the deficiency is not corrected, the Institute may remove that Member's contribution from the project and revoke authorship eligibility in accordance with Section 9.</p>
+<p><strong>Plagiarism.</strong> All manuscript content must be original. Direct copying, paraphrasing without attribution, and recycling of previously published material without proper citation are forms of plagiarism and constitute a serious breach of this Policy and the Institute's Terms and Conditions. The Institute may use plagiarism-detection tools to review manuscript content at any stage of the publication process.</p>
+<p><strong>Data Integrity.</strong> All data collected, extracted, or analyzed in connection with Institute projects must be reported accurately and completely. Fabrication, falsification, selective reporting, and manipulation of data are strictly prohibited and constitute grounds for immediate removal from all Institute projects and termination of membership.</p>
+
+<h2 id="enforcement">9. Enforcement and Consequences</h2>
+<p>Where the Institute determines, following a review conducted under its reasonable judgment, that a Member has violated this Policy, it may take any one or more of the following actions, depending on the nature and severity of the violation:</p>
+<p>(a) issuance of a formal written warning;</p>
+<p>(b) requirement to correct or resubmit work within a specified period;</p>
+<p>(c) temporary suspension from one or more Institute programs;</p>
+<p>(d) removal of the Member's contribution from one or more research projects;</p>
+<p>(e) revocation of authorship eligibility on affected manuscripts;</p>
+<p>(f) permanent termination of membership; and/or</p>
+<p>(g) notification to the target journal's editorial office, where required by applicable publication ethics standards.</p>
+<p>The Institute will generally afford a Member the opportunity to respond before a final determination is made, except where the violation is sufficiently serious to warrant immediate action.</p>
+
+<h2 id="contact">10. Contact</h2>
+<p>Questions or concerns regarding this Policy, requests for authorship dispute mediation, or reports of suspected integrity violations should be directed to:</p>
+<p><strong>Research Junction Institute</strong><br>Email: <a href="mailto:help@researchjunction.org" class="text-[#2F6BE8] hover:underline">help@researchjunction.org</a></p>
+<p>This Policy is to be read together with the Institute's Terms and Conditions, Privacy Policy, and Code of Conduct.</p>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-[#0D1425] text-white pt-20 pb-10 mt-auto border-t-4 border-[#2F6BE8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-full border border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] shrink-0 overflow-hidden">
+                        <img src="logo.png" class="w-5 h-5 object-contain">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Research Junction</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Research Junction Institute is a registered non-profit advancing research education and scientific collaboration for medical, nursing, and pharmacy students worldwide.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/company/research-junction-institute/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://www.facebook.com/share/1BkLDnuVHQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="https://www.instagram.com/research.junction/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://www.youtube.com/channel/UC9V67fNX-YnRr7fhpF_4lWA" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-youtube text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Organisation</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Programmes</a></li>
+                    <li><a href="partnership_page.html" class="hover:text-white transition">Partners</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Contact</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="mailto:help@researchjunction.org" class="hover:text-white transition"><i class="fas fa-envelope w-5"></i> help@researchjunction.org</a></li>
+                    <li><a href="https://researchjunction.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition"><i class="fas fa-globe w-5"></i> researchjunction.org</a></li>
+                    <li><span class="text-gray-500"><i class="fas fa-map-marker-alt w-5"></i> Columbus, Ohio, USA</span></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Legal</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+                    <li><a href="authorship-policy.html" class="hover:text-white transition">Authorship Policy</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">FAQ</a></li>
+                    <li><span class="text-[#2F6BE8] font-medium mt-2 block">Registered Non-Profit</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/10 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <span class="text-gray-500 text-xs">
+                &copy; 2026 Research Junction Institute. Registered Non-Profit.
+            </span>
+            <span class="text-[#2F6BE8] font-serif italic text-sm">
+                Collaborative Science. Global Impact.
+            </span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

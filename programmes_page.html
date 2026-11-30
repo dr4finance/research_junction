@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Programmes | Research Junction Institute</title>
+    
+    <!-- Google Fonts: Inter and Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS with Custom Brand Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            baseNavy: 'rgb(13, 20, 37)',       // #0D1425
+                            offWhite: 'rgb(244, 246, 247)',    // #F4F6F7
+                            primaryBlue: 'rgb(21, 73, 130)',   // #154982
+                            deepAccent: 'rgb(6, 27, 76)',      // #061B4C
+                            iceBlue: 'rgb(114, 174, 244)',     // #72AEF4
+                            vibrantAccent: 'rgb(47, 107, 232)' // #2F6BE8
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: rgb(244, 246, 247); /* Off-White Surface */
+            color: rgb(13, 20, 37); /* Base Navy */
+            overflow-x: hidden;
+        }
+
+        /* Nav Glassmorphism (carried over for context) */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(13, 20, 37, 0.1);
+        }
+
+        /* Infinite Marquee Animation */
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            padding: 2rem 0;
+            background-color: rgb(244, 246, 247);
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 35s linear infinite;
+        }
+
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Custom Visual Roadmap Line */
+        .roadmap-line::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            bottom: 0;
+            left: 0;
+            width: 2px;
+            background-color: rgb(21, 73, 130); /* Primary Blue */
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="pt-20 flex flex-col min-h-screen">
+
+    <!-- COMPONENT: Global Navigation -->
+    <!-- Global Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-full border-2 border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] overflow-hidden shrink-0">
+                    <img src="logo.png" class="w-6 h-6 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex space-x-8 items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
+                <a href="programmes_page.html" class="text-[#2F6BE8] font-semibold hover:text-[#2F6BE8] transition">Programmes</a>
+                <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
+                <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button class="text-[#0D1425] hover:text-[#2F6BE8] focus:outline-none p-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full">
+        <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-sm">
+            <a href="index.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
+            <a href="about.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
+            <a href="programmes_page.html" class="text-[#2F6BE8] bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
+            <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
+            <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
+            <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Main Content Area: PROGRAMMES PAGE -->
+    <main class="flex-grow bg-brand-offWhite">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: Hero & Page Intro               -->
+        <!-- ========================================== -->
+        <section class="pt-24 pb-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <h1 class="font-montserrat font-bold text-5xl md:text-[96px] md:leading-[96px] text-brand-baseNavy mb-12">
+                    Our Programmes
+                </h1>
+                
+                <div class="bg-white p-8 md:p-10 rounded-xl shadow-sm max-w-4xl border border-gray-100">
+                    <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy">
+                        Research Junction is a subsidised non-profit programme. The fees below represent a fraction of the real cost—the rest is covered by the organisation and our funding partners, so that no medical student is priced out of quality research education.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: Medical Specialties Marquee     -->
+        <!-- ========================================== -->
+        <section class="overflow-hidden">
+            <div class="marquee-container">
+                <div class="marquee-content gap-6 px-3">
+                    <!-- Set 1 -->
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Cardiology</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Global Public Health</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Digital Health</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Oncology</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Neurology</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Evidence Synthesis</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Pediatrics</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Surgery</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue mr-6"><i class="fas fa-arrow-right"></i></div>
+
+                    <!-- Set 2 (Duplicated for seamless loop) -->
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Cardiology</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Global Public Health</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Digital Health</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Oncology</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Neurology</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Evidence Synthesis</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Pediatrics</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                    
+                    <div class="bg-white px-8 py-4 rounded-lg shadow-sm border border-brand-deepAccent flex items-center justify-center min-w-max">
+                        <span class="font-inter font-bold text-[14px] text-brand-primaryBlue">Surgery</span>
+                    </div>
+                    <div class="flex items-center text-brand-primaryBlue"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: Training Tracks                 -->
+        <!-- ========================================== -->
+        <section class="py-16 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-10">
+                    
+                    <!-- Track 1: The Academy -->
+                    <div class="bg-white border-l-[4px] border-brand-deepAccent p-8 md:p-12 shadow-sm rounded-r-xl flex flex-col h-full">
+                        <div class="mb-8">
+                            <h2 class="font-montserrat font-bold text-4xl text-brand-baseNavy mb-4">The Academy</h2>
+                            <h3 class="font-inter font-light text-[24px] leading-[32px] text-brand-baseNavy mb-6">From curious to published—with structure, mentorship, and real work.</h3>
+                            <p class="font-inter font-normal text-[16px] leading-[24px] text-gray-700">
+                                The full research training track. From your first question to a published manuscript—built for medical, nursing, and pharmacy students and early-career researchers who are serious about doing real science. You will be placed into active projects, trained in advanced methodologies, contribute directly to real manuscripts, and earn authorship through genuine scientific work.
+                            </p>
+                        </div>
+
+                        <!-- Visual Vertical Roadmap -->
+                        <div class="mb-12 relative roadmap-line pl-6 py-2">
+                            <div class="relative mb-8">
+                                <div class="absolute w-3 h-3 bg-brand-primaryBlue rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 1</span> Join The Academy</p>
+                            </div>
+                            <div class="relative mb-8">
+                                <div class="absolute w-3 h-3 bg-brand-primaryBlue rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 2</span> Get trained in methodology, literature review, systematic writing, and meta-analysis</p>
+                            </div>
+                            <div class="relative mb-8">
+                                <div class="absolute w-3 h-3 bg-brand-primaryBlue rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 3</span> Contribute to active research projects as you learn</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute w-3 h-3 bg-brand-primaryBlue rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 4</span> Earn authorship and get published</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto pt-8 border-t border-gray-100">
+                            <div class="mb-8">
+                                <div class="font-montserrat font-bold text-4xl text-brand-baseNavy">$30.00 <span class="text-xl font-normal text-gray-500">/ month</span></div>
+                                <p class="font-inter text-sm text-gray-500 mt-2">Covered in part by RJI and our global funders.</p>
+                            </div>
+                            <button class="w-full sm:w-auto bg-brand-primaryBlue text-white font-inter font-bold px-8 py-4 rounded-md transition-colors hover:bg-brand-deepAccent">
+                                 <a href="/academy.html" class="">Join The Academy</a>
+                            </button>
+                           
+                        </div>
+                    </div>
+
+                    <!-- Track 2: The Community -->
+                    <div class="bg-white border-l-[4px] border-brand-deepAccent p-8 md:p-12 shadow-sm rounded-r-xl flex flex-col h-full">
+                        <div class="mb-8">
+                            <h2 class="font-montserrat font-bold text-4xl text-brand-baseNavy mb-4">The Community</h2>
+                            <h3 class="font-inter font-light text-[24px] leading-[32px] text-brand-baseNavy mb-6">Start here. Connect with the network. Find your research path.</h3>
+                            <p class="font-inter font-normal text-[16px] leading-[24px] text-gray-700">
+                                The community access track. Connect with Junction Fellows worldwide, follow active institutional research projects, access our foundational learning repositories, and begin building your digital research identity at your own self-guided pace.
+                            </p>
+                        </div>
+
+                        <!-- Visual Vertical Roadmap -->
+                        <div class="mb-12 relative roadmap-line pl-6 py-2">
+                            <div class="relative mb-8">
+                                <div class="absolute w-3 h-3 border-2 border-brand-primaryBlue bg-white rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 1</span> Join the community</p>
+                            </div>
+                            <div class="relative mb-8">
+                                <div class="absolute w-3 h-3 border-2 border-brand-primaryBlue bg-white rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 2</span> Connect with Junction Fellows worldwide</p>
+                            </div>
+                            <div class="relative mb-8">
+                                <div class="absolute w-3 h-3 border-2 border-brand-primaryBlue bg-white rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 3</span> Contribute to live projects as you expand your skills</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute w-3 h-3 border-2 border-brand-primaryBlue bg-white rounded-full -left-[29px] top-1.5 shadow-[0_0_0_4px_white]"></div>
+                                <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy"><span class="font-bold mr-2 text-brand-primaryBlue">Step 4</span> Earn authorship and get published</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto pt-8 border-t border-gray-100">
+                            <div class="mb-8">
+                                <div class="font-montserrat font-bold text-4xl text-brand-baseNavy">$10.00 <span class="text-xl font-normal text-gray-500">/ month</span></div>
+                                <p class="font-inter text-sm text-gray-500 mt-2">Covered in part by RJI and our global funders.</p>
+                            </div>
+                            <button class="w-full sm:w-auto bg-transparent border border-brand-primaryBlue text-brand-primaryBlue font-inter font-bold px-8 py-4 rounded-md transition-colors hover:bg-brand-iceBlue hover:text-brand-baseNavy hover:border-brand-iceBlue">
+                                 <a href="/community.html" class="">Join The Community</a>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: Partner Institutions Callout    -->
+        <!-- ========================================== -->
+        <section class="pb-24 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="bg-white border-t-[4px] border-brand-vibrantAccent shadow-md rounded-b-xl p-8 md:p-12">
+                    <h2 class="font-montserrat font-bold text-3xl text-brand-baseNavy mb-6">Partner Institution Benefits</h2>
+                    
+                    <p class="font-inter font-normal text-[16px] leading-[24px] text-gray-700 mb-8 max-w-4xl">
+                        Students enrolled at recognized Partner Institutions unlock exclusive collaborative activities designed to elevate their professional portfolios. As an institutional community, students actively engage in:
+                    </p>
+
+                    <div class="grid md:grid-cols-3 gap-8 mb-10">
+                        <div class="flex flex-col">
+                            <div class="w-12 h-12 bg-brand-offWhite text-brand-vibrantAccent rounded-lg flex items-center justify-center mb-4 text-xl">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h4 class="font-inter font-bold text-brand-baseNavy mb-2">Conference Abstract Writing Workshops</h4>
+                            <p class="font-inter text-sm text-gray-600 leading-relaxed">Learn how to compress complex research into highly competitive submissions.</p>
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="w-12 h-12 bg-brand-offWhite text-brand-vibrantAccent rounded-lg flex items-center justify-center mb-4 text-xl">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h4 class="font-inter font-bold text-brand-baseNavy mb-2">Poster Presentations & Showcases</h4>
+                            <p class="font-inter text-sm text-gray-600 leading-relaxed">Design, refine, and present visual data to international panels and peer reviewers.</p>
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="w-12 h-12 bg-brand-offWhite text-brand-vibrantAccent rounded-lg flex items-center justify-center mb-4 text-xl">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h4 class="font-inter font-bold text-brand-baseNavy mb-2">Exclusive Institutional Hackathons</h4>
+                            <p class="font-inter text-sm text-gray-600 leading-relaxed">Participate in dedicated, fast-tracked evidence synthesis cohorts alongside faculty leaders.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="font-inter font-medium text-brand-baseNavy">Partner institution students may qualify for additional fee discounts.</p>
+                        <a href="#partners" class="font-inter font-bold text-brand-vibrantAccent hover:text-brand-baseNavy transition-colors flex items-center gap-2">
+                            Is Your Institution a Partner? <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer (For structural context) -->
+    <!-- COMPONENT: Global Footer -->
+    <!-- Global Footer -->
+<footer class="bg-[#0D1425] text-white pt-20 pb-10 mt-auto border-t-4 border-[#2F6BE8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-full border border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] shrink-0 overflow-hidden">
+                        <img src="logo.png" class="w-5 h-5 object-contain">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Research Junction</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Research Junction Institute is a registered non-profit advancing research education and scientific collaboration for medical, nursing, and pharmacy students worldwide.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/company/research-junction-institute/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://www.facebook.com/Research.Junction1" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="https://www.instagram.com/research.junction/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://www.youtube.com/channel/UC9V67fNX-YnRr7fhpF_4lWA" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-youtube text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Organisation</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Programmes</a></li>
+                    <li><a href="partnership_page.html" class="hover:text-white transition">Partners</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Contact</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="mailto:help@researchjunction.org" class="hover:text-white transition"><i class="fas fa-envelope w-5"></i> help@researchjunction.org</a></li>
+                    <li><a href="https://researchjunction.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition"><i class="fas fa-globe w-5"></i> researchjunction.org</a></li>
+                    <li><span class="text-gray-500"><i class="fas fa-map-marker-alt w-5"></i> Columbus, Ohio, USA</span></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Legal</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+                    <li><a href="authorship-policy.html" class="hover:text-white transition">Authorship Policy</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">FAQ</a></li>
+                    <li><span class="text-[#2F6BE8] font-medium mt-2 block">Registered Non-Profit</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/10 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <span class="text-gray-500 text-xs">
+                &copy; 2026 Research Junction Institute. Registered Non-Profit.
+            </span>
+            <span class="text-[#2F6BE8] font-serif italic text-sm">
+                Collaborative Science. Global Impact.
+            </span>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Research Junction Institute</title>
+
+    <!-- Google Fonts: Inter for UI/Body, Montserrat for Headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS with Custom Brand Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0D1425',     // Base Navy
+                            green: '#2F6BE8',    // Accent Blue 1
+                            forest: '#154982',   // Primary Blue 1
+                            orange: '#72AEF4',   // Accent Blue 2 (light)
+                            cream: '#F4F6F7',    // Surface White
+                            lightGray: '#F4F6F7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Montserrat', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --navy: #0D1425;
+            --green: #2F6BE8;
+            --forest: #154982;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6F7;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Global UI Components */
+        .btn-primary {
+            background-color: var(--green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--green);
+        }
+        .btn-primary:hover {
+            background-color: var(--forest);
+            border-color: var(--forest);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(21, 73, 130, 0.25);
+        }
+
+        /* Nav Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(13, 20, 37, 0.1);
+        }
+
+        /* Live Scholar Stats */
+        .scholar-skeleton {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: sk-shimmer 1.4s infinite;
+        }
+        @keyframes sk-shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+        .stat-count {
+            display: inline-block;
+            animation: stat-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes stat-pop {
+            0%   { opacity:0; transform:scale(0.7); }
+            100% { opacity:1; transform:scale(1); }
+        }
+
+        .scholar-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #10b981;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            padding: 2px 8px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .scholar-live-dot {
+            width: 5px; height: 5px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pdot 2s infinite;
+        }
+        @keyframes pdot { 0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(16,185,129,0.4)} 70%{transform:scale(1);box-shadow:0 0 0 10px rgba(16,185,129,0)} 100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(16,185,129,0)} }
+    </style>
+</head>
+<body class="pt-20 flex flex-col min-h-screen">
+
+    <!-- COMPONENT: Global Navigation -->
+    <!-- COMPONENT: Global Navigation -->
+    <!-- Global Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-full border-2 border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] overflow-hidden shrink-0">
+                    <img src="logo.png" class="w-6 h-6 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex space-x-8 items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
+                <a href="about.html" class="text-[#2F6BE8] font-semibold hover:text-[#2F6BE8] transition">About</a>
+                <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
+                <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
+                <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button class="text-[#0D1425] hover:text-[#2F6BE8] focus:outline-none p-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full">
+        <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-sm">
+            <a href="index.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
+            <a href="about.html" class="text-[#2F6BE8] bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
+            <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
+            <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
+            <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
+            <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+
+        <!-- Mission & Vision Section -->
+        <section class="bg-brand-cream pt-32 pb-24 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="font-montserrat font-bold text-5xl md:text-7xl lg:text-[96px] leading-none text-brand-navy mb-16 text-center">
+                    Our Mission & Vision
+                </h1>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Vision Block -->
+                    <div class="bg-white p-10 md:p-14 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center">
+                        <h2 class="font-montserrat font-bold text-3xl text-brand-navy mb-6">Our Vision</h2>
+                        <p class="font-sans font-light text-2xl text-gray-800 leading-[32px]">
+                            To build a global network where medical, nursing, and pharmacy students have seamless access to high-quality research training, real mentorship, and an inclusive scientific community—democratizing medical evidence synthesis regardless of geography or institutional funding.
+                        </p>
+                    </div>
+                    <!-- Mission Block -->
+                    <div class="bg-white p-10 md:p-14 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center">
+                        <h2 class="font-montserrat font-bold text-3xl text-brand-navy mb-6">Our Mission</h2>
+                        <p class="font-sans font-normal text-base md:text-lg text-gray-700 leading-[24px]">
+                            Research Junction Institute bridges the gap between raw curiosity and published medical science. We equip early-career healthcare professionals with advanced methodologies—such as systematic reviews and meta-analyses—fostering academic collaboration and empowering them to drive evidence-based improvements in global public health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Quote Section -->
+        <section class="bg-brand-forest py-24 md:py-32 px-4 flex items-center justify-center">
+            <div class="max-w-5xl mx-auto text-center">
+                <blockquote class="font-montserrat font-bold italic text-4xl md:text-[48px] text-white leading-tight">
+                    “Because where you train shouldn't determine whether you can do world-class research.”
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="bg-brand-cream py-24 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-montserrat font-bold text-4xl md:text-5xl text-brand-navy text-center mb-16">Our Values</h2>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Community Card -->
+                    <div class="bg-white p-10 md:p-12 rounded-2xl shadow-lg border-t-4 border-t-brand-green hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-brand-green text-4xl mb-6"><i class="fas fa-globe-americas"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl md:text-3xl text-brand-green mb-4 uppercase tracking-wide">Community</h3>
+                        <p class="font-sans text-base text-gray-700 leading-[24px]">
+                            We cultivate a global ecosystem of Junction Fellows—students, clinicians, and mentors—who share knowledge, lower barriers to entry, and lift each other up across borders.
+                        </p>
+                    </div>
+                    <!-- Impact Card -->
+                    <div class="bg-white p-10 md:p-12 rounded-2xl shadow-lg border-t-4 border-t-brand-green hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-brand-green text-4xl mb-6"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl md:text-3xl text-brand-green mb-4 uppercase tracking-wide">Impact</h3>
+                        <p class="font-sans text-base text-gray-700 leading-[24px]">
+                            We focus on measurable research outputs. We do not just teach theory; we actively collaborate with medical students to transform genuine clinical questions into high-yield, peer-reviewed publications.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Founder Story Section -->
+        <section class="bg-brand-cream py-24 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-start">
+
+                    <!-- Left Column: Photo & Scholar -->
+                    <div class="w-full lg:w-2/5 relative">
+                        <!-- Geometric Accent -->
+                        <div class="absolute -top-6 -left-6 w-3/4 h-3/4 bg-brand-green rounded-2xl z-0 opacity-20"></div>
+                        <div class="absolute -bottom-6 -right-6 w-1/2 h-1/2 border-4 border-brand-green rounded-2xl z-0"></div>
+
+                        <!-- Founder Photo -->
+                        <div class="relative z-10 bg-white p-2 rounded-2xl shadow-xl mb-10 overflow-hidden">
+                            <img src="headshot.jpg" alt="Dr. Sandra Bakare" class="w-full h-auto rounded-xl object-cover aspect-[4/5]">
+                        </div>
+
+                        <!-- Scholar Tracking -->
+                        <div class="relative z-10 bg-white p-6 rounded-2xl shadow-md border border-gray-200">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="fas fa-graduation-cap text-brand-green text-2xl"></i>
+                                <h4 class="font-montserrat font-bold text-lg text-brand-navy">Live Academic Footprint
+                                    <span class="scholar-live-badge" id="scholarLiveBadge" style="display:none">
+                                        <span class="scholar-live-dot"></span> Live
+                                    </span>
+                                </h4>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 text-center">
+                                <span class="block text-sm text-gray-500 mb-3 font-sans">Google Scholar Profile</span>
+                                <div class="flex justify-around items-center mb-5">
+                                    <div>
+                                        <span class="block font-bold text-2xl text-brand-navy" id="stat-citations">
+                                            <span class="scholar-skeleton inline-block w-12 h-7 rounded-lg align-middle"></span>
+                                        </span>
+                                        <span class="text-xs text-gray-500 uppercase tracking-wider">Citations</span>
+                                    </div>
+                                    <div class="w-px h-8 bg-gray-300"></div>
+                                    <div>
+                                        <span class="block font-bold text-2xl text-brand-navy" id="stat-hindex">
+                                            <span class="scholar-skeleton inline-block w-10 h-7 rounded-lg align-middle"></span>
+                                        </span>
+                                        <span class="text-xs text-gray-500 uppercase tracking-wider">h-index</span>
+                                    </div>
+                                </div>
+                                <a href="https://scholar.google.com/citations?hl=en&user=XT483uIAAAAJ&view_op=list_works&gmla=AIqSsVtQOum8pQUF-01x5dfEhprTxMBweONVTFchUKLbLd8Zxy_odoL_1vTn2IdJLehOmJWDU2R9MZEnTZ6_UuYz"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="btn-primary w-full text-sm">
+                                    <i class="fas fa-external-link-alt mr-2 text-xs"></i> View Google Scholar Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Narrative -->
+                    <div class="w-full lg:w-3/5 pt-4">
+                        <h3 class="font-montserrat font-bold text-3xl md:text-4xl text-brand-navy leading-tight mb-8">
+                            Dr. Sandra Bakare, MD, MBA <br>
+                            <span class="text-xl md:text-2xl font-normal text-brand-green mt-2 block">Founder, Research Junction Institute</span>
+                        </h3>
+
+                        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 text-base text-gray-700 leading-[24px] font-sans space-y-6">
+                            <p>
+                                Dr. Sandra Bakare is a medical doctor and healthcare strategist with a passion for building systems that give the next generation of researchers the tools she wishes had existed.
+                            </p>
+                            <p>
+                                Sandra graduated from Ternopil National Medical University, Ukraine, in 2020. During those years, she watched something that stayed with her: brilliant, curious medical students with genuine research questions and no one to ask—not because the answers didn't exist, but because the pathways simply weren't built for students like them.
+                            </p>
+                            <p>
+                                After completing her MBA in Healthcare Management and Leadership from Ashland University, Sandra went looking for solutions. What she found was discouraging—expensive courses that overpromised, programmes that underdelivered, and in many cases, nothing at all. Sandra enrolled in one herself and walked away having learned nothing.
+                            </p>
+                            <p class="font-medium text-brand-navy border-l-4 border-brand-green pl-6 py-2 my-8 bg-brand-cream/60 rounded-r-lg">
+                                That experience didn't discourage her. It confirmed exactly what needed to be built.
+                            </p>
+                            <p>
+                                Research Junction was founded on a simple but urgent belief: medical, nursing, and pharmacy students deserve access to quality research education, real mentorship, and a global community that takes their curiosity seriously—regardless of where they train or what they can afford.
+                            </p>
+                            <p class="font-bold text-brand-navy text-lg pt-4">
+                                Sandra built Research Junction not as a product, but as the organisation she needed and never had.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- COMPONENT: Global Footer -->
+    <!-- Global Footer -->
+<footer class="bg-[#0D1425] text-white pt-20 pb-10 mt-auto border-t-4 border-[#2F6BE8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-full border border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] shrink-0 overflow-hidden">
+                        <img src="logo.png" class="w-5 h-5 object-contain">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Research Junction</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Research Junction Institute is a registered non-profit advancing research education and scientific collaboration for medical, nursing, and pharmacy students worldwide.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/company/research-junction-institute/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://www.facebook.com/share/1BkLDnuVHQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="https://www.instagram.com/research.junction/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://www.youtube.com/channel/UC9V67fNX-YnRr7fhpF_4lWA" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-youtube text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Organisation</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Programmes</a></li>
+                    <li><a href="partnership_page.html" class="hover:text-white transition">Partners</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Contact</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="mailto:help@researchjunction.org" class="hover:text-white transition"><i class="fas fa-envelope w-5"></i> help@researchjunction.org</a></li>
+                    <li><a href="https://researchjunction.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition"><i class="fas fa-globe w-5"></i> researchjunction.org</a></li>
+                    <li><span class="text-gray-500"><i class="fas fa-map-marker-alt w-5"></i> Columbus, Ohio, USA</span></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Legal</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+                    <li><a href="authorship-policy.html" class="hover:text-white transition">Authorship Policy</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">FAQ</a></li>
+                    <li><span class="text-[#2F6BE8] font-medium mt-2 block">Registered Non-Profit</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/10 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <span class="text-gray-500 text-xs">
+                &copy; 2026 Research Junction Institute. Registered Non-Profit.
+            </span>
+            <span class="text-[#2F6BE8] font-serif italic text-sm">
+                Collaborative Science. Global Impact.
+            </span>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ── Scholar stats — read directly from Firebase ───────────────
+// Stats are stored at firebase path: scholar_cache
+// Update them using scholar-seed.html whenever your count changes.
+// No scraping, no external APIs, no 403s — just your own data.
+async function loadScholarStats() {
+    const DB = 'https://insight-3bbec-default-rtdb.firebaseio.com';
+    try {
+        const res = await fetch(`${DB}/scholar_cache.json`);
+        if (!res.ok) throw new Error('Firebase ' + res.status);
+
+        const data = await res.json();
+
+        // data will be null if scholar_cache doesn't exist in Firebase yet
+        if (!data || data.citations == null) {
+            throw new Error('No stats in cache yet — run scholar-seed.html');
+        }
+
+        animateStat('stat-citations', data.citations);
+        animateStat('stat-hindex',    data.hIndex ?? '—');
+
+        const badge = document.getElementById('scholarLiveBadge');
+        if (badge) badge.style.display = 'inline-flex';
+
+    } catch (err) {
+        console.warn('Scholar stats:', err.message);
+        // Show dashes cleanly — user should run scholar-seed.html
+        animateStat('stat-citations', '—');
+        animateStat('stat-hindex',    '—');
+    }
+}
+
+function animateStat(elemId, value) {
+    const el = document.getElementById(elemId);
+    if (!el) return;
+    el.innerHTML = `<span class="stat-count">${value}</span>`;
+}
+
+loadScholarStats();
+</script>
+
+</body>
+</html>

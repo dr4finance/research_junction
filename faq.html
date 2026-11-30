@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions | Research Junction Institute</title>
+    <meta name="description" content="Common questions about Research Junction Institute programs, authorship, payments, and membership.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0D1425',
+                            green: '#2F6BE8',
+                            forest: '#154982',
+                            orange: '#72AEF4',
+                            cream: '#F4F6F7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F4F6F7; color: #0D1425; }
+        .legal-prose h2 { font-size: 1.125rem; font-weight: 700; color: #0D1425; margin-top: 2rem; margin-bottom: 0.5rem; }
+        .legal-prose h3 { font-size: 0.95rem; font-weight: 600; color: #154982; margin-top: 1.25rem; margin-bottom: 0.25rem; }
+        .legal-prose p { font-size: 0.9375rem; line-height: 1.75; color: #374151; margin-bottom: 0.75rem; }
+        .legal-prose ol { list-style: none; padding: 0; }
+        .legal-prose li { font-size: 0.9375rem; line-height: 1.75; color: #374151; margin-bottom: 0.5rem; padding-left: 0; }
+        .toc-link { display: block; padding: 0.35rem 0; font-size: 0.875rem; color: #374151; border-left: 2px solid #e5e7eb; padding-left: 0.75rem; transition: all 0.2s; text-decoration: none; }
+        .toc-link:hover { border-left-color: #2F6BE8; color: #2F6BE8; }
+        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(13,20,37,0.1); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen pt-20">
+
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-full border-2 border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] overflow-hidden shrink-0">
+                    <img src="logo.png" class="w-6 h-6 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
+                </div>
+            </a>
+            <div class="hidden md:flex space-x-8 items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
+                <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
+                <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
+                <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
+            </div>
+            <div class="hidden md:flex">
+                <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
+            </div>
+            <div class="md:hidden flex items-center">
+                <button class="text-[#0D1425] hover:text-[#2F6BE8] focus:outline-none p-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full">
+        <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-sm">
+            <a href="index.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
+            <a href="about.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
+            <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
+            <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
+            <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
+            <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow">
+    <!-- Hero -->
+    <section class="bg-[#0D1425] text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-[#72AEF4] text-xs font-bold uppercase tracking-widest mb-3">Research Junction Institute</p>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="font-family:'Montserrat',sans-serif;">Frequently Asked Questions</h1>
+            <p class="text-gray-300 text-sm">Everything you need to know about Research Junction Institute.</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex gap-10 items-start">
+
+            <!-- Table of Contents (sticky sidebar) -->
+            <aside class="hidden lg:block w-64 shrink-0 sticky top-24">
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#2F6BE8] mb-4">On this page</p>
+                    <nav class="space-y-0.5">
+                        <a href="#general" class="toc-link">General Questions</a>
+<a href="#academy" class="toc-link">The Academy</a>
+<a href="#community" class="toc-link">The Community</a>
+<a href="#authorship" class="toc-link">Authorship & Publications</a>
+<a href="#payments" class="toc-link">Payments & Subscriptions</a>
+<a href="#conduct" class="toc-link">Code of Conduct</a>
+<a href="#contact" class="toc-link">Contact & Support</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main content -->
+            <div class="flex-1 bg-white rounded-xl border border-gray-100 shadow-sm p-8 md:p-10 legal-prose">
+                
+<h2 id="general">General Questions</h2>
+
+<h3>What is Research Junction Institute?</h3>
+<p>Research Junction Institute (RJI) is a registered non-profit organization dedicated to advancing medical research education and scientific collaboration. We connect medical, nursing, pharmacy, and allied health students with structured research programs, expert mentorship, and publication opportunities on real peer-reviewed projects.</p>
+
+<h3>Who can join RJI?</h3>
+<p>Our programs are open to medical, nursing, pharmacy, dentistry, public health, and allied health students, as well as early-career researchers with a genuine interest in scientific research. Specific eligibility criteria apply per program — see the sections below.</p>
+
+<h3>Where is Research Junction Institute based?</h3>
+<p>RJI operates fully virtually from Columbus, Ohio, USA, with members and collaborators across multiple countries.</p>
+
+<h3>Is Research Junction Institute accredited?</h3>
+<p>RJI is a registered non-profit organization. We do not issue formal academic credits or degrees, but the research skills, publications, and authorship experience our members gain are widely recognized by medical schools, residency programs, and academic institutions worldwide.</p>
+
+<h2 id="academy">The Academy</h2>
+
+<h3>What is The Academy?</h3>
+<p>The Academy is RJI's foundational research training program. It is designed to take students from little or no research experience to the level of skills, knowledge, and confidence needed to contribute meaningfully to a peer-reviewed publication.</p>
+
+<h3>Do I need prior research experience to join The Academy?</h3>
+<p>No. The Academy is specifically designed for absolute beginners. You do not need prior publications, research courses, or lab experience — only a genuine interest in learning.</p>
+
+<h3>What does The Academy cost?</h3>
+<p>Academy membership is $30 per month, subsidized in part by RJI and our global funders to keep participation accessible.</p>
+
+<h3>What will I learn in The Academy?</h3>
+<p>The Academy covers research methodology, systematic review and meta-analysis techniques, literature searching and screening, manuscript writing, publication ethics, academic writing standards, and authorship criteria — all applied to real ongoing research projects.</p>
+
+<h3>How long does The Academy take?</h3>
+<p>The Academy is a self-paced, project-based program with no fixed end date. Members progress based on their participation, completion of assigned tasks, and overall contribution to projects. Most members develop publication-ready skills within 6–12 months of consistent engagement.</p>
+
+<h3>Can Academy members become authors on a published paper?</h3>
+<p>Yes. Authorship on RJI publications is merit-based and determined strictly in accordance with our Authorship Policy. Academy members who contribute meaningfully to a project at the level required by the ICMJE criteria are eligible for authorship credit.</p>
+
+<h2 id="community">The Community</h2>
+
+<h3>What is The Community (The Lab)?</h3>
+<p>The Community — also called The Lab — is RJI's program for individuals who already have demonstrable research knowledge or practical skills. It focuses on active collaboration on real multi-centre research projects, direct contribution to ongoing studies, and building your professional research identity.</p>
+
+<h3>Do I need prior research experience to join The Community?</h3>
+<p>Yes. The Community is reserved for individuals with at least one demonstrable research competency, such as systematic review methodology, statistical analysis, scientific writing, data extraction, or research project management. Applicants deemed more suitable for foundational training may be redirected to The Academy.</p>
+
+<h3>What does The Community cost?</h3>
+<p>Community membership is $10 per month, subsidized in part by RJI and our global funders.</p>
+
+<h3>What does Community membership give me access to?</h3>
+<p>Community members can follow and contribute to multiple active research projects, join specialized task forces, network with Junction Fellows worldwide, complete professional research tasks, and build their research identity and publication record.</p>
+
+<h2 id="authorship">Authorship & Publications</h2>
+
+<h3>How does authorship work at RJI?</h3>
+<p>All authorship decisions are made strictly in accordance with the ICMJE (International Committee of Medical Journal Editors) criteria. Authorship is earned through substantive intellectual contribution to a project — it is never assigned based on payment, seniority, or favor. Please read our full <a href="authorship-policy.html" class="text-[#2F6BE8] hover:underline">Authorship Policy</a> for details.</p>
+
+<h3>What journals do RJI projects target?</h3>
+<p>RJI projects target peer-reviewed journals appropriate to the subject matter, scope, and methodology of each study. Lead Investigators and Methodology Experts guide journal selection based on fit, impact, and open-access considerations. We aim for indexed, internationally recognized publications.</p>
+
+<h3>Can I use AI tools to help write my manuscript contribution?</h3>
+<p>RJI discourages the use of AI tools to generate substantive manuscript content submitted as your own work. All contributions must reflect genuine intellectual effort. Manuscripts found to contain excessive AI-generated content will be returned for correction. See our <a href="terms.html" class="text-[#2F6BE8] hover:underline">Terms and Conditions</a> (Section 12) for the full policy.</p>
+
+<h3>What happens if my contribution to a project is insufficient for authorship?</h3>
+<p>If a member's contribution does not meet ICMJE authorship criteria, they may still be acknowledged in the manuscript's Acknowledgments section. RJI's Authorship Policy sets out the criteria and process in detail.</p>
+
+<h2 id="payments">Payments & Subscriptions</h2>
+
+<h3>What payment methods are accepted?</h3>
+<p>RJI accepts all major credit and debit cards through our secure payment partner, Stripe. RJI does not store your card details on its own servers.</p>
+
+<h3>Are subscriptions billed monthly?</h3>
+<p>Yes. Academy and Community memberships are billed monthly on a recurring basis from the date of your enrollment.</p>
+
+<h3>Can I cancel my subscription?</h3>
+<p>Yes. You may cancel your membership at any time. Cancellation takes effect at the end of the current billing period — you retain access to your program until then.</p>
+
+<h3>How do I update my payment method?</h3>
+<p>You can update your payment method at any time through the <a href="https://billing.stripe.com/p/login/dRm4gsbiB4q76sf5rp8N200" target="_blank" rel="noopener noreferrer" class="text-[#2F6BE8] hover:underline">RJI Member Billing Portal</a>. Enter the email address associated with your account and follow the link sent to you.</p>
+
+<h3>Is there a refund policy?</h3>
+<p>All payments to RJI are final. Except as required by applicable law, no refunds are issued for membership fees, program enrollments, or other paid services, regardless of how much of the program has been utilized. We encourage you to review all program information before enrolling. See Section 7 of our <a href="terms.html" class="text-[#2F6BE8] hover:underline">Terms and Conditions</a> for the full refund policy.</p>
+
+<h2 id="conduct">Code of Conduct</h2>
+
+<h3>What behavior is expected of members?</h3>
+<p>All RJI members are expected to conduct themselves professionally, treat others with respect, submit honest and original work, meet deadlines to the best of their ability, and uphold the principles of academic integrity. Harassment, plagiarism, data fabrication, and academic dishonesty are strictly prohibited.</p>
+
+<h3>What happens if a member violates the Code of Conduct?</h3>
+<p>RJI takes violations seriously. Depending on the nature and severity of the conduct, consequences may include a formal warning, temporary suspension, removal from research projects, loss of authorship eligibility, or permanent termination of membership. See Section 14 of our <a href="terms.html" class="text-[#2F6BE8] hover:underline">Terms and Conditions</a> for the full disciplinary process.</p>
+
+<h2 id="contact">Contact & Support</h2>
+
+<h3>How do I contact RJI?</h3>
+<p>For general inquiries, membership questions, and support, email us at <a href="mailto:help@researchjunction.org" class="text-[#2F6BE8] hover:underline">help@researchjunction.org</a>. We aim to respond to all inquiries promptly.</p>
+
+<h3>Where can I find RJI's policies?</h3>
+<p>All RJI policies are available on this website. Key documents include the <a href="terms.html" class="text-[#2F6BE8] hover:underline">Terms &amp; Conditions</a>, <a href="privacy-policy.html" class="text-[#2F6BE8] hover:underline">Privacy Policy</a>, and <a href="authorship-policy.html" class="text-[#2F6BE8] hover:underline">Authorship Policy</a>.</p>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-[#0D1425] text-white pt-20 pb-10 mt-auto border-t-4 border-[#2F6BE8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-full border border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] shrink-0 overflow-hidden">
+                        <img src="logo.png" class="w-5 h-5 object-contain">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Research Junction</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Research Junction Institute is a registered non-profit advancing research education and scientific collaboration for medical, nursing, and pharmacy students worldwide.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/company/research-junction-institute/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://www.facebook.com/share/1BkLDnuVHQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="https://www.instagram.com/research.junction/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://www.youtube.com/channel/UC9V67fNX-YnRr7fhpF_4lWA" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-youtube text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Organisation</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Programmes</a></li>
+                    <li><a href="partnership_page.html" class="hover:text-white transition">Partners</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Contact</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="mailto:help@researchjunction.org" class="hover:text-white transition"><i class="fas fa-envelope w-5"></i> help@researchjunction.org</a></li>
+                    <li><a href="https://researchjunction.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition"><i class="fas fa-globe w-5"></i> researchjunction.org</a></li>
+                    <li><span class="text-gray-500"><i class="fas fa-map-marker-alt w-5"></i> Columbus, Ohio, USA</span></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Legal</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+                    <li><a href="authorship-policy.html" class="hover:text-white transition">Authorship Policy</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">FAQ</a></li>
+                    <li><span class="text-[#2F6BE8] font-medium mt-2 block">Registered Non-Profit</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/10 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <span class="text-gray-500 text-xs">
+                &copy; 2026 Research Junction Institute. Registered Non-Profit.
+            </span>
+            <span class="text-[#2F6BE8] font-serif italic text-sm">
+                Collaborative Science. Global Impact.
+            </span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

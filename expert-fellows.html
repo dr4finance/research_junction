@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor & Expert Fellows | Research Junction Institute</title>
+    
+    <!-- Google Fonts: Inter and Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Editorial Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS with Custom Brand Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            offWhite: 'rgb(244, 246, 247)',    // #F4F6F7
+                            baseNavy: 'rgb(13, 20, 37)',       // #0D1425
+                            primaryBlue: 'rgb(21, 73, 130)',   // #154982
+                            deepAccent: 'rgb(6, 27, 76)',      // #061B4C
+                            iceBlue: 'rgb(114, 174, 244)',     // #72AEF4
+                            accentBlue: 'rgb(47, 107, 232)'    // #2F6BE8
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: rgb(244, 246, 247);
+            color: rgb(13, 20, 37);
+        }
+        
+        /* Academic Grid Line Pattern */
+        .academic-grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(13, 20, 37, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(13, 20, 37, 0.03) 1px, transparent 1px);
+        }
+
+        /* Tactile Hover and Card Transitions */
+        .academic-card {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .academic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(6, 27, 76, 0.08);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen pt-20 academic-grid-bg">
+
+    <!-- Global Navigation -->
+    <!-- Global Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="index.html" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-10 h-10 rounded-full border-2 border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] overflow-hidden shrink-0">
+                    <img src="logo.png" class="w-6 h-6 object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex space-x-8 items-center text-sm">
+                <a href="index.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
+                <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
+                <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
+                <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
+                <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
+            </div>
+
+            <div class="hidden md:flex">
+                <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
+            </div>
+
+            <div class="md:hidden flex items-center">
+                <button class="text-[#0D1425] hover:text-[#2F6BE8] focus:outline-none p-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg absolute w-full">
+        <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-sm">
+            <a href="index.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Home</a>
+            <a href="about.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
+            <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
+            <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
+            <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
+            <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Main Content Area: EXPERT FELLOWS PAGE -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: Hero & The Call to Legacy       -->
+        <!-- ========================================== -->
+        <section class="pt-20 pb-16 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto">
+            <div class="space-y-8 max-w-5xl">
+                <span class="inline-block font-mono text-xs uppercase tracking-widest text-brand-primaryBlue px-3 py-1 bg-brand-primaryBlue/10 rounded">
+                    [ SEC. 01 // FACULTY_RECRUITMENT ]
+                </span>
+                
+                <h1 class="font-montserrat font-bold text-5xl sm:text-6xl lg:text-[96px] lg:leading-[96px] text-brand-baseNavy tracking-tight">
+                    Build Your Global Legacy
+                </h1>
+
+                <h3 class="font-inter font-light text-[24px] leading-[32px] text-brand-primaryBlue max-w-3xl">
+                    Empower the next generation of scientists. Shape the future of global evidence.
+                </h3>
+                
+                <div class="bg-white p-8 md:p-10 rounded-xl shadow-sm border border-gray-100/80 border-l-[4px] border-brand-primaryBlue max-w-4xl">
+                    <p class="font-inter font-normal text-[16px] leading-[24px] text-brand-baseNavy">
+                        Seasoned researchers, clinicians, and methodologists often face a dual challenge: a deep desire to mentor emerging talent, paired with a complete lack of time due to institutional bureaucracy. Research Junction Institute removes the administrative drag.
+                        <br><br>
+                        We provide a plug-and-play, entirely virtual ecosystem that connects you with brilliant, pre-vetted medical, nursing, and pharmacy students worldwide. By sharing your expertise, you directly uplift talented minds in resource-constrained environments, ensuring that global health challenges are met with world-class scientific rigor.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: Alternating Feature Showcase   -->
+        <!-- ========================================== -->
+        <section class="py-16 bg-white border-y border-gray-100">
+            <div class="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 space-y-24">
+
+                <!-- Block 1: Absolute Recognition & Academic Credentialing -->
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- LEFT COLUMN: Image Block -->
+                    <div class="lg:col-span-6 order-2 lg:order-1">
+                        <div class="relative p-2 bg-brand-offWhite rounded-2xl border border-gray-200/80 shadow-inner overflow-hidden">
+                            <div class="rounded-xl aspect-[4/3] overflow-hidden">
+                                <img src="academic.jpg" alt="Earned Authorship, Verified Impact" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Text Block -->
+                    <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-accentBlue block">
+                            [ MENTOR_ACKNOWLEDGMENT // SEC. 02_A ]
+                        </span>
+                        <h2 class="font-montserrat font-bold text-3xl sm:text-4xl text-brand-baseNavy tracking-tight leading-none">
+                            Earned Authorship. Verified Impact.
+                        </h2>
+                        <div class="bg-white p-6 md:p-8 rounded-xl border border-gray-100 space-y-4">
+                            <p class="font-inter font-normal text-[16px] leading-[26px] text-gray-700">
+                                We deeply respect your time and intellectual contribution. Every piece of scientific guidance you provide is fully recognized. All participating mentors are explicitly acknowledged in the final manuscripts. Furthermore, when you contribute personal oversight, conceptual direction, or strategic editing to a study, you are integrated directly into the publication track as a co-author, senior author, or corresponding author. Academically, this prestigious leadership role is designed to be seamlessly added to your CV or resume under verified titles such as Research Lead Mentor, Senior Methodology Consultant, or Principal Investigator.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Block 2: High-Level Direction, Zero Grunt Work -->
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- LEFT COLUMN: Text Block -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-accentBlue block">
+                            [ OPERATIONAL_SPEED // SEC. 02_B ]
+                        </span>
+                        <h2 class="font-montserrat font-bold text-3xl sm:text-4xl text-brand-baseNavy tracking-tight leading-none">
+                            Maximum Guidance. Minimum Friction.
+                        </h2>
+                        <div class="bg-white p-6 md:p-8 rounded-xl border border-gray-100 space-y-4">
+                            <p class="font-inter font-normal text-[16px] leading-[26px] text-gray-700">
+                                Expert volunteering at Research Junction Institute allows you to focus purely on the intellectual heights of science while leaving the logistical heavy lifting behind. Our highly motivated Student Fellows handle the time-consuming tasks—including raw reference formatting, initial data extraction, and screening. Your role is to steer the ship: auditing protocols, refining search strategies, resolving complex analytical bottlenecks, and ensuring the final manuscript meets the highest standards of peer-reviewed literature.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Image Block -->
+                    <div class="lg:col-span-6">
+                        <div class="relative p-2 bg-brand-offWhite rounded-2xl border border-gray-200/80 shadow-inner overflow-hidden">
+                            <div class="rounded-xl aspect-[4/3] overflow-hidden">
+                                <img src="mentor.jpg" alt="Maximum Guidance, Minimum Friction" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: Flexible Virtual Volunteer Roles-->
+        <!-- ========================================== -->
+        <section class="py-20 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto">
+            <div class="space-y-12">
+                <div class="text-center md:text-left max-w-3xl">
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-accentBlue block mb-2">
+                        [ RECRUITMENT_TIERS // SEC. 03 ]
+                    </span>
+                    <h2 class="font-montserrat font-bold text-3xl sm:text-4xl text-brand-baseNavy tracking-tight">
+                        Flexible Virtual Volunteer Roles
+                    </h2>
+                    <p class="font-inter font-light text-gray-500 text-sm mt-2">
+                        Choose a trajectory that perfectly respects your existing institutional and research commitments.
+                    </p>
+                </div>
+
+                <!-- 5 Columns Scannable Grid Layout -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Track 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 border-t-[4px] border-t-brand-deepAccent flex flex-col justify-between academic-card">
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-mono text-gray-400 tracking-wider block">TRACK_01 // LEADERSHIP</span>
+                            <h3 class="font-montserrat font-bold text-xl text-brand-primaryBlue">Principal Investigators & Project Directors</h3>
+                            <div class="inline-block bg-brand-deepAccent/5 text-brand-deepAccent px-2.5 py-0.5 rounded text-xs font-mono">
+                                Commitment: 12+ Months
+                            </div>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>What You Do:</strong> Lead from the front. Propose a critical research question (such as a systematic review or meta-analysis topic) and direct an active project team of Junction Fellows.
+                            </p>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>The Virtual Workflow:</strong> Host brief, bi-weekly or monthly checkpoint video calls and steer the manuscript's conceptual direction via asynchronous workspaces.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Track 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 border-t-[4px] border-t-brand-deepAccent flex flex-col justify-between academic-card">
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-mono text-gray-400 tracking-wider block">TRACK_02 // SYSTEMATICS</span>
+                            <h3 class="font-montserrat font-bold text-xl text-brand-primaryBlue">Methodology Experts & Protocol Reviewers</h3>
+                            <div class="inline-block bg-brand-deepAccent/5 text-brand-deepAccent px-2.5 py-0.5 rounded text-xs font-mono">
+                                Commitment: Milestone-Based
+                            </div>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>What You Do:</strong> Act as the ultimate quality control. You do not run day-to-day cohort operations; instead, you drop in asynchronously at critical project checkpoints.
+                            </p>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>The Virtual Workflow:</strong> Review and validate PRISMA search strategies, evaluate inclusion/exclusion criteria, and audit Risk of Bias assessments before student teams begin data extraction.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Track 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 border-t-[4px] border-t-brand-deepAccent flex flex-col justify-between academic-card">
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-mono text-gray-400 tracking-wider block">TRACK_03 // COMPUTATIONAL</span>
+                            <h3 class="font-montserrat font-bold text-xl text-brand-primaryBlue">Statistical & Data Analysts</h3>
+                            <div class="inline-block bg-brand-deepAccent/5 text-brand-deepAccent px-2.5 py-0.5 rounded text-xs font-mono">
+                                Commitment: Advisory Pool
+                            </div>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>What You Do:</strong> Serve as the technical backbone, helping student teams solve complex statistical and quantitative bottlenecks.
+                            </p>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>The Virtual Workflow:</strong> Step in asynchronously when a project team encounters a complex meta-regression issue, high heterogeneity, or requires senior guidance constructing funnel plots to audit the data and guide the analytical model.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Track 4 -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 border-t-[4px] border-t-brand-deepAccent flex flex-col justify-between academic-card">
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-mono text-gray-400 tracking-wider block">TRACK_04 // EDUCATION</span>
+                            <h3 class="font-montserrat font-bold text-xl text-brand-primaryBlue">Guest Lecturers & Webinar Instructors</h3>
+                            <div class="inline-block bg-brand-deepAccent/5 text-brand-deepAccent px-2.5 py-0.5 rounded text-xs font-mono">
+                                Commitment: On-Demand / One-Off
+                            </div>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>What You Do:</strong> Perfect for hyper-busy academics who can only commit a few hours a year but want to leave an imprint on global medical education.
+                            </p>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>The Virtual Workflow:</strong> Deliver a single, high-yield, 1-hour virtual masterclass on a specialized methodological or clinical topic (e.g., Navigating the Cochrane Risk of Bias 2 Tool or Writing a Compelling Discussion Section).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Track 5 -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 border-t-[4px] border-t-brand-deepAccent flex flex-col justify-between academic-card">
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-mono text-gray-400 tracking-wider block">TRACK_05 // OPERATIONS</span>
+                            <h3 class="font-montserrat font-bold text-xl text-brand-primaryBlue">Research Administrators & Managers</h3>
+                            <div class="inline-block bg-brand-deepAccent/5 text-brand-deepAccent px-2.5 py-0.5 rounded text-xs font-mono">
+                                Commitment: Operational Support
+                            </div>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>What You Do:</strong> Non-clinical volunteers or seasoned healthcare administrators who keep the structural and organizational gears of the institute turning smoothly.
+                            </p>
+                            <p class="font-inter font-normal text-sm text-gray-600 leading-relaxed">
+                                <strong>The Virtual Workflow:</strong> Monitor project timelines, ensure student cohorts are completing tasks on time, manage central communication channels, and prepare final manuscripts for journal submission.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: Institutional Prerequisites     -->
+        <!-- ========================================== -->
+        <section class="py-12 px-6 sm:px-12 lg:px-16 max-w-5xl mx-auto">
+            <div class="bg-brand-offWhite p-8 md:p-12 rounded-xl border border-l-[6px] border-brand-primaryBlue shadow-sm">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-brand-primaryBlue block mb-4">
+                    [ COMPLIANCE_AND_QUALIFICATIONS // PORTAL ]
+                </span>
+                
+                <h2 class="font-montserrat font-bold text-3xl md:text-4xl text-brand-baseNavy mb-6">
+                    Who We Are Looking For
+                </h2>
+                
+                <div class="space-y-6">
+                    <p class="font-inter font-normal text-[16px] leading-[26px] text-gray-700">
+                        To maintain absolute methodological credibility and institutional trust with international medical journals, all Expert and Mentor Fellows must meet our baseline academic standards. Applicants must hold at least one of the following verified credentials:
+                    </p>
+
+                    <!-- Credentials list configured in Inter 400 -->
+                    <ul class="space-y-4 pl-4 border-l border-brand-primaryBlue/20 font-inter font-normal text-[16px] text-brand-baseNavy">
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-primaryBlue mt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <span><strong>MD, MBBS, or DO</strong> (Licensed or non-practicing clinical research professionals)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-primaryBlue mt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <span><strong>PharmD, PhD, or RN</strong> (Or equivalent terminal degrees in healthcare and life sciences)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-primaryBlue mt-1"><i class="fa-solid fa-circle-check"></i></span>
+                            <span><strong>BSc in a Relevant Research Program</strong> (With a demonstrably strong, documented track record of peer-reviewed academic publications)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 5: Final Action Call to Action     -->
+        <!-- ========================================== -->
+        <section class="bg-brand-deepAccent py-24 px-6 sm:px-12 lg:px-16 relative overflow-hidden">
+            <!-- Background pattern overlays mimicking the original design context -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none academic-grid-bg"></div>
+            
+            <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+                <span class="font-mono text-[11px] text-brand-iceBlue tracking-widest block uppercase">
+                    [ FACULTY_COLLABORATIVE_SYSTEMS // SECURE_ACCESS ]
+                </span>
+                
+                <h2 class="font-montserrat font-bold text-4xl sm:text-5xl text-white tracking-tight leading-none">
+                    Join the Faculty. Shape Global Medicine.
+                </h2>
+                
+                <p class="font-inter font-normal text-[16px] leading-[28px] text-brand-iceBlue max-w-3xl mx-auto opacity-95">
+                    Your hard-earned expertise shouldn’t be confined by geography or institutional walls. Step into a borderless virtual lab where your guidance transforms raw student curiosity into peer-reviewed medical breakthroughs. Apply to become a Research Junction Institute Expert Fellow today.
+                </p>
+
+                <div class="pt-4">
+                    <!-- Secure mailto pre-filled anchor configuration -->
+                    <a href="mailto:institute@researchjunction.org?subject=Expert%20Fellow%20Inquiry%20%2F%20Partnership" 
+                       class="inline-block bg-brand-accentBlue text-white font-inter font-bold px-10 py-5 rounded-md shadow-lg transition-all duration-300 hover:bg-brand-primaryBlue hover:-translate-y-0.5 tracking-wide">
+                        Apply as an Expert Fellow
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <!-- Global Footer -->
+<footer class="bg-[#0D1425] text-white pt-20 pb-10 mt-auto border-t-4 border-[#2F6BE8]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 rounded-full border border-[#2F6BE8] flex items-center justify-center bg-[#0D1425] shrink-0 overflow-hidden">
+                        <img src="logo.png" class="w-5 h-5 object-contain">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Research Junction</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Research Junction Institute is a registered non-profit advancing research education and scientific collaboration for medical, nursing, and pharmacy students worldwide.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/company/research-junction-institute/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://www.facebook.com/share/1BkLDnuVHQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="https://www.instagram.com/research.junction/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://www.youtube.com/channel/UC9V67fNX-YnRr7fhpF_4lWA" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#2F6BE8] transition"><i class="fab fa-youtube text-xl"></i></a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Organisation</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Programmes</a></li>
+                    <li><a href="partnership_page.html" class="hover:text-white transition">Partners</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
+                    <li><a href="programmes_page.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Contact</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="mailto:help@researchjunction.org" class="hover:text-white transition"><i class="fas fa-envelope w-5"></i> help@researchjunction.org</a></li>
+                    <li><a href="https://researchjunction.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition"><i class="fas fa-globe w-5"></i> researchjunction.org</a></li>
+                    <li><span class="text-gray-500"><i class="fas fa-map-marker-alt w-5"></i> Columbus, Ohio, USA</span></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Legal</h5>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+                    <li><a href="authorship-policy.html" class="hover:text-white transition">Authorship Policy</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">FAQ</a></li>
+                    <li><span class="text-[#2F6BE8] font-medium mt-2 block">Registered Non-Profit</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-white/10 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <span class="text-gray-500 text-xs">
+                &copy; 2026 Research Junction Institute. Registered Non-Profit.
+            </span>
+            <span class="text-[#2F6BE8] font-serif italic text-sm">
+                Collaborative Science. Global Impact.
+            </span>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>
