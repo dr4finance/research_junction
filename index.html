@@ -63,60 +63,8 @@
         .step-card { transition: all 0.3s ease; }
         .step-card:hover { transform: translateY(-4px); }
 
-        /* How We Collaborate — scroll sequence */
-        .scroll-step { opacity: 0.35; transition: opacity 0.5s ease; }
-        .scroll-step.active { opacity: 1; }
-        .scroll-step h3, .scroll-step p { transition: color 0.5s ease; }
-        .scroll-step:not(.active) h3 { color: #9CA3AF; }
-        .scroll-step:not(.active) p { color: #D1D5DB; }
-        .scroll-step.active h3 { color: var(--primary); }
-        .scroll-step.active p { color: #4B5563; }
-
-        /* On mobile, stacking all 5 steps vertically inside a centered,
-           h-screen flex container causes the block to overflow above/below
-           the viewport, so only the active step's content is shown. A
-           scaled-down version of the circle/icon animation sits above the
-           text (reordered via .order-1) to fill the remaining space rather
-           than leaving a large empty gap. */
-        @media (max-width: 767px) {
-            .scroll-step:not(.active) {
-                display: none;
-            }
-            .scroll-step.active {
-                opacity: 1;
-                padding-left: 0;
-            }
-            .scroll-step.active .step-num {
-                display: none;
-            }
-            #scroll-sequence-wrapper .absolute.left-4.top-4.bottom-4 {
-                display: none;
-            }
-            #scroll-sequence-wrapper .flex.flex-col.gap-12 {
-                gap: 0;
-            }
-            #scroll-graphic-container #seq-center {
-                width: 3.5rem;
-                height: 3.5rem;
-                font-size: 1.1rem;
-            }
-        }
-        .step-num {
-            background-color: #D1D5DB;
-            color: #6B7280;
-            transition: background-color 0.5s ease, color 0.5s ease, transform 0.5s ease;
-        }
-        .scroll-step.active .step-num {
-            background-color: var(--brand-blue);
-            color: #fff;
-            transform: scale(1.1);
-        }
-        #scroll-progress-bar { transition: height 0.1s linear; }
-        .sequence-ring { transition: transform 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.6s ease; }
-        #seq-center { transition: transform 0.6s cubic-bezier(0.4,0,0.2,1), background-color 0.5s ease; }
-        #scroll-bg-tint { transition: background-color 0.15s linear; }
-        #scroll-step-counter { transition: opacity 0.3s ease; opacity: 0; }
     </style>
+    <link rel="stylesheet" href="/journey.css">
 </head>
 <body>
 
@@ -225,78 +173,311 @@
     </div>
 </section>
 
-<section id="how-it-works" class="bg-brand-cream pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold text-brand-navy mb-4">How We Collaborate</h2>
-        <p class="text-xl text-gray-600 font-light max-w-3xl mx-auto">
-            Collaboration at Research Junction is Real, Structured, and Output-Driven.
-        </p>
-    </div>
-</section>
+<!-- How We Collaborate: 12-step scroll story (journey.css / journey.js). Without JS or with reduced motion it is a plain list. -->
+<section id="how-it-works" class="jr" aria-labelledby="jr-title">
+    <header class="jr-intro">
+        <p class="jr-eyebrow">How we collaborate</p>
+        <h2 id="jr-title">From your first day to your name on a paper</h2>
+        <p>Scroll to follow one example project through all 12 steps. Every step happens inside the Research Junction portal, with your team and your mentor beside you.</p>
+        <span class="jr-hint" aria-hidden="true"><i class="fas fa-arrow-down"></i> Scroll</span>
+    </header>
 
-<!-- Scroll-Triggered Motion Sequence Wrapper -->
-<!-- We make this extremely tall so the user has to scroll through it -->
-<section class="bg-brand-cream relative" style="height: 400vh;" id="scroll-sequence-wrapper">
-    <!-- Sticky Container holds the layout in place while scrolling -->
-    <div class="sticky top-0 h-screen flex items-center overflow-hidden">
-        <!-- Background tint layer: shifts color gradually as the user scrolls through the steps -->
-        <div id="scroll-bg-tint" class="absolute inset-0 z-0 transition-colors duration-300" style="background-color: rgba(244,246,247,1);"></div>
+    <div class="jr-track">
+        <div class="jr-stage">
+            <div class="jr-glow" aria-hidden="true"></div>
+            <div class="jr-dots" aria-hidden="true"></div>
 
-        <!-- Floating step counter, visible at all times during the sequence -->
-        <div class="fixed top-24 right-6 md:right-12 z-20 bg-white shadow-lg rounded-full px-4 py-2 flex items-center gap-2 border border-gray-100" id="scroll-step-counter">
-            <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Step</span>
-            <span id="scroll-step-counter-num" class="text-lg font-bold text-brand-navy">1</span>
-            <span class="text-xs text-gray-400">/ 5</span>
-        </div>
+            <nav class="jr-rail" aria-label="The 12 steps">
+                <div class="jr-rail-line"><span class="jr-rail-fill"></span></div>
+                <button type="button" data-go="0"><b>1</b>Start</button>
+                <button type="button" data-go="1"><b>2</b>Learn</button>
+                <button type="button" data-go="2"><b>3</b>Question</button>
+                <button type="button" data-go="3"><b>4</b>Team</button>
+                <button type="button" data-go="4"><b>5</b>Plan</button>
+                <button type="button" data-go="5"><b>6</b>Search</button>
+                <button type="button" data-go="6"><b>7</b>Screen</button>
+                <button type="button" data-go="7"><b>8</b>Collect</button>
+                <button type="button" data-go="8"><b>9</b>Analyse</button>
+                <button type="button" data-go="9"><b>10</b>Write</button>
+                <button type="button" data-go="10"><b>11</b>Submit</button>
+                <button type="button" data-go="11"><b>12</b>Publish</button>
+            </nav>
+            <div class="jr-mobilebar" aria-hidden="true"><span class="jr-mobile-label">Step 1 of 12 · Start</span><span class="jr-mobile-track"><span class="jr-rail-fill"></span></span></div>
 
-        <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row items-center gap-6 md:gap-12 relative z-10">
-
-            <!-- Right: Visual Sequence Graphic (shown above text on mobile) -->
-            <div class="order-1 md:order-2 md:w-1/2 flex justify-center items-center w-full" id="scroll-graphic-container">
-                <div class="relative w-40 h-40 md:w-full md:max-w-md md:aspect-square flex items-center justify-center">
-                    <!-- Abstract Visualization -->
-                    <div id="seq-circle-1" class="sequence-ring absolute inset-0 rounded-full border-solid border-[10px] border-gray-200" style="transform:scale(0.9)"></div>
-                    <div id="seq-circle-2" class="sequence-ring absolute inset-4 rounded-full border-4 border-dashed border-gray-300" style="transform:rotate(45deg) scale(0.75)"></div>
-                    <div id="seq-circle-3" class="sequence-ring absolute inset-12 rounded-full border-solid border-[8px] border-brand-green" style="transform:scale(0.5); opacity:0"></div>
-                    <div id="seq-center" class="absolute w-24 h-24 bg-brand-navy rounded-full flex items-center justify-center shadow-xl text-white text-3xl" style="transform:scale(0.5)">
-                        <i id="seq-icon" class="fas fa-users"></i>
+            <ol class="jr-scenes">
+                <!-- 1 Start -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">01</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 1 · You</span>
+                        <h3>Create your free account</h3>
+                        <p>Sign up in the portal in about two minutes. Tell us your school, programme and year of study, and a short placement quiz shows where you should start.</p>
                     </div>
-                </div>
-            </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-win jr-l2">
+                            <div class="jr-bar"><i></i><i></i><i></i><span>portal · Create account</span></div>
+                            <div class="jr-body">
+                                <div class="jr-field" data-at=".1"><small>Full name</small><span>Your name</span></div>
+                                <div class="jr-field" data-at=".3"><small>Medical school</small><span>Picked from the World Directory</span></div>
+                                <div class="jr-field-row">
+                                    <div class="jr-field" data-at=".5"><small>Programme</small><span>Medicine</span></div>
+                                    <div class="jr-field" data-at=".6"><small>Year of study</small><span>Year 3</span></div>
+                                </div>
+                                <div class="jr-btn" data-at=".8">Create account <i class="fas fa-check"></i></div>
+                            </div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="top:6%;right:-4%" data-at=".85"><i class="fas fa-gift"></i> Free to create</div>
+                        <div class="jr-chip jr-l1" style="bottom:4%;left:-6%" data-at=".95"><i class="fas fa-compass"></i> Placement quiz next</div>
+                    </div>
+                </li>
 
-            <!-- Left: Text Stages -->
-            <div class="order-2 md:order-1 md:w-1/2 flex flex-col gap-12 relative w-full">
-                <!-- Progress Line -->
-                <div class="absolute left-4 top-4 bottom-4 w-1 bg-gray-200 rounded-full z-0">
-                    <div id="scroll-progress-bar" class="w-full bg-brand-green rounded-full h-0"></div>
-                </div>
+                <!-- 2 Learn -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">02</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 2 · You</span>
+                        <h3>Learn the method</h3>
+                        <p>Short Academy lessons teach research from zero: study designs, searching, appraisal, statistics and writing. You learn each skill just before you need it.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-win jr-l2">
+                            <div class="jr-bar"><i></i><i></i><i></i><span>portal · The Academy</span></div>
+                            <div class="jr-body">
+                                <div class="jr-meter"><span style="width:calc(var(--p) * 100%)"></span></div>
+                                <div class="jr-lesson" data-at=".15"><i class="fas fa-circle-check"></i> What makes a good research question</div>
+                                <div class="jr-lesson" data-at=".35"><i class="fas fa-circle-check"></i> Study designs and evidence levels</div>
+                                <div class="jr-lesson" data-at=".55"><i class="fas fa-circle-check"></i> Searching databases well</div>
+                                <div class="jr-lesson" data-at=".75"><i class="fas fa-circle-check"></i> Critical appraisal</div>
+                                <div class="jr-lesson" data-at=".9"><i class="fas fa-circle-check"></i> Statistics you will actually use</div>
+                            </div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="top:-2%;left:-6%" data-at=".5"><i class="fas fa-play"></i> Video + quiz</div>
+                        <div class="jr-chip jr-l1" style="bottom:2%;right:-4%" data-at=".9"><i class="fas fa-award"></i> Marked by a tutor</div>
+                    </div>
+                </li>
 
-                <div class="scroll-step active pl-12 relative z-10" id="step-0">
-                    <div class="step-num w-8 h-8 rounded-full flex items-center justify-center absolute left-0 top-1 font-bold text-sm">1</div>
-                    <h3 class="text-3xl font-bold mb-2">Join</h3>
-                    <p class="text-lg">Become a part of a global network. Connect with peers and mentors.</p>
-                </div>
-                <div class="scroll-step pl-12 relative z-10" id="step-1">
-                    <div class="step-num w-8 h-8 rounded-full flex items-center justify-center absolute left-0 top-1 font-bold text-sm">2</div>
-                    <h3 class="text-3xl font-bold mb-2">Get Placed</h3>
-                    <p class="text-lg">Match with active, structured research projects aligned with your goals.</p>
-                </div>
-                <div class="scroll-step pl-12 relative z-10" id="step-2">
-                    <div class="step-num w-8 h-8 rounded-full flex items-center justify-center absolute left-0 top-1 font-bold text-sm">3</div>
-                    <h3 class="text-3xl font-bold mb-2">Contribute</h3>
-                    <p class="text-lg">Engage in methodology, data collection, and meaningful scientific analysis.</p>
-                </div>
-                <div class="scroll-step pl-12 relative z-10" id="step-3">
-                    <div class="step-num w-8 h-8 rounded-full flex items-center justify-center absolute left-0 top-1 font-bold text-sm">4</div>
-                    <h3 class="text-3xl font-bold mb-2">Write</h3>
-                    <p class="text-lg">Draft manuscripts under expert supervision, mastering academic writing.</p>
-                </div>
-                <div class="scroll-step pl-12 relative z-10" id="step-4">
-                    <div class="step-num w-8 h-8 rounded-full flex items-center justify-center absolute left-0 top-1 font-bold text-sm">5</div>
-                    <h3 class="text-3xl font-bold mb-2">Publish</h3>
-                    <p class="text-lg">Achieve authorship on real published work and present at conferences.</p>
-                </div>
-            </div>
+                <!-- 3 Question -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">03</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 3 · You + mentor</span>
+                        <h3>Shape a research question</h3>
+                        <p>A curiosity from the wards becomes a clear question that research can answer. We use PICO: who, what is tried, compared with what, and which outcome.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-pico jr-l2">
+                            <div class="jr-pbox" data-at=".1"><b>P</b><small>Population</small>Adults in intensive care</div>
+                            <div class="jr-pbox" data-at=".3"><b>I</b><small>Intervention</small>Early mobilisation</div>
+                            <div class="jr-pbox" data-at=".5"><b>C</b><small>Comparison</small>Usual care</div>
+                            <div class="jr-pbox" data-at=".7"><b>O</b><small>Outcome</small>Delirium</div>
+                        </div>
+                        <div class="jr-question jr-l3" data-at=".85">“In adults in intensive care, does early mobilisation reduce delirium compared with usual care?”</div>
+                        <div class="jr-chip jr-l1" style="top:-6%;right:0" data-at=".4"><i class="fas fa-lightbulb"></i> Example project</div>
+                    </div>
+                </li>
+
+                <!-- 4 Team -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">04</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 4 · Your team</span>
+                        <h3>Meet your team</h3>
+                        <p>You join a small team of students from different countries, led by a mentor who has published before. Your team meets on video and works in one shared project space.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-team jr-l2">
+                            <div class="jr-orbit"></div>
+                            <div class="jr-mentor"><i class="fas fa-user-doctor"></i><small>Mentor</small></div>
+                            <div class="jr-av" style="--x:0;--y:-150px" data-at=".1">NG</div>
+                            <div class="jr-av" style="--x:142px;--y:-46px" data-at=".25">RS</div>
+                            <div class="jr-av" style="--x:88px;--y:121px" data-at=".4">SL</div>
+                            <div class="jr-av" style="--x:-88px;--y:121px" data-at=".55">IN</div>
+                            <div class="jr-av jr-you" style="--x:-142px;--y:-46px" data-at=".7">You</div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="bottom:0;right:-2%" data-at=".85"><i class="fas fa-video"></i> Team calls on Google Meet</div>
+                    </div>
+                </li>
+
+                <!-- 5 Plan -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">05</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 5 · Your team</span>
+                        <h3>Write the plan first</h3>
+                        <p>Before anyone touches data, the team writes a protocol: what counts, where to search and how to analyse. Deciding first keeps the review honest.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-doc jr-l2">
+                            <h4>Review protocol</h4>
+                            <div class="jr-li" data-at=".1"><i class="fas fa-square-check"></i> Objectives</div>
+                            <div class="jr-li" data-at=".3"><i class="fas fa-square-check"></i> Which studies count</div>
+                            <div class="jr-li" data-at=".5"><i class="fas fa-square-check"></i> Search plan</div>
+                            <div class="jr-li" data-at=".7"><i class="fas fa-square-check"></i> Analysis plan</div>
+                            <div class="jr-stamp" data-at=".85">Agreed by the team</div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="top:4%;right:-4%" data-at=".6"><i class="fas fa-comments"></i> Mentor reviews it</div>
+                    </div>
+                </li>
+
+                <!-- 6 Search -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">06</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 6 · Your team</span>
+                        <h3>Search the literature</h3>
+                        <p>One shared search strategy runs across the major medical databases, so nothing important is missed and anyone could repeat it.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-win jr-l2">
+                            <div class="jr-bar"><i></i><i></i><i></i><span>portal · Search log</span></div>
+                            <div class="jr-body">
+                                <div class="jr-db" data-at=".1"><span>PubMed / MEDLINE</span><b data-count="812" data-from=".1" data-to=".3">0</b></div>
+                                <div class="jr-db" data-at=".3"><span>Embase</span><b data-count="904" data-from=".3" data-to=".5">0</b></div>
+                                <div class="jr-db" data-at=".5"><span>Cochrane Library</span><b data-count="176" data-from=".5" data-to=".65">0</b></div>
+                                <div class="jr-db" data-at=".65"><span>Scopus</span><b data-count="292" data-from=".65" data-to=".8">0</b></div>
+                                <div class="jr-total"><span>Records found</span><b data-count="2184" data-from=".1" data-to=".85">0</b></div>
+                            </div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="top:-4%;left:-6%" data-at=".2"><i class="fas fa-magnifying-glass"></i> Same strategy everywhere</div>
+                    </div>
+                </li>
+
+                <!-- 7 Screen -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">07</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 7 · You + a second reviewer</span>
+                        <h3>Screen every study</h3>
+                        <p>Two people check every record on their own and the portal compares their decisions. When they disagree, the mentor decides.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-funnel jr-l2">
+                            <div class="jr-fstep" style="--w:100%"><span>Records found</span><b>2,184</b></div>
+                            <div class="jr-fstep" style="--w:82%" data-at=".2"><span>After duplicates removed</span><b data-count="1520" data-from=".2" data-to=".4">0</b></div>
+                            <div class="jr-fstep" style="--w:62%" data-at=".45"><span>Titles &amp; abstracts kept</span><b data-count="96" data-from=".45" data-to=".65">0</b></div>
+                            <div class="jr-fstep jr-hl" style="--w:44%" data-at=".7"><span>Studies included</span><b data-count="18" data-from=".7" data-to=".85">0</b></div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="bottom:8%;left:-2%" data-at=".3"><i class="fas fa-user-check"></i> Reviewer A: include</div>
+                        <div class="jr-chip jr-l1" style="bottom:-4%;left:10%" data-at=".4"><i class="fas fa-user-check"></i> Reviewer B: include</div>
+                    </div>
+                </li>
+
+                <!-- 8 Collect -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">08</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 8 · Your team</span>
+                        <h3>Collect the data</h3>
+                        <p>Each member takes a share of the included studies and records the numbers in one shared form. A teammate double-checks every entry.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-win jr-l2">
+                            <div class="jr-bar"><i></i><i></i><i></i><span>portal · Data extraction</span></div>
+                            <div class="jr-body">
+                                <table class="jr-table">
+                                    <tr><th>Study</th><th>Patients</th><th>Delirium</th><th>Checked</th></tr>
+                                    <tr data-at=".1"><td>Study 1</td><td>104</td><td>21</td><td><i class="fas fa-check"></i></td></tr>
+                                    <tr data-at=".3"><td>Study 2</td><td>200</td><td>37</td><td><i class="fas fa-check"></i></td></tr>
+                                    <tr data-at=".5"><td>Study 3</td><td>86</td><td>19</td><td><i class="fas fa-check"></i></td></tr>
+                                    <tr data-at=".7"><td>Study 4</td><td>150</td><td>24</td><td><i class="fas fa-check"></i></td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="bottom:2%;left:-6%" data-at=".6"><i class="fas fa-user-group"></i> Entered once, checked twice</div>
+                    </div>
+                </li>
+
+                <!-- 9 Analyse -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">09</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 9 · Your team + mentor</span>
+                        <h3>Analyse the results</h3>
+                        <p>The studies are combined into one answer, often a meta-analysis shown as a forest plot. You learn to read and explain it, not just produce it.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-win jr-l2">
+                            <div class="jr-bar"><i></i><i></i><i></i><span>Forest plot · example</span></div>
+                            <div class="jr-body">
+                                <svg class="jr-forest" viewBox="0 0 320 190">
+                                    <line class="jr-axis" x1="170" y1="8" x2="170" y2="182"/>
+                                    <g class="jr-row" style="--k:0"><line x1="96" y1="25" x2="190" y2="25"/><rect x="137" y="19" width="12" height="12"/></g>
+                                    <g class="jr-row" style="--k:1"><line x1="110" y1="55" x2="168" y2="55"/><rect x="132" y="47" width="16" height="16"/></g>
+                                    <g class="jr-row" style="--k:2"><line x1="84" y1="85" x2="200" y2="85"/><rect x="138" y="80" width="10" height="10"/></g>
+                                    <g class="jr-row" style="--k:3"><line x1="104" y1="115" x2="178" y2="115"/><rect x="134" y="108" width="14" height="14"/></g>
+                                    <polygon class="jr-diamond" points="114,160 138,151 162,160 138,169"/>
+                                    <text x="10" y="164">Combined</text>
+                                    <text x="10" y="29">Study 1</text><text x="10" y="59">Study 2</text><text x="10" y="89">Study 3</text><text x="10" y="119">Study 4</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="bottom:-6%;right:-4%" data-at=".85"><i class="fas fa-chart-simple"></i> One combined answer</div>
+                    </div>
+                </li>
+
+                <!-- 10 Write -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">10</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 10 · Everyone</span>
+                        <h3>Write the paper together</h3>
+                        <p>Your mentor gives each person a section, table or figure. Everyone writes their part, then everyone reads the whole draft before it moves on.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-doc jr-l2">
+                            <h4>Manuscript draft</h4>
+                            <div class="jr-sec" data-at=".05"><span class="jr-tag">NG</span>Introduction<em style="--s:0"></em></div>
+                            <div class="jr-sec" data-at=".2"><span class="jr-tag">RS</span>Methods<em style="--s:.15"></em></div>
+                            <div class="jr-sec" data-at=".35"><span class="jr-tag jr-you">You</span>Results &amp; tables<em style="--s:.3"></em></div>
+                            <div class="jr-sec" data-at=".5"><span class="jr-tag">SL</span>Discussion<em style="--s:.45"></em></div>
+                            <div class="jr-sec" data-at=".65"><span class="jr-tag">IN</span>Figures<em style="--s:.6"></em></div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="bottom:4%;right:-6%" data-at=".85"><i class="fas fa-book-open-reader"></i> Whole team reads it all</div>
+                    </div>
+                </li>
+
+                <!-- 11 Submit -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">11</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 11 · Your team + mentor</span>
+                        <h3>Submit to a journal</h3>
+                        <p>Your mentor helps choose the right journal and guides the submission. When reviewers send comments, the team answers them together.</p>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-flow jr-l2">
+                            <i class="fas fa-paper-plane jr-plane"></i>
+                            <div class="jr-fl" data-at=".1"><b></b>Journal chosen</div>
+                            <div class="jr-fl" data-at=".3"><b></b>Submitted</div>
+                            <div class="jr-fl" data-at=".5"><b></b>Peer review</div>
+                            <div class="jr-fl" data-at=".7"><b></b>Revisions answered</div>
+                            <div class="jr-fl jr-hl" data-at=".9"><b></b>Accepted</div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="top:0;right:-4%" data-at=".55"><i class="fas fa-reply-all"></i> Reply to reviewers</div>
+                    </div>
+                </li>
+
+                <!-- 12 Publish -->
+                <li class="jr-scene">
+                    <span class="jr-num" aria-hidden="true">12</span>
+                    <div class="jr-copy">
+                        <span class="jr-who">Step 12 · You</span>
+                        <h3>Publish with your name on it</h3>
+                        <p>Authorship is earned by contribution and follows our published authorship policy. You leave with a real paper, real skills and a team you can work with again.</p>
+                        <a class="jr-cta" href="https://portal.siewaves.com/login/signup.php">Start step 1: create your free account <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="jr-visual" aria-hidden="true">
+                        <div class="jr-paper jr-l2">
+                            <small>Published article · example</small>
+                            <h4>Early mobilisation and delirium in intensive care: a systematic review and meta-analysis</h4>
+                            <p class="jr-authors">Author A, Author B, <mark>You</mark>, Author C, Author D, Mentor</p>
+                            <div class="jr-meta"><span>doi.org/10.xxxx/example</span><span>Peer reviewed</span></div>
+                        </div>
+                        <div class="jr-chip jr-l3" style="bottom:-8%;left:-4%" data-at=".3"><i class="fas fa-id-badge"></i> Ready for your ORCID record</div>
+                        <div class="jr-chip jr-l1" style="top:-10%;right:-2%" data-at=".5"><i class="fas fa-file-signature"></i> Authorship by contribution</div>
+                    </div>
+                </li>
+            </ol>
         </div>
     </div>
 </section>
@@ -393,8 +574,15 @@
                             <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Authorship on real published work</span></li>
                         </ul>
                     </div>
-                    <p class="text-sm text-gray-500 mb-8 font-medium">Subsidised by RJI and our global funders. Create a free account to see plans and student discounts.</p>
-                    <a href="/academy.html" class="block w-full py-4 bg-brand-green text-white rounded-full font-bold hover:bg-brand-forest transition shadow-lg text-center">Join The Academy</a>
+                    <div class="mb-8 text-left">
+                        <p class="text-xs font-bold uppercase tracking-widest text-gray-400">From</p>
+                        <p class="mt-1"><span class="text-5xl font-bold text-[#0D1425]">$30</span><span class="text-gray-500 font-medium"> / month</span></p>
+                        <p class="text-sm text-gray-500 mt-2">Longer plans cost less: $80 for 3 months, $160 for 6 months, $300 for a year.</p>
+                        <p class="text-sm text-gray-500 mt-2"><i class="fas fa-circle-check text-[#2F6BE8] mr-1"></i> Includes the Community free once you finish Part 1.</p>
+                        <div class="mt-4 rounded-xl bg-[#EEF4FE] border border-[#D6E4FC] p-4 text-sm text-[#154982] leading-relaxed"><i class="fas fa-tag mr-1"></i> <b>You may be eligible for a discount.</b> Current students at schools in low- and lower-middle-income countries get 50% off automatically, and partner institutions have special rates. Create your free account to check yours.</div>
+                    </div>
+                    <a href="https://portal.siewaves.com/login/signup.php" class="block w-full py-4 bg-brand-green text-white rounded-full font-bold hover:bg-brand-forest transition shadow-lg text-center">Join The Academy</a>
+                    <a href="/academy.html" class="block text-center mt-4 text-sm font-bold text-brand-forest hover:text-brand-green">Learn more about the Academy &rarr;</a>
                 </div>
             </div>
             <div class="bg-white rounded-3xl card-hover border border-gray-100 shadow-sm flex flex-col overflow-hidden">
@@ -412,8 +600,14 @@
                             <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Professional Networking</span></li>
                         </ul>
                     </div>
-                    <p class="text-sm text-gray-500 mb-8 font-medium">Subsidised by RJI and our global funders. Create a free account to see plans and student discounts.</p>
-                    <a href="/community.html" class="block w-full py-4 bg-brand-navy text-white rounded-full font-bold hover:bg-brand-green transition shadow-lg text-center">Join the community</a>
+                    <div class="mb-8 text-left">
+                        <p class="text-xs font-bold uppercase tracking-widest text-gray-400">From</p>
+                        <p class="mt-1"><span class="text-5xl font-bold text-[#0D1425]">$10</span><span class="text-gray-500 font-medium"> / month</span></p>
+                        <p class="text-sm text-gray-500 mt-2">Longer plans cost less: $25 for 3 months, $50 for 6 months, $95 for a year.</p>
+                        <div class="mt-4 rounded-xl bg-[#EEF4FE] border border-[#D6E4FC] p-4 text-sm text-[#154982] leading-relaxed"><i class="fas fa-tag mr-1"></i> <b>You may be eligible for a discount.</b> Current students at schools in low- and lower-middle-income countries get 50% off automatically, and partner institutions have special rates. Create your free account to check yours.</div>
+                    </div>
+                    <a href="https://portal.siewaves.com/login/signup.php" class="block w-full py-4 bg-brand-navy text-white rounded-full font-bold hover:bg-brand-green transition shadow-lg text-center">Join The Community</a>
+                    <a href="/community.html" class="block text-center mt-4 text-sm font-bold text-brand-forest hover:text-brand-green">Learn more about the Community &rarr;</a>
                 </div>
             </div>
         </div>
@@ -640,91 +834,6 @@ document.getElementById('checklistForm').addEventListener('submit', function(e) 
     }, 5000);
 })();
 
-// "How We Collaborate" scroll-triggered sequence
-(function() {
-    var wrapper = document.getElementById('scroll-sequence-wrapper');
-    if (!wrapper) return;
-
-    var steps = document.querySelectorAll('.scroll-step');
-    var progressBar = document.getElementById('scroll-progress-bar');
-    var seqIcon = document.getElementById('seq-icon');
-    var ring1 = document.getElementById('seq-circle-1');
-    var ring2 = document.getElementById('seq-circle-2');
-    var ring3 = document.getElementById('seq-circle-3');
-    var center = document.getElementById('seq-center');
-    var bgTint = document.getElementById('scroll-bg-tint');
-    var stepCounter = document.getElementById('scroll-step-counter');
-    var stepCounterNum = document.getElementById('scroll-step-counter-num');
-
-    var icons = ['fa-users', 'fa-route', 'fa-flask', 'fa-pen-nib', 'fa-award'];
-    var currentIndex = 0;
-
-    // Background tint gradually blends from cream through soft blue tones to a
-    // light green tone across the 5 steps, giving a continuous visual cue that
-    // the page is "moving" even when the person is mid-scroll between steps.
-    var tintStops = [
-        [244, 246, 247], // cream (start)
-        [232, 240, 250], // soft blue tint
-        [219, 234, 252], // deeper blue tint (peak)
-        [232, 240, 250], // soft blue tint (returning)
-        [244, 246, 247]  // cream (end, matches the section that follows)
-    ];
-
-    function lerp(a, b, t) { return a + (b - a) * t; }
-
-    function getTintColor(progress) {
-        var segments = tintStops.length - 1;
-        var pos = progress * segments;
-        var idx = Math.min(segments - 1, Math.floor(pos));
-        var localT = pos - idx;
-        var c0 = tintStops[idx];
-        var c1 = tintStops[idx + 1];
-        var r = Math.round(lerp(c0[0], c1[0], localT));
-        var g = Math.round(lerp(c0[1], c1[1], localT));
-        var b = Math.round(lerp(c0[2], c1[2], localT));
-        return 'rgb(' + r + ',' + g + ',' + b + ')';
-    }
-
-    function update() {
-        var rect = wrapper.getBoundingClientRect();
-        var scrollable = wrapper.offsetHeight - window.innerHeight;
-        var progress = scrollable > 0 ? -rect.top / scrollable : 0;
-        progress = Math.min(1, Math.max(0, progress));
-
-        progressBar.style.height = (progress * 100) + '%';
-        bgTint.style.backgroundColor = getTintColor(progress);
-
-        // Only show the floating step counter while the sequence is in view
-        var inView = rect.top < window.innerHeight && rect.bottom > 0;
-        stepCounter.style.opacity = inView ? '1' : '0';
-        stepCounter.style.pointerEvents = inView ? 'auto' : 'none';
-
-        var activeIndex = Math.min(steps.length - 1, Math.floor(progress * steps.length));
-        if (progress >= 1) activeIndex = steps.length - 1;
-
-        if (activeIndex !== currentIndex || progress === 0) {
-            steps.forEach(function(step, idx) {
-                step.classList.toggle('active', idx === activeIndex);
-            });
-            var newIcon = icons[activeIndex];
-            icons.forEach(function(ic) { seqIcon.classList.remove(ic); });
-            seqIcon.classList.add(newIcon);
-            currentIndex = activeIndex;
-            stepCounterNum.textContent = activeIndex + 1;
-        }
-
-        ring1.style.transform = 'scale(' + (0.9 + progress * 0.1) + ')';
-        ring2.style.transform = 'rotate(' + (45 + progress * 315) + 'deg) scale(' + (0.75 + progress * 0.25) + ')';
-        ring3.style.transform = 'scale(' + (0.5 + progress * 0.5) + ')';
-        ring3.style.opacity = Math.min(1, progress * 1.4 + 0.15);
-        center.style.transform = 'scale(' + (0.5 + progress * 0.5) + ')';
-    }
-
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-})();
-
 (async function() {
     var grid = document.getElementById('homePulseGrid');
     try {
@@ -745,5 +854,6 @@ function escHtml(str) {
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 </script>
+<script src="/journey.js" defer></script>
 </body>
 </html>
