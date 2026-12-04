@@ -43,7 +43,6 @@ const nav=document.getElementById('journey-nav');
 const count=document.getElementById('journey-count');
 const phase=document.getElementById('journey-phase');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mobile=matchMedia('(max-width:800px)');
 const pad=i=>String(i+1).padStart(2,'0');
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>x*x*(3-2*x);
@@ -57,7 +56,7 @@ function draw(i,p=0){
  root.querySelector('.demo-subcaption').textContent=['Your starting point','Learning you can put to work','A question taking shape','A place on the team','A clear plan of action','An unlimited in-house library','In-house screening · no extra subscription','Evidence ready to compare','Illustrative analysis','A manuscript taking shape','Ready for journal review','After peer review and acceptance'][i];
  count.textContent=pad(i)+' / 12';
  phase.textContent=i<4?'Find your footing':i<9?'Build the evidence':'Share the discovery';
- nav.querySelectorAll('button').forEach((b,j)=>{if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+ nav.querySelectorAll('button').forEach((b,j)=>{if(i===j){b.setAttribute('aria-current','step');nav.scrollLeft=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;}else b.removeAttribute('aria-current');});
  root.querySelectorAll('[data-demo-action]').forEach(b=>b.addEventListener('click',()=>play(i)));
  if(window.lucide)lucide.createIcons();
  }
@@ -74,11 +73,11 @@ function draw(i,p=0){
 }
 function play(i){cancelAnimationFrame(animation);if(reduced){draw(i,1);return;}const start=performance.now();function tick(now){const p=clamp((now-start)/2200);draw(i,p*.8);if(p<1)animation=requestAnimationFrame(tick);}animation=requestAnimationFrame(tick);}
 function layout(){unit=Math.max(420,innerHeight*.75);runway.style.height=(unit*12+document.querySelector('.journey-sticky').offsetHeight)+'px';update();}
-function update(){queued=false;if(mobile.matches||reduced)return;const offset=scrollY+stickyTop()-runwayTop();const position=clamp(offset/unit,0,11.99);const i=Math.floor(position);draw(i,position-i);}
+function update(){queued=false;if(reduced)return;const offset=scrollY+stickyTop()-runwayTop();const position=clamp(offset/unit,0,11.99);const i=Math.floor(position);draw(i,position-i);}
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
 window.addEventListener('wheel',()=>cancelAnimationFrame(animation),{passive:true});
 window.addEventListener('touchstart',()=>cancelAnimationFrame(animation),{passive:true});
 window.addEventListener('resize',layout);
-nav.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{cancelAnimationFrame(animation);if(mobile.matches||reduced){draw(i,0);play(i);window.scrollTo({top:root.getBoundingClientRect().top+scrollY-stickyTop()-8,behavior:reduced?'auto':'smooth'});}else{window.scrollTo({top:runwayTop()-stickyTop()+(i+.03)*unit,behavior:'smooth'});}}));
+nav.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{cancelAnimationFrame(animation);if(reduced){draw(i,0);play(i);window.scrollTo({top:root.getBoundingClientRect().top+scrollY-stickyTop()-8,behavior:reduced?'auto':'smooth'});}else{window.scrollTo({top:runwayTop()-stickyTop()+(i+.03)*unit,behavior:'smooth'});}}));
 draw(0,0);layout();if(window.lucide)lucide.createIcons();
 })();

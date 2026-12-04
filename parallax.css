@@ -134,17 +134,25 @@
  #how-it-works .journey-heading h2{font-size:38px;letter-spacing:-1.6px}
  #how-it-works .journey-intro{display:block}
  #how-it-works .scroll-caption{display:none}
- #how-it-works .journey-runway{height:auto!important}
- #how-it-works .journey-sticky{position:relative;top:0;height:auto;min-height:0;max-height:none;overflow:visible}
- #how-it-works .journey-phase{padding-top:15px;font-size:11px}
- #how-it-works .journey-stage{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding-block:28px;max-height:none}
- #how-it-works .journey-copy h3{font-size:29px}
- #how-it-works .journey-copy ul{grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:20px}
- #how-it-works .journey-copy li{font-size:12px}
- #how-it-works .journey-copy .step-tag{font-size:11px}
- #how-it-works .journey-navigation{padding-top:0}
- #how-it-works .journey-navigation nav{justify-content:flex-start;gap:4px}
- #how-it-works .journey-navigation button{font-size:12px;min-height:44px;padding:8px 10px}
+ /* phones and narrow windows: the stage stays pinned and follows the scroll, compacted to fit one screen */
+ #how-it-works .journey-sticky{min-height:0;max-height:none;justify-content:flex-start}
+ #how-it-works .journey-phase{padding-top:12px;font-size:11px}
+ #how-it-works .journey-stage{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;padding-block:12px;max-height:none;flex:1;min-height:0}
+ #how-it-works .journey-copy h3{font-size:24px}
+ #how-it-works .journey-copy .step-tag{font-size:11px;margin-bottom:8px}
+ #how-it-works .journey-copy ul{grid-template-columns:1fr;gap:4px;margin-top:10px}
+ #how-it-works .journey-copy li{font-size:12px;line-height:1.5}
+ #how-it-works .journey-copy li:before{margin-top:7px}
+ #how-it-works .journey-copy li:nth-child(n+4){display:none}
+ #how-it-works .journey-navigation{padding-block:6px 10px}
+ #how-it-works .journey-navigation nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:2px;scrollbar-width:none}
+ #how-it-works .journey-navigation button{font-size:12px;min-height:36px;padding:6px 10px;flex:0 0 auto}
+ #how-it-works .journey-progress{margin-top:6px}
+ #how-it-works .study-disclosure{display:none}
+ #research-journey .work-window{min-height:290px}
+ #research-journey .work-body{min-height:250px;padding:18px}
+ #research-journey .work-body h4{font-size:19px;margin-bottom:12px}
+ #research-journey .demo-subcaption{display:none}
 }
-@media(max-width:420px){#how-it-works .journey-copy ul{grid-template-columns:1fr}}
+@media(max-width:800px) and (max-height:700px){#how-it-works .journey-copy ul{display:none}}
 @media(prefers-reduced-motion:reduce){#how-it-works .journey-runway{height:auto!important}#how-it-works .journey-sticky{position:relative;top:0;height:auto;min-height:0}#how-it-works .journey-stage{padding-block:45px}}
