@@ -256,9 +256,7 @@
 <!-- ADMIN (revealed by Shift+R then Shift+J) -->
 <div class="admin-panel">
     <div class="admin-menu" id="adminMenu">
-        <button onclick="triggerManualUpdate()"><i class="fas fa-rotate mr-2 text-blue-500"></i>Force Update Now</button>
         <button onclick="showStats()"><i class="fas fa-chart-bar mr-2 text-green-500"></i>View Stats</button>
-        <button onclick="clearAllPosts()" class="danger"><i class="fas fa-trash mr-2"></i>Clear All Posts</button>
     </div>
     <button class="admin-btn" onclick="toggleAdminMenu()" title="Admin">
         <i class="fas fa-cog"></i>
@@ -335,33 +333,8 @@
 
 
 <script>
-const GEMINI_MODEL = 'gemini-2.5-flash-preview-04-17';
 const UPDATE_INTERVAL  = 4 * 60 * 60 * 1000;
 const MAX_POSTS        = 50;
-
-const SOURCES = [
-    { name:'NEJM',               domain:'nejm.org',            query:'latest medical research NEJM New England Journal Medicine' },
-    { name:'The Lancet',         domain:'thelancet.com',        query:'latest research The Lancet medical journal' },
-    { name:'JAMA',               domain:'jamanetwork.com',      query:'latest JAMA Journal American Medical Association research' },
-    { name:'BMJ',                domain:'bmj.com',              query:'latest BMJ British Medical Journal research' },
-    { name:'Nature Medicine',    domain:'nature.com',           query:'latest Nature Medicine journal research' },
-    { name:'Science Daily',      domain:'sciencedaily.com',     query:'latest medical research Science Daily health' },
-    { name:'Medscape',           domain:'medscape.com',         query:'latest Medscape medical news clinical research' },
-    { name:'Stat News',          domain:'statnews.com',         query:'latest Stat News medical research health' },
-    { name:'Medical News Today', domain:'medicalnewstoday.com', query:'latest Medical News Today health research' }
-];
-
-const SANDRA_SYSTEM = `You are writing for Research Junction, a medical research education brand founded by Sandra Bakare MD, MBA.
-
-Sandra's voice is:
-- Authoritative but accessible — knowledgeable colleague, not a textbook
-- Direct and confident — no hedging, no filler
-- Passionate about research methodology and publication strategy  
-- Occasionally uses first-person commentary ("What this means for your research pipeline...")
-- Speaks to medical students, PhD candidates, clinicians, early-career researchers
-- Always connects findings to practical research implications
-
-Brand tone: Relatable, educational, occasionally punchy. Smart friend with an MD,MBA who reviews manuscripts for a living.`;
 
 let allPosts      = [];
 let currentFilter = 'all';
@@ -407,172 +380,28 @@ async function saveMeta(meta) {
 // ── Init ───────────────────────────────────────────────────────
 async function init() {
     setStatus('Loading The Pulse...', true);
-    const rawPosts = await getPosts();
-    allPosts = rawPosts.filter(p => p.sourceUrlVerified === true);
-    renderPosts(allPosts);
-
+    await runUpdate();
     const hashMatch = window.location.hash.match(/^#post-(.+)$/);
-    if (hashMatch) {
-        const sharedId = hashMatch[1];
-        if (allPosts.find(p => p.id === sharedId)) openPost(sharedId);
-    }
-
-    const meta = await getMeta();
-    const diff = Date.now() - (meta.lastUpdate || 0);
-
-    if (diff >= UPDATE_INTERVAL || allPosts.length === 0) {
-        await runUpdate();
-    } else {
-        const nextIn = UPDATE_INTERVAL - diff;
-        setStatus(`Live · ${allPosts.length} posts`, false);
-        scheduleNextUpdate(nextIn);
-        updateCountdown(nextIn);
-    }
+    if (hashMatch && allPosts.find(p => p.id === hashMatch[1])) openPost(hashMatch[1]);
 }
 
-// ── Update cycle ───────────────────────────────────────────────
+// ── Refresh ────────────────────────────────────────────────────
+// Posts are written every 4 hours by the GitHub Action (.github/workflows/pulse-sync.yml).
+// This page only reads them, so no AI key or proxy is exposed to visitors.
 async function runUpdate() {
     if (isUpdating) return;
     isUpdating = true;
-    setStatus('Scanning journals for new research...', true);
-
     try {
-        const usedUrls = await getUsedUrls();
-        const shuffled = [...SOURCES].sort(() => Math.random() - 0.5).slice(0, 6);
-
-        for (const source of shuffled) {
-            setStatus(`Reading ${source.name}...`, true);
-            try {
-                const post = await generatePostFromSource(source, usedUrls);
-                if (post && post.sourceUrlVerified) {
-                    usedUrls.push(post.sourceUrl || post.title);
-                    allPosts = [post, ...allPosts].slice(0, MAX_POSTS);
-                    renderPosts(allPosts);
-                } else if (post) {
-                    console.log(`[${source.name}] discarded: no verified source link`);
-                }
-            } catch(e) { console.warn(`Failed for ${source.name}:`, e); }
-        }
-
-        allPosts = allPosts.filter(p => p.sourceUrlVerified === true);
-        await savePosts(allPosts);
-        await saveUsedUrls(usedUrls.slice(-500));
-        await saveMeta({ lastUpdate: Date.now() });
-
-        setStatus(`Live · ${allPosts.length} posts · Updated ${new Date().toLocaleTimeString()}`, false);
-        scheduleNextUpdate(UPDATE_INTERVAL);
-        updateCountdown(UPDATE_INTERVAL);
-
-    } catch(e) {
-        setStatus('Update failed — will retry in 4 hours', false);
-        console.error(e);
+        allPosts = (await getPosts()).filter(p => p.sourceUrlVerified === true);
+        renderPosts(allPosts);
+        const meta = await getMeta();
+        const nextIn = Math.max(10 * 60 * 1000, UPDATE_INTERVAL - (Date.now() - (meta.lastUpdate || 0)));
+        setStatus(`Live · ${allPosts.length} posts`, false);
+        scheduleNextUpdate(nextIn);
+        updateCountdown(nextIn);
     } finally {
         isUpdating = false;
     }
-}
-
-// ── Generate post ──────────────────────────────────────────────
-async function generatePostFromSource(source, usedUrls) {
-    const writePromptTemplate = `You are writing a post about this real, verified research article:
-
-Article title: {{ARTICLE_TITLE}}
-Source: {{SOURCE_NAME}}
-Verified facts: {{BRIEF_SUMMARY}}
-
-First, decide: is this article significant enough for a FULL POST (major findings, clinical impact, broad relevance) or a QUICK DIGEST (interesting but narrower scope)?
-
-Then write the post using ONLY the verified facts above — do not invent additional findings, statistics, or details not present in the brief. Respond with ONLY valid JSON matching this schema:
-
-{
-  "title": "compelling headline under 12 words",
-  "source": "{{SOURCE_NAME}}",
-  "format": "full",
-  "category": "one of: Clinical Research | AI in Medicine | Oncology | Cardiology | Infectious Disease | Mental Health | Surgery | Public Health | Neurology | Pharmacology",
-  "summary": "2 sentence plain-language summary for the card preview",
-  "content": "full markdown content of the post"
-}
-
-For FULL POST content structure:
-# [title]
-## What The Research Found
-[findings]
-## Why This Matters For Your Research
-[implications]
-## The Research Junction Take
-[Sandra's commentary]
-**Key Takeaway:** [one bold sentence]
----
-*Originally reported by {{SOURCE_NAME}}. Reframed for the Research Junction community.*
-
-For QUICK DIGEST (use "digest" as format value):
-# [title]
-**The headline finding:** [one sentence]
-**Key findings:**
-- [point 1]
-- [point 2]
-- [point 3]
-**Why researchers should care:** [2 sentences]
-**Sandra's take:** *[one punchy sentence]*
----
-*Originally reported by {{SOURCE_NAME}}. Curated for the Research Junction community.*`;
-
-    const response = await fetch('/.netlify/functions/anthropic-proxy', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            sourceName: source.name,
-            usedUrls,
-            systemPrompt: SANDRA_SYSTEM,
-            writePromptTemplate
-        })
-    });
-
-    if (!response.ok) throw new Error('Proxy ' + response.status);
-    const data = await response.json();
-    if (data.error) throw new Error(data.error);
-
-    if (data.skipped) {
-        console.log(`[${source.name}] skipped: ${data.reason}`);
-        return null;
-    }
-
-    console.log(`[DEBUG ${source.name}] sourceUrl:`, data.sourceUrl, '| verified:', data.sourceUrlVerified, '| finishReason:', data.finishReason);
-
-    const raw = (data.text || '').trim();
-
-    // Extract JSON robustly — find outermost { } and attempt parse
-    const start = raw.indexOf('{');
-    const end   = raw.lastIndexOf('}');
-    if (start === -1 || end === -1) throw new Error('No JSON in response');
-
-    let jsonStr = raw.slice(start, end + 1);
-
-    // Fix common Gemini JSON issues:
-    // 1. Unescaped newlines inside string values
-    jsonStr = jsonStr.replace(/(?<=[":,\[\{]\s*"[^"]*?)\n(?=[^"]*?")/g, '\\n');
-    // 2. Truncate at last complete field if JSON is cut off
-    let post;
-    try {
-        post = JSON.parse(jsonStr);
-    } catch(parseErr) {
-        // Try to salvage by truncating to last valid comma-terminated field
-        const lastComma = jsonStr.lastIndexOf('",');
-        if (lastComma > 0) {
-            try {
-                post = JSON.parse(jsonStr.slice(0, lastComma + 1) + '"_truncated":true}');
-            } catch(e2) {
-                throw new Error('JSON parse failed: ' + parseErr.message);
-            }
-        } else {
-            throw new Error('JSON parse failed: ' + parseErr.message);
-        }
-    }
-    post.id          = 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-    post.publishedAt = new Date().toISOString();
-    post.sourceUrl         = data.sourceUrl || null;
-    post.sourceUrlVerified = !!data.sourceUrlVerified;
-
-    return post;
 }
 
 // ── Render ─────────────────────────────────────────────────────
@@ -776,15 +605,6 @@ function filterPosts(source, btn) {
 
 // ── Admin ──────────────────────────────────────────────────────
 function toggleAdminMenu() { document.getElementById('adminMenu').classList.toggle('open'); }
-async function triggerManualUpdate() { document.getElementById('adminMenu').classList.remove('open'); await runUpdate(); }
-async function clearAllPosts() {
-    if (!confirm('Clear all posts and reset the feed?')) return;
-    document.getElementById('adminMenu').classList.remove('open');
-    await window.db.ref('pulse').remove();
-    allPosts = [];
-    renderPosts([]);
-    await runUpdate();
-}
 async function showStats() {
     document.getElementById('adminMenu').classList.remove('open');
     const usedUrls = await getUsedUrls();
