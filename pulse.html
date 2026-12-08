@@ -7,122 +7,46 @@
     <link rel="canonical" href="https://researchjunction.org/pulse.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Research Junction Institute">
-    <meta property="og:title" content="The Pulse: Medical Research News and Insights | Research Junction Institute">
-    <meta property="og:description" content="Medical research news from leading journals, curated and explained for students, researchers and clinicians.">
+    <meta property="og:title" content="The Pulse: News, Publications and Achievements | Research Junction Institute">
+    <meta property="og:description" content="News from Research Junction Institute: the peer-reviewed papers our teams publish, explained in plain language, our milestones, and a publications library you can cite.">
     <meta property="og:url" content="https://researchjunction.org/pulse.html">
     <meta property="og:image" content="https://researchjunction.org/research.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"The Pulse","url":"https://researchjunction.org/pulse.html","publisher":{"@type":"Organization","name":"Research Junction Institute","url":"https://researchjunction.org"}}</script>
     <!-- /SEO -->
-        <title>The Pulse: Medical Research News and Insights | Research Junction Institute</title>
-    <meta name="description" content="Medical research news from leading journals, curated and explained for students, researchers and clinicians.">
+    <title>The Pulse: News, Publications and Achievements | Research Junction Institute</title>
+    <meta name="description" content="News from Research Junction Institute: the peer-reviewed papers our teams publish, explained in plain language, our milestones, and a publications library you can cite.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#0D1425',
-                            green: '#2F6BE8',
-                            forest: '#154982',
-                            orange: '#72AEF4',
-                            cream: '#F4F6F7'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- Firebase MUST load before app script -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-    <script>
-        firebase.initializeApp({
-            apiKey: "AIzaSyAJfy7YT86H6eXVnZtMdyNtMhTPB80LLsI",
-            authDomain: "insight-3bbec.firebaseapp.com",
-            projectId: "insight-3bbec",
-            storageBucket: "insight-3bbec.firebasestorage.app",
-            messagingSenderId: "582201121128",
-            appId: "1:582201121128:web:f61c6323e8ac039524dedd",
-            databaseURL: "https://insight-3bbec-default-rtdb.firebaseio.com"
-        });
-        window.db = firebase.database();
-    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
-
-        :root { --blue:#2563eb; --dark:#0f172a; --mid:#1e293b; }
-
-        body { font-family:'Inter',sans-serif; background:#f0f7ff; color:var(--dark); }
-        .serif  { font-family:'Source Serif 4',serif; }
-        .grotesk{ font-family:'Inter',sans-serif; }
-
-        .glass-nav { background:rgba(255,255,255,0.9);backdrop-filter:blur(15px);border-bottom:1px solid rgba(0,0,0,0.05); }
-        .nav-link { padding:0.5rem 1rem;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;transition:all 0.2s;border-radius:999px; }
-        .nav-link:hover { color:var(--blue);background:rgba(37,99,235,0.06); }
-
-        .hero-banner { background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#2563eb 100%);padding:7rem 1.5rem 3rem; }
-
-        .filter-pill { padding:0.4rem 1rem;border-radius:999px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:1px solid #e2e8f0;background:white;color:#64748b;cursor:pointer;transition:all 0.2s; }
-        .filter-pill.active,.filter-pill:hover { background:var(--blue);border-color:var(--blue);color:white; }
-
-        .hero-card { background:white;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(15,23,42,0.12);cursor:pointer;transition:transform 0.3s,box-shadow 0.3s; }
-        .hero-card:hover { transform:translateY(-4px);box-shadow:0 30px 80px rgba(15,23,42,0.18); }
-
-        .post-card { background:white;border-radius:20px;overflow:hidden;border:1px solid #e2e8f0;cursor:pointer;transition:all 0.3s; }
-        .post-card:hover { border-color:var(--blue);transform:translateY(-3px);box-shadow:0 12px 32px rgba(37,99,235,0.1); }
-
-        .badge-full   { background:#eff6ff;color:#2563eb; }
-        .badge-digest { background:#fef3c7;color:#d97706; }
-        .badge { font-size:0.6rem;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;padding:3px 9px;border-radius:999px; }
-        .source-tag { font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#64748b; }
-
-        .modal-overlay { position:fixed;inset:0;z-index:200;background:rgba(15,23,42,0.75);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto; }
-        .modal-overlay.open { display:flex; }
-        .modal-box { background:white;border-radius:28px;width:100%;max-width:760px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.3);margin:auto; }
-
-        .post-body h1 { font-family:'Source Serif 4',serif;font-size:2rem;line-height:1.2;color:var(--dark);margin-bottom:0.5rem; }
-        .post-body h2 { font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.1em;margin-top:2rem;margin-bottom:0.6rem; }
-        .post-body h3 { font-family:'Inter',sans-serif;font-size:1rem;font-weight:700;color:var(--dark);margin-top:1.5rem;margin-bottom:0.4rem; }
-        .post-body p  { margin-bottom:1.1rem;line-height:1.8;color:#334155; }
-        .post-body ul,.post-body ol { margin-left:1.5rem;margin-bottom:1.1rem; }
-        .post-body li { margin-bottom:0.35rem;color:#334155; }
-        .post-body strong { color:var(--dark);font-weight:700; }
-        .post-body em    { font-style:italic;color:#475569; }
-        .post-body blockquote { border-left:4px solid var(--blue);padding:0.8rem 1.2rem;background:#eff6ff;border-radius:0 10px 10px 0;margin:1.5rem 0;font-style:italic;color:#334155; }
-        .post-body hr { border:none;border-top:1px solid #e2e8f0;margin:2rem 0; }
-
-        .status-bar { background:var(--dark);color:white;padding:0.5rem 1rem;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem; }
-
-        .skeleton { background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px; }
-        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
-
-        .pulse-dot { width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pdot 2s infinite; }
-        @keyframes pdot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
-
-        .admin-panel { position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;display:none; }
-        .admin-btn { width:48px;height:48px;background:var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.3);transition:all 0.2s;border:none;font-size:1rem; }
-        .admin-btn:hover { background:var(--blue);transform:scale(1.1); }
-        .admin-menu { position:absolute;bottom:56px;right:0;background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.15);padding:0.5rem;width:200px;display:none; }
-        .admin-menu.open { display:block; }
-        .admin-menu button { width:100%;text-align:left;padding:0.6rem 0.8rem;font-size:0.8rem;font-weight:600;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:background 0.2s;color:var(--dark); }
-        .admin-menu button:hover { background:#f1f5f9; }
-        .admin-menu button.danger { color:#ef4444; }
-        .admin-menu button.danger:hover { background:#fef2f2; }
+        body { background:#F4F6F7; color:#0D1425; }
+        .rj-pill { flex:none; padding:.45rem 1rem; border-radius:999px; font-size:.85rem; font-weight:600; color:#154982; background:#EEF4FD; border:1px solid transparent; cursor:pointer; white-space:nowrap; }
+        .rj-pill:hover { border-color:#72AEF4; }
+        .rj-pill.is-on { background:#2F6BE8; color:#fff; }
+        .rj-pill:focus-visible, .rj-btn:focus-visible, .rj-link:focus-visible { outline:3px solid #72AEF4; outline-offset:2px; }
+        .rj-post { background:#fff; border-radius:16px; padding:2rem; box-shadow:0 1px 3px rgba(13,20,37,.06); scroll-margin-top:9rem; }
+        .rj-post h2 { font-family:'Source Serif 4',Georgia,serif; font-size:1.6rem; line-height:1.25; font-weight:600; margin:.5rem 0 1rem; }
+        .rj-post p, .rj-post li { color:#334155; line-height:1.7; margin-bottom:.8rem; }
+        .rj-post ul { list-style:disc; padding-left:1.25rem; margin-bottom:.8rem; }
+        .rj-post a { color:#2F6BE8; }
+        .rj-meta { font-size:.8rem; color:#64748b !important; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+        .rj-tag { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#154982; background:#EEF4FD; padding:.2rem .6rem; border-radius:999px; }
+        .rj-authors { font-size:.85rem; color:#64748b !important; }
+        .rj-link { font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+        .rj-pub { background:#fff; border-radius:14px; padding:1.5rem; box-shadow:0 1px 3px rgba(13,20,37,.06); }
+        .rj-pubtitle { font-family:'Source Serif 4',Georgia,serif; font-size:1.15rem; font-weight:600; margin-bottom:.4rem; }
+        .rj-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.9rem; }
+        .rj-btn { font-size:.8rem; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid #2F6BE8; color:#2F6BE8; background:#fff; cursor:pointer; }
+        .rj-btn:hover { background:#2F6BE8; color:#fff; }
+        .rj-copied { margin-top:1rem; font-size:.85rem; color:#154982; min-height:1.2em; }
+        [hidden] { display:none !important; }
     </style>
     <link rel="stylesheet" href="/brand.css">
 </head>
-<body>
-
-<div class="status-bar" id="statusBar">
-    <div class="flex items-center gap-2">
-        <div class="pulse-dot" id="statusDot"></div>
-        <span id="statusText">Initializing The Pulse...</span>
-    </div>
-    <span id="nextUpdateText"></span>
-</div>
+<body class="overflow-x-hidden">
 
     <!-- COMPONENT: Global Navigation -->
     <!-- Global Navigation -->
@@ -173,97 +97,133 @@
     </div>
 </nav>
 
-
-<div class="hero-banner">
+<header class="bg-[#0D1425] text-white pt-40 pb-20 px-4">
     <div class="max-w-5xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/70 text-xs font-bold uppercase tracking-widest mb-5">
-            <i class="fas fa-satellite-dish text-blue-400"></i>
-            Auto-updating every 4 hours
-        </div>
-        <h1 class="serif text-5xl md:text-6xl text-white mb-3 leading-tight">The <em>Pulse</em></h1>
-        <p class="text-white/60 text-lg max-w-xl mx-auto">
-            Medical research intelligence, curated and reframed for researchers, clinicians, and academics — automatically.
-        </p>
+        <p class="text-[#72AEF4] text-xs font-semibold uppercase tracking-widest mb-4">News from Research Junction</p>
+        <h1 class="text-5xl md:text-6xl font-semibold mb-5 leading-tight">The Pulse</h1>
+        <p class="text-white/70 text-lg max-w-2xl mx-auto">What is happening at Research Junction Institute: our news, the papers our teams publish, and the milestones of our fellows.</p>
     </div>
-</div>
+</header>
 
 <div class="bg-white border-b border-slate-100 sticky top-20 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto">
-        <button class="filter-pill active" onclick="filterPosts('all', this)">All Sources</button>
-        <button class="filter-pill" onclick="filterPosts('NEJM', this)">NEJM</button>
-        <button class="filter-pill" onclick="filterPosts('The Lancet', this)">The Lancet</button>
-        <button class="filter-pill" onclick="filterPosts('JAMA', this)">JAMA</button>
-        <button class="filter-pill" onclick="filterPosts('BMJ', this)">BMJ</button>
-        <button class="filter-pill" onclick="filterPosts('Nature Medicine', this)">Nature Medicine</button>
-        <button class="filter-pill" onclick="filterPosts('Science Daily', this)">Science Daily</button>
-        <button class="filter-pill" onclick="filterPosts('Medscape', this)">Medscape</button>
-        <button class="filter-pill" onclick="filterPosts('Stat News', this)">Stat News</button>
-        <button class="filter-pill" onclick="filterPosts('Medical News Today', this)">MNT</button>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto" role="group" aria-label="Filter posts">
+        <button class="rj-pill is-on" data-filter="all" aria-pressed="true">All</button>
+        <button class="rj-pill" data-filter="news" aria-pressed="false">News</button>
+        <button class="rj-pill" data-filter="publication" aria-pressed="false">Publications</button>
+        <button class="rj-pill" data-filter="achievement" aria-pressed="false">Achievements</button>
+        <a class="rj-pill ml-auto" href="#library">Our publications library</a>
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 py-12" id="mainContent">
-    <div id="loadingSkeleton">
-        <div class="skeleton h-64 w-full mb-8 rounded-[28px]"></div>
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="skeleton h-48 rounded-[20px]"></div>
-            <div class="skeleton h-48 rounded-[20px]"></div>
-            <div class="skeleton h-48 rounded-[20px]"></div>
-        </div>
-    </div>
-    <div id="emptyState" class="hidden text-center py-24">
-        <i class="fas fa-satellite-dish text-5xl text-slate-200 mb-4"></i>
-        <h3 class="grotesk text-xl font-bold text-slate-400 mb-2">First run in progress</h3>
-        <p class="text-slate-400 text-sm max-w-sm mx-auto">The Pulse is scanning medical journals for the latest research. First posts will appear shortly.</p>
-    </div>
-    <div id="heroPost" class="hidden mb-10"></div>
-    <div id="postsGrid" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-</div>
+<main class="max-w-5xl mx-auto px-4 py-14">
+    <div class="grid gap-8" id="posts">
 
-<!-- POST MODAL -->
-<div class="modal-overlay" id="postModal" onclick="closeModal(event)">
-    <div class="modal-box" id="modalBox">
-        <div class="bg-slate-900 px-8 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <span class="badge" id="modalBadge"></span>
-                <span class="source-tag text-white/50" id="modalSource"></span>
-            </div>
-            <button onclick="closeModalDirect()" class="text-white/50 hover:text-white transition text-xl">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div class="p-8 md:p-10 post-body overflow-y-auto max-h-[75vh]" id="modalContent"></div>
-        <div class="px-8 py-5 border-t border-slate-100 flex items-center justify-between bg-slate-50 flex-wrap gap-3">
-            <a href="#" id="modalSourceLink" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-bold text-blue-600 hover:underline uppercase tracking-widest">
-                <i class="fas fa-external-link-alt mr-1"></i> Read Original
-            </a>
-            <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-1">Share</span>
-                <button onclick="shareNative()" title="Share this post"
-                        class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:border-slate-300 transition">
-                    <i class="fas fa-share-nodes text-sm"></i>
-                </button>
-                <button onclick="copyPostLink(this)" title="Copy link"
-                        class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-900 hover:border-slate-300 transition">
-                    <i class="fas fa-link text-sm"></i>
-                </button>
-            </div>
-            <span class="text-xs text-slate-400" id="modalTime"></span>
-        </div>
-    </div>
-</div>
+        <article class="rj-post" id="portal-open" data-type="news">
+            <p class="rj-meta"><span class="rj-tag">News</span> <time datetime="2026-12-08">8 December 2026</time></p>
+            <h2>The new Research Junction portal is open</h2>
+            <p>Everything Research Junction offers now lives in one place: <a href="https://myportal.researchjunction.org">myportal.researchjunction.org</a>. Creating an account is free.</p>
+            <ul>
+                <li><b>Opportunities.</b> Open calls for abstracts, posters and presentations, with the details, the deadline and the link to submit. Free for every member.</li>
+                <li><b>A placement questionnaire.</b> Five minutes of questions about your experience, after which we place you in the Academy or the Community at the right starting point.</li>
+                <li><b>Short courses.</b> The first is the Poster and Abstract course, with more to follow.</li>
+            </ul>
+            <p><a class="rj-link" href="/join.html">Join Research Junction</a></p>
+        </article>
 
-<!-- ADMIN (revealed by Shift+R then Shift+J) -->
-<div class="admin-panel">
-    <div class="admin-menu" id="adminMenu">
-        <button onclick="showStats()"><i class="fas fa-chart-bar mr-2 text-green-500"></i>View Stats</button>
-    </div>
-    <button class="admin-btn" onclick="toggleAdminMenu()" title="Admin">
-        <i class="fas fa-cog"></i>
-    </button>
-</div>
+        <article class="rj-post" id="geriatric-tbi" data-type="publication">
+            <p class="rj-meta"><span class="rj-tag">Publication</span> <time datetime="2026-09-22">22 September 2026</time> · Cureus</p>
+            <h2>In older adults with brain injury, health before the injury matters more than age</h2>
+            <p>Traumatic brain injury is becoming more common as populations age. Our team asked a practical question: for patients aged 60 and over, what best predicts how they will do?</p>
+            <p>We reviewed 20 observational studies covering 128,793 patients. Frailty and dependence in daily activities before the injury consistently predicted higher mortality, poorer recovery, longer hospital stays and less favourable discharge. Diabetes, chronic kidney disease and cardiovascular disease each made neurological recovery harder. Frailty scores predicted outcome better than age alone, even after accounting for how severe the injury was.</p>
+            <p><b>Why it matters:</b> routine frailty and comorbidity assessment should be part of how clinicians judge prognosis and plan care for older patients with brain injury.</p>
+            <p class="rj-authors">Badero OJ, Bakare S, Moosa MY, Taiwo O, Hammed S, Ngo P, Okirie CF, Ogunlade AA.</p>
+            <p><a class="rj-link" href="https://doi.org/10.7759/cureus.116746" target="_blank" rel="noopener">Read the paper</a></p>
+        </article>
 
+        <article class="rj-post" id="citations-150" data-type="achievement">
+            <p class="rj-meta"><span class="rj-tag">Achievement</span> <time datetime="2026-12-08">8 December 2026</time></p>
+            <h2>Our founder's work passes 150 citations</h2>
+            <p>Dr. Sandra Bakare's research has now been cited more than 150 times on Google Scholar, with an h-index of 7. Many of these papers were written with students and early-career clinicians, which is exactly what Research Junction exists to make possible.</p>
+            <p><a class="rj-link" href="https://scholar.google.com/citations?user=XT483uIAAAAJ&amp;hl=en" target="_blank" rel="noopener">See the Google Scholar profile</a></p>
+        </article>
+
+        <article class="rj-post" id="scaffolds" data-type="publication">
+            <p class="rj-meta"><span class="rj-tag">Publication</span> <time datetime="2026-04-20">20 April 2026</time> · Cureus</p>
+            <h2>Natural scaffolds cut recurrence after soft tissue reconstruction</h2>
+            <p>Surgeons rebuilding soft tissue often use biodegradable scaffolds to support healing, made either from natural or from synthetic materials. It has not been clear which works better.</p>
+            <p>Our systematic review and meta-analysis pooled 9 studies across several surgical fields. Natural scaffolds were linked to a much lower recurrence rate than synthetic ones (risk ratio 0.30), with consistent results across studies. Healing time and length of hospital stay did not differ significantly, and complications trended lower with natural scaffolds without reaching significance.</p>
+            <p><b>Why it matters:</b> natural scaffolds reduce recurrence and look at least as safe, while healing and hospital stay depend more on the surgical setting than on the scaffold chosen.</p>
+            <p class="rj-authors">Badero OJ, Bakare S, Okirie CF, Al-Awadh M.</p>
+            <p><a class="rj-link" href="https://doi.org/10.7759/cureus.107399" target="_blank" rel="noopener">Read the paper</a></p>
+        </article>
+
+        <article class="rj-post" id="covid-neurology" data-type="publication">
+            <p class="rj-meta"><span class="rj-tag">Publication</span> <time datetime="2026-01-18">18 January 2026</time> · Cureus</p>
+            <h2>COVID-19 affects the nervous system more widely than influenza or dengue</h2>
+            <p>Neurological problems became one of the most worrying features of COVID-19, but clinicians lacked a clear comparison with other viral infections. Our systematic review brought together 24 studies, from cohorts and trials to autopsy work and national surveillance data.</p>
+            <p>COVID-19 showed the widest and most severe range of neurological complications: stroke, encephalopathy, seizures, loss of smell, Guillain-Barré syndrome and nerve damage that could persist long after recovery. Complications from influenza were less frequent and mostly carried low mortality. Dengue caused a range of syndromes, but most patients recovered.</p>
+            <p><b>Why it matters:</b> people with COVID-19 benefit from early neurological assessment and structured follow-up after they recover.</p>
+            <p class="rj-authors">Bakare IS, Olaiya VO, Badero OJ, Okirie CF.</p>
+            <p><a class="rj-link" href="https://doi.org/10.7759/cureus.101817" target="_blank" rel="noopener">Read the paper</a></p>
+        </article>
+
+        <article class="rj-post" id="sleep-arrhythmia" data-type="publication">
+            <p class="rj-meta"><span class="rj-tag">Publication</span> <time datetime="2025-12-20">20 December 2025</time> · Sleep Science and Practice</p>
+            <h2>Insomnia is linked to atrial fibrillation, and women may be more vulnerable</h2>
+            <p>Sleep apnoea is well known to affect heart rhythm, but other common sleep disorders get far less attention. Our systematic review looked at insomnia and restless legs syndrome, and whether the links differ between women and men.</p>
+            <p>Across the studies that met our criteria, insomnia was consistently linked to a higher risk of atrial fibrillation and other arrhythmias, up to twice the risk in people with frequent insomnia. Poor sleep predicted new atrial fibrillation, particularly among women, although the risk was also seen in men. Restless legs syndrome showed a pattern of nervous system activity that could favour arrhythmias.</p>
+            <p><b>Why it matters:</b> prevention of arrhythmia may need to take sleep, and sex, into account. Larger studies and trials of insomnia treatment are needed.</p>
+            <p class="rj-authors">Bakare IS, Olori F, Okirie CF, Yousif H, Hamzah AO.</p>
+            <p><a class="rj-link" href="https://doi.org/10.1186/s41606-025-00164-5" target="_blank" rel="noopener">Read the paper</a></p>
+        </article>
+    </div>
+
+    <section id="library" class="mt-20 scroll-mt-40" aria-labelledby="library-heading">
+        <h2 id="library-heading" class="text-3xl md:text-4xl font-semibold text-[#0D1425] mb-3">Our publications library</h2>
+        <p class="text-gray-600 mb-8">Peer-reviewed papers by Research Junction teams. Read them, or copy a ready-made reference to cite them.</p>
+        <ol class="grid gap-5">
+            <li class="rj-pub">
+                <p class="rj-pubtitle">Impact of Premorbid Function and Comorbidities in Geriatric Traumatic Brain Injury Patients: A Systematic Review</p>
+                <p class="rj-authors">Badero OJ, Bakare S, Moosa MY, Taiwo O, Hammed S, Ngo P, Okirie CF, Ogunlade AA. <i>Cureus</i>. 2026;18(9):e116746.</p>
+                <div class="rj-actions">
+                    <a class="rj-btn" href="https://doi.org/10.7759/cureus.116746" target="_blank" rel="noopener">Read</a>
+                    <button class="rj-btn rj-cite" data-cite="Badero, O. J., Bakare, S., Moosa, M. Y., Taiwo, O., Hammed, S., Ngo, P., Okirie, C. F., &amp; Ogunlade, A. A. (2026). Impact of premorbid function and comorbidities in geriatric traumatic brain injury patients: A systematic review. Cureus, 18(9), e116746. https://doi.org/10.7759/cureus.116746">Cite (APA)</button>
+                    <button class="rj-btn rj-cite" data-cite="Badero OJ, Bakare S, Moosa MY, Taiwo O, Hammed S, Ngo P, et al. Impact of premorbid function and comorbidities in geriatric traumatic brain injury patients: a systematic review. Cureus. 2026;18(9):e116746. doi:10.7759/cureus.116746">Cite (Vancouver)</button>
+                </div>
+            </li>
+            <li class="rj-pub">
+                <p class="rj-pubtitle">Comparative Effectiveness of Natural Versus Synthetic Biodegradable Scaffolds in Soft Tissue Reconstruction: A Systematic Review and Meta-Analysis</p>
+                <p class="rj-authors">Badero OJ, Bakare S, Okirie CF, Al-Awadh M. <i>Cureus</i>. 2026;18(4):e107399.</p>
+                <div class="rj-actions">
+                    <a class="rj-btn" href="https://doi.org/10.7759/cureus.107399" target="_blank" rel="noopener">Read</a>
+                    <button class="rj-btn rj-cite" data-cite="Badero, O. J., Bakare, S., Okirie, C. F., &amp; Al-Awadh, M. (2026). Comparative effectiveness of natural versus synthetic biodegradable scaffolds in soft tissue reconstruction: A systematic review and meta-analysis. Cureus, 18(4), e107399. https://doi.org/10.7759/cureus.107399">Cite (APA)</button>
+                    <button class="rj-btn rj-cite" data-cite="Badero OJ, Bakare S, Okirie CF, Al-Awadh M. Comparative effectiveness of natural versus synthetic biodegradable scaffolds in soft tissue reconstruction: a systematic review and meta-analysis. Cureus. 2026;18(4):e107399. doi:10.7759/cureus.107399">Cite (Vancouver)</button>
+                </div>
+            </li>
+            <li class="rj-pub">
+                <p class="rj-pubtitle">Neurological Complications Associated With COVID-19 Compared to Other Viral Infections: A Systematic Review of Current Evidence</p>
+                <p class="rj-authors">Bakare IS, Olaiya VO, Badero OJ, Okirie CF. <i>Cureus</i>. 2026;18(1):e101817.</p>
+                <div class="rj-actions">
+                    <a class="rj-btn" href="https://doi.org/10.7759/cureus.101817" target="_blank" rel="noopener">Read</a>
+                    <button class="rj-btn rj-cite" data-cite="Bakare, I. S., Olaiya, V. O., Badero, O. J., &amp; Okirie, C. F. (2026). Neurological complications associated with COVID-19 compared to other viral infections: A systematic review of current evidence. Cureus, 18(1), e101817. https://doi.org/10.7759/cureus.101817">Cite (APA)</button>
+                    <button class="rj-btn rj-cite" data-cite="Bakare IS, Olaiya VO, Badero OJ, Okirie CF. Neurological complications associated with COVID-19 compared to other viral infections: a systematic review of current evidence. Cureus. 2026;18(1):e101817. doi:10.7759/cureus.101817">Cite (Vancouver)</button>
+                </div>
+            </li>
+            <li class="rj-pub">
+                <p class="rj-pubtitle">Beyond obstructive sleep apnea: a systematic review of sex-specific links between diverse sleep disorders and cardiac arrhythmias</p>
+                <p class="rj-authors">Bakare IS, Olori F, Okirie CF, Yousif H, Hamzah AO. <i>Sleep Science and Practice</i>. 2025;10(1):2.</p>
+                <div class="rj-actions">
+                    <a class="rj-btn" href="https://doi.org/10.1186/s41606-025-00164-5" target="_blank" rel="noopener">Read</a>
+                    <button class="rj-btn rj-cite" data-cite="Bakare, I. S., Olori, F., Okirie, C. F., Yousif, H., &amp; Hamzah, A. O. (2025). Beyond obstructive sleep apnea: A systematic review of sex-specific links between diverse sleep disorders and cardiac arrhythmias. Sleep Science and Practice, 10(1), 2. https://doi.org/10.1186/s41606-025-00164-5">Cite (APA)</button>
+                    <button class="rj-btn rj-cite" data-cite="Bakare IS, Olori F, Okirie CF, Yousif H, Hamzah AO. Beyond obstructive sleep apnea: a systematic review of sex-specific links between diverse sleep disorders and cardiac arrhythmias. Sleep Sci Pract. 2025;10(1):2. doi:10.1186/s41606-025-00164-5">Cite (Vancouver)</button>
+                </div>
+            </li>
+        </ol>
+        <p class="rj-copied" role="status" aria-live="polite"></p>
+    </section>
+</main>
+
+<!-- Global Footer -->
 <!-- Global Footer -->
 <footer class="bg-[#0D1425] text-white pt-20 pb-10 mt-auto border-t-4 border-[#2F6BE8]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -332,376 +292,24 @@
     </div>
 </footer>
 
-
 <script>
-const UPDATE_INTERVAL  = 4 * 60 * 60 * 1000;
-const MAX_POSTS        = 50;
-
-let allPosts      = [];
-let currentFilter = 'all';
-let isUpdating    = false;
-let countdownEnd  = null;
-let countdownInterval = null;
-let currentModalPostId = null;
-
-// ── Firebase helpers ───────────────────────────────────────────
-async function getPosts() {
-    try {
-        const snap = await window.db.ref('pulse/posts').get();
-        if (!snap.exists()) return [];
-        return Object.values(snap.val()).sort((a,b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-    } catch(e) { console.warn('getPosts:', e); return []; }
-}
-async function savePosts(posts) {
-    try {
-        const obj = {};
-        posts.forEach(p => { obj[p.id] = p; });
-        await window.db.ref('pulse/posts').set(obj);
-    } catch(e) { console.warn('savePosts:', e); }
-}
-async function getUsedUrls() {
-    try {
-        const snap = await window.db.ref('pulse/usedUrls').get();
-        return snap.exists() ? snap.val() : [];
-    } catch(e) { return []; }
-}
-async function saveUsedUrls(urls) {
-    try { await window.db.ref('pulse/usedUrls').set(urls); } catch(e) {}
-}
-async function getMeta() {
-    try {
-        const snap = await window.db.ref('pulse/meta').get();
-        return snap.exists() ? snap.val() : { lastUpdate: null };
-    } catch(e) { return { lastUpdate: null }; }
-}
-async function saveMeta(meta) {
-    try { await window.db.ref('pulse/meta').set(meta); } catch(e) {}
-}
-
-// ── Init ───────────────────────────────────────────────────────
-async function init() {
-    setStatus('Loading The Pulse...', true);
-    await runUpdate();
-    const hashMatch = window.location.hash.match(/^#post-(.+)$/);
-    if (hashMatch && allPosts.find(p => p.id === hashMatch[1])) openPost(hashMatch[1]);
-}
-
-// ── Refresh ────────────────────────────────────────────────────
-// Posts are written every 4 hours by the GitHub Action (.github/workflows/pulse-sync.yml).
-// This page only reads them, so no AI key or proxy is exposed to visitors.
-async function runUpdate() {
-    if (isUpdating) return;
-    isUpdating = true;
-    try {
-        allPosts = (await getPosts()).filter(p => p.sourceUrlVerified === true);
-        renderPosts(allPosts);
-        const meta = await getMeta();
-        const nextIn = Math.max(10 * 60 * 1000, UPDATE_INTERVAL - (Date.now() - (meta.lastUpdate || 0)));
-        setStatus(`Live · ${allPosts.length} posts`, false);
-        scheduleNextUpdate(nextIn);
-        updateCountdown(nextIn);
-    } finally {
-        isUpdating = false;
-    }
-}
-
-// ── Render ─────────────────────────────────────────────────────
-function renderPosts(posts) {
-    document.getElementById('loadingSkeleton').classList.add('hidden');
-
-    const filtered = currentFilter === 'all' ? posts : posts.filter(p => p.source === currentFilter);
-
-    if (!filtered.length) {
-        document.getElementById('emptyState').classList.remove('hidden');
-        document.getElementById('heroPost').classList.add('hidden');
-        document.getElementById('postsGrid').classList.add('hidden');
-        return;
-    }
-
-    document.getElementById('emptyState').classList.add('hidden');
-    document.getElementById('heroPost').classList.remove('hidden');
-    document.getElementById('postsGrid').classList.remove('hidden');
-
-    renderHero(filtered[0]);
-
-    const grid = document.getElementById('postsGrid');
-    grid.innerHTML = filtered.slice(1).map(p => renderCard(p)).join('');
-}
-
-function renderHero(post) {
-    const el = document.getElementById('heroPost');
-    const cc = getCategoryColor(post.category);
-    el.innerHTML = `
-        <div class="hero-card md:flex" onclick="openPost('${escAttr(post.id)}')">
-            <div class="md:flex-1 p-10 md:p-12 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center gap-3 mb-4">
-                        <span class="badge ${post.format==='full'?'badge-full':'badge-digest'}">
-                            ${post.format==='full'?'✦ Full Post':'⚡ Quick Digest'}
-                        </span>
-                        <span class="source-tag">${escHtml(post.source)}</span>
-                        <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
-                              style="background:${cc.bg};color:${cc.text}">${escHtml(post.category||'Research')}</span>
-                    </div>
-                    <h2 class="serif text-3xl md:text-4xl font-normal leading-tight text-slate-900 mb-4">${escHtml(post.title)}</h2>
-                    <p class="text-slate-500 leading-relaxed text-sm">${escHtml(post.summary)}</p>
-                </div>
-                <div class="flex items-center justify-between mt-8">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center">
-                             <i class="text-blue-600 text-xl"><img src="logo.png" alt="Research Junction Institute"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-700">Sandra Bakare MD,MBA</div>
-                            <div class="text-[10px] text-slate-400">${formatTime(post.publishedAt)}</div>
-                        </div>
-                    </div>
-                    <span class="text-blue-600 text-sm font-bold flex items-center gap-1">Read <i class="fas fa-arrow-right text-xs"></i></span>
-                </div>
-            </div>
-            <div class="md:w-80 bg-gradient-to-br from-slate-800 to-blue-900 flex items-center justify-center p-12 min-h-[200px]">
-                <div class="text-center">
-                    <i class="fas fa-flask text-white/20 text-7xl mb-4"></i>
-                    <div class="text-white/40 text-xs uppercase tracking-widest font-bold">${escHtml(post.source)}</div>
-                </div>
-            </div>
-        </div>`;
-}
-
-function renderCard(post) {
-    const cc = getCategoryColor(post.category);
-    return `
-        <div class="post-card" onclick="openPost('${escAttr(post.id)}')">
-            <div class="bg-gradient-to-br from-slate-800 to-blue-900 h-32 flex items-center justify-center">
-                <i class="fas fa-dna text-white/15 text-5xl"></i>
-            </div>
-            <div class="p-6">
-                <div class="flex items-center gap-2 mb-3 flex-wrap">
-                    <span class="badge ${post.format==='full'?'badge-full':'badge-digest'}">
-                        ${post.format==='full'?'✦ Full':'⚡ Digest'}
-                    </span>
-                    <span class="source-tag">${escHtml(post.source)}</span>
-                    <span class="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
-                          style="background:${cc.bg};color:${cc.text}">${escHtml(post.category||'Research')}</span>
-                </div>
-                <h3 class="serif text-lg leading-snug text-slate-900 mb-2">${escHtml(post.title)}</h3>
-                <p class="text-slate-500 text-xs leading-relaxed line-clamp-3">${escHtml(post.summary)}</p>
-                <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
-                    <span class="text-[10px] text-slate-400">${formatTime(post.publishedAt)}</span>
-                    <div class="flex items-center gap-3">
-                        <button onclick="event.stopPropagation(); quickShare('${escAttr(post.id)}')" title="Share this post"
-                                class="text-slate-400 hover:text-blue-600 transition text-xs">
-                            <i class="fas fa-share-nodes"></i>
-                        </button>
-                        <span class="text-blue-600 text-xs font-bold">Read <i class="fas fa-arrow-right text-[10px]"></i></span>
-                    </div>
-                </div>
-            </div>
-        </div>`;
-}
-
-// ── Modal ──────────────────────────────────────────────────────
-function sanitizeUrl(url) {
-    if (!url) return '#';
-    try {
-        const u = new URL(url);
-        return ['https:', 'http:'].includes(u.protocol) ? url : '#';
-    } catch { return '#'; }
-}
-
-function openPost(postId) {
-    const post = allPosts.find(p => p.id === postId);
-    if (!post) return;
-    currentModalPostId = postId;
-    document.getElementById('modalBadge').className   = `badge ${post.format==='full'?'badge-full':'badge-digest'}`;
-    document.getElementById('modalBadge').textContent = post.format==='full'?'✦ Full Post':'⚡ Quick Digest';
-    document.getElementById('modalSource').textContent = post.source;
-    document.getElementById('modalContent').innerHTML  = markdownToHtml(post.content);
-    const sourceLinkEl = document.getElementById('modalSourceLink');
-    const validUrl = post.sourceUrlVerified && sanitizeUrl(post.sourceUrl) !== '#';
-    if (validUrl) {
-        sourceLinkEl.href = post.sourceUrl;
-        sourceLinkEl.style.display = '';
-    } else {
-        sourceLinkEl.style.display = 'none';
-    }
-    document.getElementById('modalTime').textContent   = formatTime(post.publishedAt);
-    document.getElementById('postModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    history.replaceState(null, '', `#post-${postId}`);
-}
-function closeModal(e) { if (e.target === document.getElementById('postModal')) closeModalDirect(); }
-function closeModalDirect() {
-    document.getElementById('postModal').classList.remove('open');
-    document.body.style.overflow = '';
-    currentModalPostId = null;
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-}
-
-// ── Share ──────────────────────────────────────────────────────
-const RJI_SOCIAL = {
-    linkedin: 'https://www.linkedin.com/company/research-junction-institute/',
-    instagram: 'https://www.instagram.com/research.junction/',
-    facebook: 'https://www.facebook.com/share/1BkLDnuVHQ/?mibextid=wwXIfr',
-    youtube: 'https://www.youtube.com/channel/UC9V67fNX-YnRr7fhpF_4lWA'
-};
-
-function getPostShareUrl(postId) {
-    const base = window.location.origin + window.location.pathname;
-    return `${base}#post-${postId}`;
-}
-
-function getShareText(post) {
-    return `${post.title} — via Research Junction Institute's The Pulse. Follow RJI on LinkedIn: ${RJI_SOCIAL.linkedin} | Instagram: ${RJI_SOCIAL.instagram}`;
-}
-
-function shareNative() {
-    const post = allPosts.find(p => p.id === currentModalPostId);
-    if (!post) return;
-    const url = getPostShareUrl(post.id);
-    if (navigator.share) {
-        navigator.share({ title: post.title, text: getShareText(post), url }).catch(() => {});
-    } else {
-        copyPostLink();
-    }
-}
-
-function copyPostLink(btn) {
-    const postId = currentModalPostId;
-    if (!postId) return;
-    const url = getPostShareUrl(postId);
-    navigator.clipboard.writeText(url).then(() => {
-        const target = btn || event?.target?.closest('button');
-        if (target) {
-            const icon = target.querySelector('i');
-            const original = icon.className;
-            icon.className = 'fas fa-check text-sm text-green-600';
-            setTimeout(() => { icon.className = original; }, 1500);
-        }
-    }).catch(() => {
-        prompt('Copy this link:', url);
+document.querySelectorAll('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+        var f = b.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+        document.querySelectorAll('.rj-post').forEach(function (a) { a.hidden = f !== 'all' && a.dataset.type !== f; });
     });
-}
-
-function quickShare(postId) {
-    const post = allPosts.find(p => p.id === postId);
-    if (!post) return;
-    const url = getPostShareUrl(postId);
-    if (navigator.share) {
-        navigator.share({ title: post.title, text: getShareText(post), url }).catch(() => {});
-    } else {
-        navigator.clipboard.writeText(url).then(() => {
-            setStatus('Link copied to clipboard', false);
-        }).catch(() => { prompt('Copy this link:', url); });
-    }
-}
-
-// ── Filter ─────────────────────────────────────────────────────
-function filterPosts(source, btn) {
-    currentFilter = source;
-    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    renderPosts(allPosts);
-}
-
-// ── Admin ──────────────────────────────────────────────────────
-function toggleAdminMenu() { document.getElementById('adminMenu').classList.toggle('open'); }
-async function showStats() {
-    document.getElementById('adminMenu').classList.remove('open');
-    const usedUrls = await getUsedUrls();
-    const meta     = await getMeta();
-    alert(`📊 The Pulse Stats\n\nTotal posts: ${allPosts.length}\nArticles tracked: ${usedUrls.length}\nLast update: ${meta.lastUpdate ? new Date(meta.lastUpdate).toLocaleString() : 'Never'}`);
-}
-
-// ── Countdown ──────────────────────────────────────────────────
-function scheduleNextUpdate(ms) { countdownEnd = Date.now() + ms; setTimeout(runUpdate, ms); }
-function updateCountdown(ms) {
-    if (countdownInterval) clearInterval(countdownInterval);
-    countdownEnd = Date.now() + ms;
-    countdownInterval = setInterval(() => {
-        const remaining = countdownEnd - Date.now();
-        if (remaining <= 0) { clearInterval(countdownInterval); document.getElementById('nextUpdateText').textContent = 'Updating now...'; return; }
-        const h = Math.floor(remaining/3600000), m = Math.floor((remaining%3600000)/60000), s = Math.floor((remaining%60000)/1000);
-        document.getElementById('nextUpdateText').textContent = `Next update in ${h>0?h+'h ':''} ${m}m ${h<1?s+'s':''}`;
-    }, 1000);
-}
-
-// ── Helpers ────────────────────────────────────────────────────
-function setStatus(text, loading) {
-    document.getElementById('statusText').textContent = text;
-    document.getElementById('statusDot').style.background = loading ? '#f59e0b' : '#22c55e';
-}
-function formatTime(iso) {
-    if (!iso) return '';
-    const d = new Date(iso), now = new Date(), diff = (now-d)/1000;
-    if (diff < 60)    return 'Just now';
-    if (diff < 3600)  return Math.floor(diff/60) + 'm ago';
-    if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
-    return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-}
-function getCategoryColor(cat) {
-    const map = {
-        'Clinical Research':  {bg:'#eff6ff',text:'#2563eb'},
-        'AI in Medicine':     {bg:'#f0fdf4',text:'#16a34a'},
-        'Oncology':           {bg:'#fef2f2',text:'#dc2626'},
-        'Cardiology':         {bg:'#fff7ed',text:'#ea580c'},
-        'Infectious Disease': {bg:'#fefce8',text:'#ca8a04'},
-        'Mental Health':      {bg:'#fdf4ff',text:'#9333ea'},
-        'Surgery':            {bg:'#f0f9ff',text:'#0284c7'},
-        'Public Health':      {bg:'#f0fdf4',text:'#15803d'},
-        'Neurology':          {bg:'#fdf4ff',text:'#7c3aed'},
-        'Pharmacology':       {bg:'#fff1f2',text:'#be123c'},
-    };
-    return map[cat] || {bg:'#f1f5f9',text:'#64748b'};
-}
-function escHtml(str) {
-    if (!str) return '';
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function escAttr(str) { return (str||'').replace(/'/g,'&#39;').replace(/"/g,'&quot;'); }
-
-function markdownToHtml(md) {
-    if (!md) return '';
-    const lines = md.split('\n');
-    let result = '', inList = false;
-    function fi(t) {
-        t = t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-        return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
-    }
-    for (let line of lines) {
-        if      (line.startsWith('# '))   { if(inList){result+='</ul>';inList=false;} result+=`<h1>${fi(line.slice(2))}</h1>\n`; }
-        else if (line.startsWith('## '))  { if(inList){result+='</ul>';inList=false;} result+=`<h2>${fi(line.slice(3))}</h2>\n`; }
-        else if (line.startsWith('### ')) { if(inList){result+='</ul>';inList=false;} result+=`<h3>${fi(line.slice(4))}</h3>\n`; }
-        else if (line.startsWith('> '))   { if(inList){result+='</ul>';inList=false;} result+=`<blockquote>${fi(line.slice(2))}</blockquote>\n`; }
-        else if (line.startsWith('- '))   { if(!inList){result+='<ul>';inList=true;} result+=`<li>${fi(line.slice(2))}</li>\n`; }
-        else if (line==='---')            { if(inList){result+='</ul>';inList=false;} result+='<hr>\n'; }
-        else if (line.trim()==='')        { if(inList){result+='</ul>';inList=false;} }
-        else { if(inList){result+='</ul>';inList=false;} result+=`<p>${fi(line)}</p>\n`; }
-    }
-    if (inList) result += '</ul>';
-    return result;
-}
-
-// Secret admin: Shift+R then Shift+J
-(function() {
-    const SEQ = ['R','J'];
-    let buf = [], adminVisible = false;
-    document.addEventListener('keydown', e => {
-        if (!e.shiftKey) { buf = []; return; }
-        buf.push(e.key.toUpperCase());
-        if (buf.length > SEQ.length) buf.shift();
-        if (buf.join('') === SEQ.join('')) {
-            adminVisible = !adminVisible;
-            document.querySelector('.admin-panel').style.display = adminVisible ? 'block' : 'none';
-            if (!adminVisible) document.getElementById('adminMenu').classList.remove('open');
-            buf = [];
-        }
+});
+var copied = document.querySelector('.rj-copied');
+document.querySelectorAll('.rj-cite').forEach(function (b) {
+    b.addEventListener('click', function () {
+        var t = b.dataset.cite;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+            function () { copied.textContent = 'Reference copied: ' + t; },
+            function () { copied.textContent = t; }
+        );
     });
-})();
-
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeModalDirect(); });
-
-init();
+});
 </script>
 </body>
 </html>
