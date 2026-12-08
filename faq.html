@@ -19,7 +19,7 @@
     <meta name="description" content="Answers about the Academy, the Community, authorship, membership and accounts at Research Junction Institute.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -37,7 +37,7 @@
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Montserrat', 'sans-serif'],
+                        serif: ['Source Serif 4', 'Georgia', 'serif'],
                     }
                 }
             }
@@ -54,6 +54,7 @@
         .toc-link:hover { border-left-color: #2F6BE8; color: #2F6BE8; }
         .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(13,20,37,0.1); }
     </style>
+    <link rel="stylesheet" href="/brand.css">
 </head>
 <body class="flex flex-col min-h-screen pt-20">
 
@@ -65,19 +66,19 @@
                     <img src="logo.png" alt="Research Junction Institute" class="w-6 h-6 object-contain">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Source Serif 4',Georgia,serif;">Research Junction</span>
                     <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
                 </div>
             </a>
-            <div class="hidden md:flex space-x-8 items-center text-sm">
+            <div class="hidden md:flex space-x-5 lg:space-x-8 items-center text-sm whitespace-nowrap">
                 <a href="/" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
                 <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
                 <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
                 <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
             </div>
-            <div class="hidden md:flex">
-                <a href="https://portal.siewaves.com/login/signup.php" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/join.html" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
                 <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
             </div>
             <div class="md:hidden flex items-center">
@@ -94,7 +95,7 @@
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
-            <a href="https://portal.siewaves.com/login/signup.php" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
+            <a href="/join.html" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
         </div>
     </div>
@@ -105,7 +106,7 @@
     <section class="bg-[#0D1425] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <p class="text-[#72AEF4] text-xs font-bold uppercase tracking-widest mb-3">Research Junction Institute</p>
-            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="font-family:'Montserrat',sans-serif;">Frequently Asked Questions</h1>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="font-family:'Source Serif 4',Georgia,serif;">Frequently Asked Questions</h1>
             <p class="text-gray-300 text-sm">Everything you need to know about Research Junction Institute.</p>
         </div>
     </section>
@@ -156,7 +157,7 @@
 <p>No. The Academy is specifically designed for absolute beginners. You do not need prior publications, research courses, or lab experience — only a genuine interest in learning.</p>
 
 <h3>What does The Academy cost?</h3>
-<p>Academy membership is subsidised by RJI and our global funders to keep it accessible. Current plans and student discounts are shown in the <a href="https://portal.siewaves.com/login/signup.php">Research Junction portal</a> when you create your free account.</p>
+<p>Academy membership is subsidised by RJI and our global funders to keep it accessible. Current plans and student discounts are shown in the <a href="/join.html">Research Junction portal</a> when you create your free account.</p>
 
 <h3>What will I learn in The Academy?</h3>
 <p>The Academy covers research methodology, systematic review and meta-analysis techniques, literature searching and screening, manuscript writing, publication ethics, academic writing standards, and authorship criteria — all applied to real ongoing research projects.</p>
@@ -176,7 +177,7 @@
 <p>Yes. The Community is reserved for individuals with at least one demonstrable research competency, such as systematic review methodology, statistical analysis, scientific writing, data extraction, or research project management. Applicants deemed more suitable for foundational training may be redirected to The Academy.</p>
 
 <h3>What does The Community cost?</h3>
-<p>Community membership is subsidised by RJI and our global funders. Current plans and student discounts are shown in the <a href="https://portal.siewaves.com/login/signup.php">Research Junction portal</a> when you create your free account.</p>
+<p>Community membership is subsidised by RJI and our global funders. Current plans and student discounts are shown in the <a href="/join.html">Research Junction portal</a> when you create your free account.</p>
 
 <h3>What does Community membership give me access to?</h3>
 <p>Community members can follow and contribute to multiple active research projects, join specialized task forces, network with Junction Fellows worldwide, complete professional research tasks, and build their research identity and publication record.</p>
@@ -207,7 +208,7 @@
 <p>Yes. You may cancel your membership at any time. Cancellation takes effect at the end of the current billing period — you retain access to your program until then.</p>
 
 <h3>How do I update my payment method?</h3>
-<p>You can update your payment method at any time through the <a href="https://portal.siewaves.com/local/rjprojects/billing.php" class="text-[#2F6BE8] hover:underline">My subscription page in the portal</a> after you sign in.</p>
+<p>You can update your payment method at any time through the <a href="https://myportal.researchjunction.org/local/rjprojects/billing.php" class="text-[#2F6BE8] hover:underline">My subscription page in the portal</a> after you sign in.</p>
 
 <h3>Is there a refund policy?</h3>
 <p>All payments to RJI are final. Except as required by applicable law, no refunds are issued for membership fees, program enrollments, or other paid services, regardless of how much of the program has been utilized. We encourage you to review all program information before enrolling. See Section 7 of our <a href="terms.html" class="text-[#2F6BE8] hover:underline">Terms and Conditions</a> for the full refund policy.</p>
@@ -266,7 +267,7 @@
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
                     <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
-                    <li><a href="https://portal.siewaves.com/login/signup.php" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="/join.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
                     <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
                 </ul>
             </div>

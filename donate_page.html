@@ -17,10 +17,10 @@
         <title>Support the Mission | Research Junction Institute</title>
     <meta name="description" content="Donate to Research Junction Institute to sponsor research education and publication for students in low-income countries.">
     
-    <!-- Google Fonts: Inter and Montserrat -->
+    <!-- Google Fonts: Inter and Source Serif 4 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
     
     <!-- Font Awesome for Academic Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -44,7 +44,7 @@
                     },
                     fontFamily: {
                         inter: ['Inter', 'sans-serif'],
-                        montserrat: ['Montserrat', 'sans-serif'],
+                        montserrat: ['Source Serif 4', 'Georgia', 'serif'],
                     }
                 }
             }
@@ -60,12 +60,12 @@
 
         /* 
            STRICT FONT SPECIFICATION RULES
-           Header: Montserrat, sans-serif, Weight 700, Size 96px, Line Height 96px
+           Header: Source Serif 4, sans-serif, Weight 700, Size 96px, Line Height 96px
            Sub header: Inter, sans-serif, Weight 300, Size 24px, Line Height 32px
            Body: Inter, sans-serif, Weight 400, Size 16px, Line Height 24px
         */
         .academic-h1 {
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Source Serif 4',Georgia,serif;
             font-weight: 700;
             font-size: 56px;
             line-height: 58px;
@@ -119,6 +119,7 @@
             border-bottom: 1px solid rgba(13, 20, 37, 0.1);
         }
     </style>
+    <link rel="stylesheet" href="/brand.css">
 </head>
 <body class="flex flex-col min-h-screen pt-20 academic-pattern-bg">
 
@@ -132,12 +133,12 @@
                     <img src="logo.png" alt="Research Junction Institute" class="w-6 h-6 object-contain">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Source Serif 4',Georgia,serif;">Research Junction</span>
                     <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex space-x-8 items-center text-sm">
+            <div class="hidden md:flex space-x-5 lg:space-x-8 items-center text-sm whitespace-nowrap">
                 <a href="/" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
                 <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
@@ -145,8 +146,8 @@
                 <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
             </div>
 
-            <div class="hidden md:flex">
-                <a href="https://portal.siewaves.com/login/signup.php" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/join.html" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
                 <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
             </div>
 
@@ -165,7 +166,7 @@
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
-            <a href="https://portal.siewaves.com/login/signup.php" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
+            <a href="/join.html" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
         </div>
     </div>
@@ -380,7 +381,7 @@
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
                     <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
-                    <li><a href="https://portal.siewaves.com/login/signup.php" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="/join.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
                     <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
                 </ul>
             </div>

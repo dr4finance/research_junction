@@ -1,7 +1,7 @@
 /* Set --rj-sticky-top to your fixed header height, for example 82px. */
 #how-it-works{--rj-sticky-top:0px;--ice:#8abcf7;--blue:#2f6be8;font:400 16px/1.7 Inter,Arial,sans-serif;isolation:isolate}
 #how-it-works *{box-sizing:border-box}
-#how-it-works h2,#how-it-works h3,#how-it-works h4{font-family:Montserrat,Arial,sans-serif;line-height:1.15;margin:0;letter-spacing:-.04em}
+#how-it-works h2,#how-it-works h3,#how-it-works h4{font-family:'Source Serif 4',Georgia,serif;line-height:1.15;margin:0;letter-spacing:-.04em}
 #how-it-works p{margin:0}
 #how-it-works button,#how-it-works input{font:inherit}
 #how-it-works button{cursor:pointer}
@@ -68,7 +68,7 @@
 #research-journey .journal-preview{display:flex;gap:20px;align-items:center;justify-content:center}
 #research-journey .mini-journal{width:109px;height:151px;background:linear-gradient(140deg,#154982,#061b4c);border-left:7px solid #0b214a;padding:13px 12px;box-shadow:5px 5px 0 #dde7f4,0 12px 23px #18315126;transform:rotate(-8deg);color:white;flex:0 0 109px}
 #research-journey .mini-journal small{font-size:6px;letter-spacing:1.2px;color:#afccf3}
-#research-journey .mini-journal strong{font:500 17px/1.05 Montserrat,Arial,sans-serif;display:block;margin-top:20px;letter-spacing:-.4px}
+#research-journey .mini-journal strong{font:500 17px/1.05 'Source Serif 4',Georgia,serif;display:block;margin-top:20px;letter-spacing:-.4px}
 #research-journey .mini-journal .journal-rule{height:1px;background:#8abcf766;margin-top:13px}
 #research-journey .video-surface{height:105px;background:#0b204d;color:#9cc6ff;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:5px;position:relative;overflow:hidden}
 #research-journey .video-surface svg{width:27px;height:27px}

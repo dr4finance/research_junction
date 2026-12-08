@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://researchjunction.org/join.html">
+    <title>Join Research Junction | Log in or create your free account</title>
+    <meta name="description" content="Join Research Junction Institute. Log in to the portal, or create a free account and take a short questionnaire that places you in the Academy or the Community.">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+               background: #F4F6F7; color: #0D1425; font-family: 'Inter', Arial, sans-serif; }
+        main { width: 100%; max-width: 760px; text-align: center; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #0D1425; margin-bottom: 28px; }
+        .brand span { width: 44px; height: 44px; border-radius: 50%; background: #0D1425; border: 2px solid #2F6BE8; display: flex; align-items: center; justify-content: center; }
+        .brand img { width: 26px; height: 26px; }
+        .brand b { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 20px; }
+        h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 12px; }
+        .lead { color: #4b5563; font-size: 17px; line-height: 1.6; margin: 0 auto 32px; max-width: 560px; }
+        .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+        .choice { display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 26px; text-decoration: none; color: inherit;
+                  transition: border-color .2s, box-shadow .2s, transform .2s; }
+        .choice:hover, .choice:focus-visible { border-color: #2F6BE8; box-shadow: 0 14px 30px -16px rgba(13,20,37,.35); transform: translateY(-2px); outline: none; }
+        .choice small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #2F6BE8; margin-bottom: 8px; }
+        .choice h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px; margin: 0 0 8px; }
+        .choice p { color: #4b5563; font-size: 15px; line-height: 1.55; margin: 0 0 18px; }
+        .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+        .primary .btn { background: #2F6BE8; color: #fff; }
+        .secondary .btn { border: 1px solid #2F6BE8; color: #2F6BE8; }
+        .note { margin: 28px auto 0; max-width: 600px; background: #EEF4FE; border: 1px solid #D6E4FC; color: #154982; border-radius: 14px; padding: 16px 18px; font-size: 14px; line-height: 1.6; text-align: left; }
+        .back { display: inline-block; margin-top: 24px; color: #154982; font-size: 14px; font-weight: 600; text-decoration: none; }
+        @media (max-width: 600px) { .choices { grid-template-columns: 1fr; } }
+    </style>
+    <link rel="stylesheet" href="/brand.css">
+</head>
+<body>
+    <main>
+        <a class="brand" href="/"><span><img src="/logo.png" alt=""></span><b>Research Junction</b></a>
+        <h1>Join Research Junction</h1>
+        <p class="lead">Everything happens in the Research Junction portal. Tell us if you are new or coming back.</p>
+        <div class="choices">
+            <a class="choice primary" href="https://myportal.researchjunction.org/login/signup.php">
+                <small>New here</small>
+                <h2>Create a free account</h2>
+                <p>Sign up in a minute. Opportunities are free to browse from day one.</p>
+                <span class="btn">Create my account</span>
+            </a>
+            <a class="choice secondary" href="https://myportal.researchjunction.org/login/index.php">
+                <small>Coming back</small>
+                <h2>Log in</h2>
+                <p>Already have an account? Pick up where you left off.</p>
+                <span class="btn">Log in to the portal</span>
+            </a>
+        </div>
+        <p class="note"><b>You do not have to choose a programme.</b> After you sign up, a short questionnaire looks at your experience and places you in the Academy or the Community, at the right starting point.</p>
+        <a class="back" href="/">Back to the home page</a>
+    </main>
+</body>
+</html>

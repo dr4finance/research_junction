@@ -59,15 +59,10 @@
   status = 301
   force = true
 
-# Joining happens in the portal.
-[[redirects]]
-  from = "/join"
-  to = "https://portal.siewaves.com/login/signup.php"
-  status = 302
-
+# Logging in happens in the portal (/join is join.html: log in or create an account).
 [[redirects]]
   from = "/login"
-  to = "https://portal.siewaves.com/login/index.php"
+  to = "https://myportal.researchjunction.org/login/index.php"
   status = 302
 
 [[redirects]]

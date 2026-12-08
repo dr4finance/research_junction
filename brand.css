@@ -1,0 +1,6 @@
+/* RJI brand typography (Dec 2026 guide): Source Serif 4 for headings, Inter for everything else. */
+body, .font-sans { font-family: 'Inter', Arial, sans-serif !important; }
+h1, h2, h3, .font-serif, .font-montserrat { font-family: 'Source Serif 4', Georgia, serif !important; }
+/* Source Serif 4 is approved at 400-600, so bold headings use 600. */
+h1.font-bold, h2.font-bold, h3.font-bold, h1 .font-bold, h2 .font-bold, h3 .font-bold,
+h1.font-extrabold, h2.font-extrabold, h3.font-extrabold, .font-montserrat.font-bold { font-weight: 600 !important; }

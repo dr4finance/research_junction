@@ -8,19 +8,19 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Research Junction Institute">
     <meta property="og:title" content="About Us | Research Junction Institute">
-    <meta property="og:description" content="Research Junction Institute is a non-profit that teaches medical, nursing and pharmacy students research and helps them publish, wherever they train.">
+    <meta property="og:description" content="Research Junction Institute is a non-profit research institute that trains medical, nursing and pharmacy students and supports practising clinicians to produce rigorous, published evidence.">
     <meta property="og:url" content="https://researchjunction.org/about.html">
     <meta property="og:image" content="https://researchjunction.org/research.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/logo.png">
     <!-- /SEO -->
         <title>About Us | Research Junction Institute</title>
-    <meta name="description" content="Research Junction Institute is a non-profit that teaches medical, nursing and pharmacy students research and helps them publish, wherever they train.">
+    <meta name="description" content="Research Junction Institute is a non-profit research institute that trains medical, nursing and pharmacy students and supports practising clinicians to produce rigorous, published evidence.">
 
-    <!-- Google Fonts: Inter for UI/Body, Montserrat for Headers -->
+    <!-- Google Fonts: Inter for UI/Body, Source Serif 4 for Headers -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -43,8 +43,8 @@
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Montserrat', 'sans-serif'],
-                        montserrat: ['Montserrat', 'sans-serif'],
+                        serif: ['Source Serif 4', 'Georgia', 'serif'],
+                        montserrat: ['Source Serif 4', 'Georgia', 'serif'],
                     }
                 }
             }
@@ -65,7 +65,7 @@
         }
 
         h1, h2, h3, .font-serif {
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Source Serif 4',Georgia,serif;
         }
 
         /* Global UI Components */
@@ -136,8 +136,9 @@
         }
         @keyframes pdot { 0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(16,185,129,0.4)} 70%{transform:scale(1);box-shadow:0 0 0 10px rgba(16,185,129,0)} 100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(16,185,129,0)} }
     </style>
+    <link rel="stylesheet" href="/brand.css">
 </head>
-<body class="pt-20 flex flex-col min-h-screen">
+<body class="pt-20 flex flex-col min-h-screen overflow-x-hidden">
 
     <!-- COMPONENT: Global Navigation -->
     <!-- COMPONENT: Global Navigation -->
@@ -150,12 +151,12 @@
                     <img src="logo.png" alt="Research Junction Institute" class="w-6 h-6 object-contain">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Source Serif 4',Georgia,serif;">Research Junction</span>
                     <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex space-x-8 items-center text-sm">
+            <div class="hidden md:flex space-x-5 lg:space-x-8 items-center text-sm whitespace-nowrap">
                 <a href="/" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
                 <a href="about.html" class="text-[#2F6BE8] font-semibold hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
@@ -163,8 +164,8 @@
                 <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
             </div>
 
-            <div class="hidden md:flex">
-                <a href="https://portal.siewaves.com/login/signup.php" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/join.html" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
                 <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
             </div>
 
@@ -183,7 +184,7 @@
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
-            <a href="https://portal.siewaves.com/login/signup.php" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
+            <a href="/join.html" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
         </div>
     </div>
@@ -205,15 +206,40 @@
                     <div class="bg-white p-10 md:p-14 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center">
                         <h2 class="font-montserrat font-bold text-3xl text-brand-navy mb-6">Our Vision</h2>
                         <p class="font-sans font-light text-2xl text-gray-800 leading-[32px]">
-                            To build a global network where medical, nursing, and pharmacy students have seamless access to high-quality research training, real mentorship, and an inclusive scientific community—democratizing medical evidence synthesis regardless of geography or institutional funding.
+                            A world in which every clinician and future clinician, wherever they train or practise, can take a meaningful clinical question and carry it through to published evidence that improves patient care.
                         </p>
                     </div>
                     <!-- Mission Block -->
                     <div class="bg-white p-10 md:p-14 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center">
                         <h2 class="font-montserrat font-bold text-3xl text-brand-navy mb-6">Our Mission</h2>
                         <p class="font-sans font-normal text-base md:text-lg text-gray-700 leading-[24px]">
-                            Research Junction Institute bridges the gap between raw curiosity and published medical science. We equip early-career healthcare professionals with advanced methodologies—such as systematic reviews and meta-analyses—fostering academic collaboration and empowering them to drive evidence-based improvements in global public health.
+                            Research Junction Institute turns clinical curiosity into rigorous, published science. We train medical, nursing and pharmacy students, and support practising doctors, nurses and pharmacists, through structured methodology, expert mentorship and real collaborative projects, from evidence synthesis to original clinical research.
                         </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Serve Section -->
+        <section class="bg-white py-24 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-montserrat font-bold text-4xl md:text-5xl text-brand-navy text-center mb-6">Who We Serve</h2>
+                <p class="font-sans text-lg text-gray-600 text-center max-w-3xl mx-auto mb-16">Research capacity should not end at graduation. We work with clinicians at every stage of their career, across medicine, nursing and pharmacy.</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-brand-cream p-8 rounded-2xl border border-gray-100">
+                        <div class="text-brand-green text-3xl mb-5"><i class="fas fa-user-graduate"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl text-brand-navy mb-3">Students and trainees</h3>
+                        <p class="font-sans text-base text-gray-700 leading-relaxed">Structured training in research methods, guided by mentors, with authorship earned on real projects.</p>
+                    </div>
+                    <div class="bg-brand-cream p-8 rounded-2xl border border-gray-100">
+                        <div class="text-brand-green text-3xl mb-5"><i class="fas fa-user-doctor"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl text-brand-navy mb-3">Practising clinicians</h3>
+                        <p class="font-sans text-base text-gray-700 leading-relaxed">Doctors, nurses and pharmacists who want to answer questions from their own practice, with methodological support, collaborators and a clear path to publication.</p>
+                    </div>
+                    <div class="bg-brand-cream p-8 rounded-2xl border border-gray-100">
+                        <div class="text-brand-green text-3xl mb-5"><i class="fas fa-building-columns"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl text-brand-navy mb-3">Institutions</h3>
+                        <p class="font-sans text-base text-gray-700 leading-relaxed">Schools and health organisations that want to build research culture, with a partner that brings training, mentorship and international teams.</p>
                     </div>
                 </div>
             </div>
@@ -239,7 +265,7 @@
                         <div class="text-brand-green text-4xl mb-6"><i class="fas fa-globe-americas"></i></div>
                         <h3 class="font-montserrat font-bold text-2xl md:text-3xl text-brand-green mb-4 uppercase tracking-wide">Community</h3>
                         <p class="font-sans text-base text-gray-700 leading-[24px]">
-                            We cultivate a global ecosystem of Junction Fellows—students, clinicians, and mentors—who share knowledge, lower barriers to entry, and lift each other up across borders.
+                            We bring students, clinicians and mentors together across borders as Junction Fellows, sharing knowledge, lowering barriers to entry and lifting one another up.
                         </p>
                     </div>
                     <!-- Impact Card -->
@@ -247,7 +273,21 @@
                         <div class="text-brand-green text-4xl mb-6"><i class="fas fa-chart-line"></i></div>
                         <h3 class="font-montserrat font-bold text-2xl md:text-3xl text-brand-green mb-4 uppercase tracking-wide">Impact</h3>
                         <p class="font-sans text-base text-gray-700 leading-[24px]">
-                            We focus on measurable research outputs. We do not just teach theory; we actively collaborate with medical students to transform genuine clinical questions into high-yield, peer-reviewed publications.
+                            We measure ourselves by research that reaches print. We do not stop at theory: we work alongside our fellows to turn genuine clinical questions into peer-reviewed publications.
+                        </p>
+                    </div>
+                    <div class="bg-white p-10 md:p-12 rounded-2xl shadow-lg border-t-4 border-t-brand-green hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-brand-green text-4xl mb-6"><i class="fas fa-microscope"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl md:text-3xl text-brand-green mb-4 uppercase tracking-wide">Rigour</h3>
+                        <p class="font-sans text-base text-gray-700 leading-[24px]">
+                            We hold our work to the standards of the journals we publish in: transparent methods, honest authorship and careful review at every stage.
+                        </p>
+                    </div>
+                    <div class="bg-white p-10 md:p-12 rounded-2xl shadow-lg border-t-4 border-t-brand-green hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-brand-green text-4xl mb-6"><i class="fas fa-universal-access"></i></div>
+                        <h3 class="font-montserrat font-bold text-2xl md:text-3xl text-brand-green mb-4 uppercase tracking-wide">Access</h3>
+                        <p class="font-sans text-base text-gray-700 leading-[24px]">
+                            Talent is everywhere; opportunity is not. Our fees are subsidised and scaled by country, so where you train never decides what you can achieve.
                         </p>
                     </div>
                 </div>
@@ -310,27 +350,27 @@
                     <div class="w-full lg:w-3/5 pt-4">
                         <h3 class="font-montserrat font-bold text-3xl md:text-4xl text-brand-navy leading-tight mb-8">
                             Dr. Sandra Bakare, MD, MBA <br>
-                            <span class="text-xl md:text-2xl font-normal text-brand-green mt-2 block">Founder, Research Junction Institute</span>
+                            <span class="text-xl md:text-2xl font-normal text-brand-green mt-2 block">Founder and Lead Investigator, Research Junction Institute</span>
                         </h3>
 
                         <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 text-base text-gray-700 leading-[24px] font-sans space-y-6">
                             <p>
-                                Dr. Sandra Bakare is a medical doctor and healthcare strategist with a passion for building systems that give the next generation of researchers the tools she wishes had existed.
+                                Dr. Sandra Bakare is a physician and healthcare strategist whose work sits where clinical medicine, research and education meet. She builds the systems she once looked for and could not find.
                             </p>
                             <p>
-                                Sandra graduated from Ternopil National Medical University, Ukraine, in 2020. During those years, she watched something that stayed with her: brilliant, curious medical students with genuine research questions and no one to ask—not because the answers didn't exist, but because the pathways simply weren't built for students like them.
+                                She qualified in medicine at Ternopil National Medical University, Ukraine, in 2020. There she saw a pattern that stayed with her: talented students with sharp clinical questions and nowhere to take them. The answers existed. The pathways did not.
                             </p>
                             <p>
-                                After completing her MBA in Healthcare Management and Leadership from Ashland University, Sandra went looking for solutions. What she found was discouraging—expensive courses that overpromised, programmes that underdelivered, and in many cases, nothing at all. Sandra enrolled in one herself and walked away having learned nothing.
+                                After an MBA in Healthcare Management and Leadership at Ashland University, she studied what was on offer. Much of it was costly, overpromised and underdelivered. She enrolled in one programme herself and came away with very little.
                             </p>
                             <p class="font-medium text-brand-navy border-l-4 border-brand-green pl-6 py-2 my-8 bg-brand-cream/60 rounded-r-lg">
-                                That experience didn't discourage her. It confirmed exactly what needed to be built.
+                                That experience did not discourage her. It defined what needed to be built.
                             </p>
                             <p>
-                                Research Junction was founded on a simple but urgent belief: medical, nursing, and pharmacy students deserve access to quality research education, real mentorship, and a global community that takes their curiosity seriously—regardless of where they train or what they can afford.
+                                Research Junction Institute is the result: a non-profit that gives medical, nursing and pharmacy students, and the clinicians they become, rigorous training, genuine mentorship and a global network that takes their questions seriously, whatever their institution or budget.
                             </p>
                             <p class="font-bold text-brand-navy text-lg pt-4">
-                                Sandra built Research Junction not as a product, but as the organisation she needed and never had.
+                                She built Research Junction not as a product, but as the institution she needed and never had.
                             </p>
                         </div>
                     </div>
@@ -376,7 +416,7 @@
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
                     <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
-                    <li><a href="https://portal.siewaves.com/login/signup.php" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="/join.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
                     <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
                 </ul>
             </div>
@@ -411,44 +451,18 @@
 </footer>
 
 <script>
-// ── Scholar stats — read directly from Firebase ───────────────
-// Stats are stored at firebase path: scholar_cache
-// Update them using tools/scholar-seed.html (open it on your computer) whenever your count changes.
-// No scraping, no external APIs, no 403s — just your own data.
-async function loadScholarStats() {
-    const DB = 'https://insight-3bbec-default-rtdb.firebaseio.com';
-    try {
-        const res = await fetch(`${DB}/scholar_cache.json`);
-        if (!res.ok) throw new Error('Firebase ' + res.status);
-
-        const data = await res.json();
-
-        // data will be null if scholar_cache doesn't exist in Firebase yet
-        if (!data || data.citations == null) {
-            throw new Error('No stats in cache yet — run tools/scholar-seed.html (open it on your computer)');
-        }
-
-        animateStat('stat-citations', data.citations);
-        animateStat('stat-hindex',    data.hIndex ?? '—');
-
-        const badge = document.getElementById('scholarLiveBadge');
-        if (badge) badge.style.display = 'inline-flex';
-
-    } catch (err) {
-        console.warn('Scholar stats:', err.message);
-        // Show dashes cleanly — user should run tools/scholar-seed.html (open it on your computer)
-        animateStat('stat-citations', '—');
-        animateStat('stat-hindex',    '—');
-    }
-}
-
-function animateStat(elemId, value) {
-    const el = document.getElementById(elemId);
-    if (!el) return;
-    el.innerHTML = `<span class="stat-count">${value}</span>`;
-}
-
-loadScholarStats();
+// Google Scholar stats, refreshed daily into /scholar.json by .github/workflows/scholar-sync.yml
+fetch('/scholar.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+        document.getElementById('stat-citations').textContent = d.citations;
+        document.getElementById('stat-hindex').textContent = d.hIndex;
+        document.getElementById('scholarLiveBadge').style.display = 'inline-flex';
+    })
+    .catch(() => {
+        document.getElementById('stat-citations').textContent = 'n/a';
+        document.getElementById('stat-hindex').textContent = 'n/a';
+    });
 </script>
 
 </body>

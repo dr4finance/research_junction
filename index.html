@@ -37,10 +37,10 @@
     </script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
         :root { --primary: #0D1425; --brand-blue: #2F6BE8; --secondary: #F4F6F7; --forest: #154982; }
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: var(--secondary); color: #1e293b; }
-        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3 { font-family: 'Source Serif 4',Georgia,serif; }
         .glass-nav { background: rgba(255,255,255,0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0,0,0,0.05); }
         .animated-bg {
             background: linear-gradient(-45deg, #0D1425, #2F6BE8, #154982, #061B4C);
@@ -64,9 +64,10 @@
         .step-card:hover { transform: translateY(-4px); }
 
     </style>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
     <link rel="stylesheet" href="/parallax.css">
     <style>#how-it-works{--rj-sticky-top:81px}</style>
+    <link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 
@@ -80,12 +81,12 @@
                     <img src="logo.png" alt="Research Junction Institute" class="w-6 h-6 object-contain">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Source Serif 4',Georgia,serif;">Research Junction</span>
                     <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex space-x-8 items-center text-sm">
+            <div class="hidden md:flex space-x-5 lg:space-x-8 items-center text-sm whitespace-nowrap">
                 <a href="/" class="text-[#2F6BE8] font-semibold hover:text-[#2F6BE8] transition">Home</a>
                 <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
@@ -93,8 +94,8 @@
                 <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
             </div>
 
-            <div class="hidden md:flex">
-                <a href="https://portal.siewaves.com/login/signup.php" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/join.html" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
                 <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
             </div>
 
@@ -113,7 +114,7 @@
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
-            <a href="https://portal.siewaves.com/login/signup.php" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
+            <a href="/join.html" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
         </div>
     </div>
@@ -249,7 +250,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
             <h2 class="text-5xl font-bold text-brand-navy mb-6">Access Tracks</h2>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto mb-6">Select the tier that matches your current academic stage.</p>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto mb-6">Two programmes, one front door. You do not pick one yourself: after you join, a short questionnaire places you in the Academy or the Community, at the right starting point.</p>
             <a href="partnership_page.html" class="text-brand-forest font-bold hover:text-brand-green transition text-lg inline-flex items-center justify-center gap-2">
                 &rarr; Is Your Institution a Partner?
             </a>
@@ -277,7 +278,6 @@
                         <p class="text-sm text-gray-500 mt-2"><i class="fas fa-circle-check text-[#2F6BE8] mr-1"></i> Includes the Community free once you finish Part 1.</p>
                         <div class="mt-4 rounded-xl bg-[#EEF4FE] border border-[#D6E4FC] p-4 text-sm text-[#154982] leading-relaxed"><i class="fas fa-tag mr-1"></i> <b>You may be eligible for a discount or waiver.</b> Current students at schools in low- and lower-middle-income countries get 50% off automatically, and partner institutions have special rates. Create your free account to check yours.</div>
                     </div>
-                    <a href="https://portal.siewaves.com/login/signup.php" class="block w-full py-4 bg-brand-green text-white rounded-full font-bold hover:bg-brand-forest transition shadow-lg text-center">Join The Academy</a>
                     <a href="/academy.html" class="block text-center mt-4 text-sm font-bold text-brand-forest hover:text-brand-green">Learn more about the Academy &rarr;</a>
                 </div>
             </div>
@@ -302,14 +302,35 @@
                         <p class="text-sm text-gray-500 mt-2">Longer plans cost less: $25 for 3 months, $50 for 6 months, $95 for a year.</p>
                         <div class="mt-4 rounded-xl bg-[#EEF4FE] border border-[#D6E4FC] p-4 text-sm text-[#154982] leading-relaxed"><i class="fas fa-tag mr-1"></i> <b>You may be eligible for a discount or waiver.</b> Current students at schools in low- and lower-middle-income countries get 50% off automatically, and partner institutions have special rates. Create your free account to check yours.</div>
                     </div>
-                    <a href="https://portal.siewaves.com/login/signup.php" class="block w-full py-4 bg-brand-navy text-white rounded-full font-bold hover:bg-brand-green transition shadow-lg text-center">Join The Community</a>
                     <a href="/community.html" class="block text-center mt-4 text-sm font-bold text-brand-forest hover:text-brand-green">Learn more about the Community &rarr;</a>
                 </div>
             </div>
         </div>
+        <div class="max-w-4xl mx-auto mt-10 bg-white border border-gray-100 rounded-3xl shadow-sm p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-10">
+            <div class="flex-grow text-center md:text-left">
+                <h3 class="text-2xl font-bold text-brand-navy mb-2">Not sure which one is for you?</h3>
+                <p class="text-gray-600 leading-relaxed">That is our job. Create your free account and take the 5-minute questionnaire. We will tell you where to start and guide you from there.</p>
+            </div>
+            <a href="/join.html" class="shrink-0 px-10 py-4 bg-brand-green text-white rounded-full font-bold hover:bg-brand-forest transition shadow-lg text-center">Join Research Junction</a>
+        </div>
     </div>
 </section>
-
+<section id="opportunities" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+            <p class="text-brand-green font-bold text-sm uppercase tracking-widest mb-4">Free for every member</p>
+            <h2 class="text-4xl font-bold text-brand-navy mb-6">Opportunities, already found for you</h2>
+            <p class="text-gray-600 text-lg leading-relaxed mb-8">Stop searching conference websites one by one. The Opportunities page in the portal lists open calls for abstracts, posters and presentations, with the details, the deadline and where to submit, all in one place.</p>
+            <a href="/join.html" class="inline-block px-10 py-4 bg-brand-navy text-white rounded-full font-bold hover:bg-brand-green transition shadow-lg">Explore the opportunities for free</a>
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-5">
+            <li class="bg-brand-cream rounded-2xl p-6 border border-gray-100"><i class="fas fa-calendar-check text-brand-green text-2xl mb-4"></i><h3 class="text-xl font-bold text-brand-navy mb-2">Deadlines first</h3><p class="text-gray-600 text-sm leading-relaxed">See what closes soon, so you never miss a call.</p></li>
+            <li class="bg-brand-cream rounded-2xl p-6 border border-gray-100"><i class="fas fa-file-lines text-brand-green text-2xl mb-4"></i><h3 class="text-xl font-bold text-brand-navy mb-2">Abstract details</h3><p class="text-gray-600 text-sm leading-relaxed">Word limits, formats and themes, written out clearly.</p></li>
+            <li class="bg-brand-cream rounded-2xl p-6 border border-gray-100"><i class="fas fa-earth-africa text-brand-green text-2xl mb-4"></i><h3 class="text-xl font-bold text-brand-navy mb-2">Worldwide</h3><p class="text-gray-600 text-sm leading-relaxed">Medical, nursing and pharmacy meetings across the globe.</p></li>
+            <li class="bg-brand-cream rounded-2xl p-6 border border-gray-100"><i class="fas fa-arrow-up-right-from-square text-brand-green text-2xl mb-4"></i><h3 class="text-xl font-bold text-brand-navy mb-2">Straight to submit</h3><p class="text-gray-600 text-sm leading-relaxed">One click takes you to the official submission page.</p></li>
+        </ul>
+    </div>
+</section>
 <section id="insights" class="py-24 bg-brand-navy text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
@@ -381,7 +402,7 @@
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
                     <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
-                    <li><a href="https://portal.siewaves.com/login/signup.php" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="/join.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
                     <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
                 </ul>
             </div>

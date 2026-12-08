@@ -37,11 +37,11 @@
     </script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap');
         
         :root { --brand-blue:#0b66c2; }
         body { font-family:'Inter',sans-serif; background-color:#f8fafc; color:#1e293b; }
-        h1,h2,h3 { font-family:'Montserrat',sans-serif; }
+        h1,h2,h3 { font-family:'Source Serif 4',Georgia,serif; }
 
         .glass-nav { background:rgba(255,255,255,0.85);backdrop-filter:blur(15px);border-bottom:1px solid rgba(0,0,0,0.05); }
         .nav-link { padding:0.5rem 1rem;transition:all 0.3s ease;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase;font-weight:600; }
@@ -51,6 +51,7 @@
         .step-node { width:42px;height:42px;background:white;border:2px solid #0b66c2;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;z-index:10;position:relative; }
         .glass-card { background:rgba(255,255,255,0.8);backdrop-filter:blur(10px);border:1px solid rgba(226,232,240,0.8); }
     </style>
+    <link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 
@@ -64,12 +65,12 @@
                     <img src="logo.png" alt="Research Junction Institute" class="w-6 h-6 object-contain">
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Montserrat',sans-serif;">Research Junction</span>
+                    <span class="font-bold text-lg leading-tight text-[#0D1425] tracking-tight" style="font-family:'Source Serif 4',Georgia,serif;">Research Junction</span>
                     <span class="text-[10px] uppercase tracking-widest text-[#2F6BE8] font-semibold">Institute</span>
                 </div>
             </a>
 
-            <div class="hidden md:flex space-x-8 items-center text-sm">
+            <div class="hidden md:flex space-x-5 lg:space-x-8 items-center text-sm whitespace-nowrap">
                 <a href="/" class="text-gray-600 hover:text-[#2F6BE8] transition">Home</a>
                 <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
@@ -77,8 +78,8 @@
                 <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
             </div>
 
-            <div class="hidden md:flex">
-                <a href="https://portal.siewaves.com/login/signup.php" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/join.html" class="border border-[#2F6BE8] text-[#2F6BE8] hover:bg-[#2F6BE8] hover:text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">Join</a>
                 <a href="donate_page.html" class="bg-[#2F6BE8] hover:bg-[#154982] text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors shadow-lg">Donate</a>
             </div>
 
@@ -97,7 +98,7 @@
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
-            <a href="https://portal.siewaves.com/login/signup.php" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
+            <a href="/join.html" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
         </div>
     </div>
@@ -209,9 +210,9 @@
         </div>
 
         <div class="mt-20 text-center">
-            <a href="https://portal.siewaves.com/login/signup.php" class="inline-block bg-blue-600 text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-black transition-all shadow-xl shadow-blue-900/20">Create your free account to join</a>
+            <a href="/join.html" class="inline-block bg-blue-600 text-white px-12 py-5 rounded-full font-bold text-lg hover:bg-black transition-all shadow-xl shadow-blue-900/20">Create your free account to join</a>
             <p class="text-gray-500 text-sm mt-6 max-w-xl mx-auto">Enrolment, plans and student discounts are all in the Research Junction portal. Create your account first, then choose The Academy.</p>
-            <p class="text-gray-400 text-xs mt-6 uppercase tracking-widest font-bold">Already a member? <a href="https://portal.siewaves.com/login/index.php" class="text-blue-600 hover:underline">Sign in to the portal</a></p>
+            <p class="text-gray-400 text-xs mt-6 uppercase tracking-widest font-bold">Already a member? <a href="https://myportal.researchjunction.org/login/index.php" class="text-blue-600 hover:underline">Sign in to the portal</a></p>
         </div>
     </section>
 
@@ -251,7 +252,7 @@
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
                     <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
-                    <li><a href="https://portal.siewaves.com/login/signup.php" class="hover:text-white transition">Become a Junction Fellow</a></li>
+                    <li><a href="/join.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
                     <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
                 </ul>
             </div>
