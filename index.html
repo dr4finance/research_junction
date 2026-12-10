@@ -54,7 +54,6 @@
         }
         .card-hover { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
         .card-hover:hover { transform: translateY(-10px); box-shadow: 0 25px 30px -10px rgba(0,0,0,0.1); }
-        .reality-border { border-left: 4px solid var(--brand-blue); }
         .pulse-tag { animation: pulse-anim 2s infinite; }
         @keyframes pulse-anim { 0%,100%{opacity:1} 50%{opacity:0.5} }
         @keyframes hpulse { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
@@ -65,9 +64,42 @@
 
     </style>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
-    <link rel="stylesheet" href="/parallax.css">
     <style>#how-it-works{--rj-sticky-top:81px}</style>
-    <link rel="stylesheet" href="/brand.css">
+    <style>
+    .rj-eyebrow { color:#2F6BE8; font-size:.8rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; margin-bottom:1rem; }
+    .rj-h2 { font-size:2rem; line-height:1.15; color:#0D1425; max-width:40rem; }
+    @media (min-width:768px) { .rj-h2 { font-size:2.5rem; } }
+    .rj-lead { color:#475569; font-size:1.125rem; line-height:1.7; max-width:42rem; margin-top:1.25rem; }
+    .rj-num { font-variant-numeric:tabular-nums; color:#2F6BE8; font-weight:600; font-size:.9rem; }
+    .rj-how { background:#fff; }
+    #how-it-works, #tracks, #opportunities, #insights { scroll-margin-top:80px; }
+    .rj-phases { display:grid; gap:2.5rem; margin-top:3.5rem; }
+    @media (min-width:768px) { .rj-phases { grid-template-columns:repeat(4,1fr); } }
+    .rj-phases > li { border-top:2px solid #0D1425; padding-top:1.25rem; }
+    .rj-phases h3 { font-size:1.6rem; color:#0D1425; margin:.4rem 0 .9rem; }
+    .rj-phases ul li { color:#475569; line-height:1.9; }
+    .rj-start { background:#F4F6F7; }
+    .rj-levels { margin-top:3rem; }
+    .rj-level { display:grid; gap:1rem 2.5rem; padding:2rem 0; border-top:1px solid #d9dee5; }
+    .rj-level:last-child { border-bottom:1px solid #d9dee5; }
+    @media (min-width:900px) { .rj-level { grid-template-columns:3rem 1fr 1.6fr; } }
+    .rj-level h3 { font-size:1.6rem; color:#0D1425; }
+    .rj-who { color:#475569; margin-top:.4rem; line-height:1.6; }
+    .rj-sub { color:#154982; font-weight:600; font-size:.9rem; margin-top:.2rem; }
+    .rj-level dl { display:grid; grid-template-columns:8.5rem 1fr; gap:.5rem 1rem; }
+    .rj-level dt { color:#64748b; font-size:.85rem; font-weight:600; padding-top:.15rem; }
+    .rj-level dd { color:#0D1425; line-height:1.6; }
+    .rj-cta { margin-top:3rem; display:flex; flex-direction:column; gap:1.5rem; }
+    @media (min-width:900px) { .rj-cta { flex-direction:row; align-items:center; justify-content:space-between; } }
+    .rj-cta h3 { font-size:1.6rem; color:#0D1425; }
+    .rj-cta p { color:#475569; margin-top:.4rem; }
+    .rj-cta-links { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; }
+    .rj-btn-primary { background:#2F6BE8; color:#fff; font-weight:600; padding:.9rem 2rem; border-radius:999px; white-space:nowrap; }
+    .rj-btn-primary:hover { background:#154982; }
+    .rj-link { color:#154982; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+    .rj-btn-primary:focus-visible, .rj-link:focus-visible { outline:3px solid #72AEF4; outline-offset:2px; }
+</style>
+<link rel="stylesheet" href="/brand.css">
 </head>
 <body>
 
@@ -130,20 +162,19 @@
     <canvas id="particleCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="position:relative;z-index:2;">
         <div class="max-w-4xl">
-            <span class="inline-block py-1.5 px-4 rounded-full bg-brand-orange/20 text-brand-orange text-xs font-bold mb-6 border border-brand-orange/30 uppercase tracking-[0.2em]">Medical Excellence Ecosystem</span>
             <h1 id="heroHeadline" class="text-5xl md:text-8xl font-bold mb-8 leading-[1.1] tracking-tight transition-opacity duration-700 ease-in-out" style="min-height:2.4em">
                 Collaborative Research <span class="text-brand-orange">Global Impact</span>
             </h1>
             <p class="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed font-light">
-                Research Junction Institute is equipping medical, nursing, and pharmacy students and early-career researchers with the structured education, expert mentorship, and global community they need to go from first question to published author.
+                We train medical, nursing and pharmacy students and early-career clinicians to do real research, and guide them from their first question to a paper in a peer-reviewed journal.
             </p>
             <div class="flex flex-col sm:flex-row gap-5">
                 <a href="#tracks" class="bg-brand-green text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-white hover:text-brand-forest transition-all text-center shadow-2xl shadow-black/40">
-                    Explore Access Tracks
+                    Find your starting point
                 </a>
                 <a href="#how-it-works"
                         class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-white/20 transition text-center">
-                    <i class="fas fa-circle-check mr-2 text-sm"></i> See How It Works
+                    How it works
                 </a>
             </div>
         </div>
@@ -176,13 +207,40 @@
     </div>
 </section>
 
-<!-- How it works: parallax research journey (parallax.css / parallax.js / lucide.min.js) -->
-<section id="how-it-works" aria-labelledby="journey-heading"><div class="journey-heading rj-wrap"><p class="eyebrow light">Research in action</p><h2 id="journey-heading">Every step of a study,<br><span>in one place.</span></h2><div class="journey-intro"><p>Research is more than a systematic review. Learn, plan, work, and publish here, whatever kind of study you do.</p><span class="scroll-caption"><i data-lucide="mouse"></i> Scroll through the journey</span></div></div><div class="journey-runway" id="journey-runway"><div class="journey-sticky"><div class="journey-phase rj-wrap"><span id="journey-phase">Find your footing</span><span id="journey-count" aria-live="polite">01 / 12</span></div><div class="journey-stage rj-wrap" id="research-journey"><div class="journey-copy"></div><div class="demo-stage"><div class="demo-halo" aria-hidden="true"></div><div class="work-window"><div class="work-topbar"><span></span><span></span><span></span><b>Research Junction workspace</b><em>Illustration</em></div><div class="work-body"></div><div class="click-pulse" aria-hidden="true"></div><div class="work-cursor" aria-hidden="true"><i data-lucide="mouse-pointer-2"></i></div></div><div class="demo-subcaption"></div></div></div><div class="journey-navigation rj-wrap"><nav id="journey-nav" aria-label="Research journey steps"></nav><div class="journey-progress" aria-hidden="true"><span></span></div><details class="study-disclosure"><summary>Explore all 14 research types</summary><p>Narrative reviews · Scoping reviews · Systematic reviews · Meta-analyses · Case reports · Case series · Surveys · Cohort studies · Case-control studies · Qualitative studies · Audits · Trials · Protocols · Letters</p></details></div></div></div></section>
+<section id="how-it-works" class="rj-how" aria-labelledby="how-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <p class="rj-eyebrow">How we work</p>
+        <h2 id="how-heading" class="rj-h2">From your first question to a peer-reviewed paper.</h2>
+        <p class="rj-lead">Research Junction brings training, mentors and real research teams together in one place. Every study moves through the same four stages.</p>
+        <ol class="rj-phases">
+            <li>
+                <span class="rj-num">01</span>
+                <h3>Learn</h3>
+                <ul><li>Start at the right level</li><li>Learn the method</li><li>Find a question worth asking</li></ul>
+            </li>
+            <li>
+                <span class="rj-num">02</span>
+                <h3>Plan</h3>
+                <ul><li>Join a research team</li><li>Write the protocol</li><li>Search and build the library</li></ul>
+            </li>
+            <li>
+                <span class="rj-num">03</span>
+                <h3>Do</h3>
+                <ul><li>Screen as a team</li><li>Collect and appraise</li><li>Analyse and draw</li></ul>
+            </li>
+            <li>
+                <span class="rj-num">04</span>
+                <h3>Publish</h3>
+                <ul><li>Write it together</li><li>Submit and respond</li><li>Publish and present</li></ul>
+            </li>
+        </ol>
+    </div>
+</section>
 
 <section class="bg-brand-cream pb-24 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-3 gap-8">
-            <div class="role-card bg-white border-t-[6px] border-brand-forest rounded-xl p-8 border border-gray-200 shadow-sm">
+            <div class="role-card bg-white rounded-xl p-8 shadow-sm">
                 <div class="w-16 h-16 rounded-full bg-brand-cream border border-gray-100 shadow-sm flex items-center justify-center mb-6 text-brand-green text-3xl">
                     <i class="fas fa-user-graduate"></i>
                 </div>
@@ -190,7 +248,7 @@
                 <p class="text-gray-600 mb-2 min-h-[80px]">Learn, contribute, publish, and build your foundation as a capable, published researcher.</p>
                 <a href="student-fellows.html" class="text-brand-green font-bold inline-flex items-center gap-2 hover:text-brand-forest transition">Explore Role <i class="fas fa-arrow-right text-sm"></i></a>
             </div>
-            <div class="role-card bg-white border-t-[6px] border-brand-forest rounded-xl p-8 border border-gray-200 shadow-sm">
+            <div class="role-card bg-white rounded-xl p-8 shadow-sm">
                 <div class="w-16 h-16 rounded-full bg-brand-cream border border-gray-100 shadow-sm flex items-center justify-center mb-6 text-brand-green text-3xl">
                     <i class="fas fa-university"></i>
                 </div>
@@ -198,7 +256,7 @@
                 <p class="text-gray-600 mb-2 min-h-[80px]">Lead your local chapter, coordinate with global teams, and bridge RJI with your medical school.</p>
                 <a href="partnership_page.html" class="text-brand-green font-bold inline-flex items-center gap-2 hover:text-brand-forest transition">Explore Role <i class="fas fa-arrow-right text-sm"></i></a>
             </div>
-            <div class="role-card bg-white border-t-[6px] border-brand-forest rounded-xl p-8 border border-gray-200 shadow-sm">
+            <div class="role-card bg-white rounded-xl p-8 shadow-sm">
                 <div class="w-16 h-16 rounded-full bg-brand-cream border border-gray-100 shadow-sm flex items-center justify-center mb-6 text-brand-green text-3xl">
                     <i class="fas fa-user-md"></i>
                 </div>
@@ -246,70 +304,59 @@
     </div>
 </section>
 
-<section id="tracks" class="py-24 bg-brand-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-5xl font-bold text-brand-navy mb-6">Access Tracks</h2>
-            <p class="text-gray-500 text-lg max-w-2xl mx-auto mb-6">Two programmes, one front door. You do not pick one yourself: after you join, a short questionnaire places you in the Academy or the Community, at the right starting point.</p>
-            <a href="partnership_page.html" class="text-brand-forest font-bold hover:text-brand-green transition text-lg inline-flex items-center justify-center gap-2">
-                &rarr; Is Your Institution a Partner?
-            </a>
-        </div>
-        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div class="bg-white rounded-3xl card-hover border border-gray-100 shadow-sm flex flex-col overflow-hidden">
-                <div class="h-1.5 bg-brand-green"></div>
-                <div class="p-10 flex flex-col flex-grow">
-                    <span class="text-brand-green font-extrabold text-sm uppercase tracking-widest">Subsidised Membership</span>
-                    <h3 class="text-4xl font-bold mt-2 mb-6 text-brand-navy">The Academy</h3>
-                    <div class="h-px bg-gray-100 mb-6"></div>
-                    <div class="mb-10 flex-grow">
-                        <h4 class="text-lg font-bold text-brand-navy mb-3">Learn</h4>
-                        <ul class="space-y-3 text-sm">
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Research methodology &amp; literature review</span></li>
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Manuscript writing &amp; publication ethics</span></li>
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Systematic reviews &amp; meta-analyses</span></li>
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Authorship on real published work</span></li>
-                        </ul>
-                    </div>
-                    <div class="mb-8 text-left">
-                        <p class="text-xs font-bold uppercase tracking-widest text-gray-400">From</p>
-                        <p class="mt-1"><span class="text-5xl font-bold text-[#0D1425]">$30</span><span class="text-gray-500 font-medium"> / month</span></p>
-                        <p class="text-sm text-gray-500 mt-2">Longer plans cost less: $80 for 3 months, $160 for 6 months, $300 for a year.</p>
-                        <p class="text-sm text-gray-500 mt-2"><i class="fas fa-circle-check text-[#2F6BE8] mr-1"></i> Includes the Community free once you finish Part 1.</p>
-                    </div>
-                    <a href="/academy.html" class="block text-center mt-4 text-sm font-bold text-brand-forest hover:text-brand-green">Learn more about the Academy &rarr;</a>
+<section id="tracks" class="rj-start" aria-labelledby="start-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <p class="rj-eyebrow">Where you start</p>
+        <h2 id="start-heading" class="rj-h2">Different starting points. The same goal.</h2>
+        <p class="rj-lead">You do not choose a package. You join, answer a short questionnaire about your experience, and we place you at the level that fits you.</p>
+        <div class="rj-levels">
+            <div class="rj-level">
+                <span class="rj-num">01</span>
+                <div>
+                    <h3>Research Foundations</h3>
+                    <p class="rj-who">Little or no research experience.</p>
                 </div>
+                <dl>
+                    <dt>You start with</dt><dd>A supervised narrative review.</dd>
+                    <dt>You learn</dt><dd>How research works, finding and reading papers, scientific writing and referencing. Then systematic reviews, meta-analysis and peer review.</dd>
+                    <dt>Next</dt><dd>When you finish, you join research projects.</dd>
+                </dl>
             </div>
-            <div class="bg-white rounded-3xl card-hover border border-gray-100 shadow-sm flex flex-col overflow-hidden">
-                <div class="h-1.5 bg-brand-green"></div>
-                <div class="p-10 flex flex-col flex-grow">
-                    <span class="text-brand-green font-extrabold text-sm uppercase tracking-widest">Subsidised Membership</span>
-                    <h3 class="text-4xl font-bold mt-2 mb-6 text-brand-navy">The Community</h3>
-                    <div class="h-px bg-gray-100 mb-6"></div>
-                    <div class="mb-10 flex-grow">
-                        <h4 class="text-lg font-bold text-brand-navy mb-3">Connect</h4>
-                        <p class="text-gray-600 text-sm leading-relaxed mb-6">Connect with Junction Fellows worldwide, follow active projects, and start building your research identity. Join active teams and complete professional tasks on multiple ongoing research projects.</p>
-                        <ul class="space-y-3 text-sm">
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Multi-Project Collaboration</span></li>
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Specialized Task-Force</span></li>
-                            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brand-green mt-2 shrink-0"></span> <span class="text-gray-600">Professional Networking</span></li>
-                        </ul>
-                    </div>
-                    <div class="mb-8 text-left">
-                        <p class="text-xs font-bold uppercase tracking-widest text-gray-400">From</p>
-                        <p class="mt-1"><span class="text-5xl font-bold text-[#0D1425]">$10</span><span class="text-gray-500 font-medium"> / month</span></p>
-                        <p class="text-sm text-gray-500 mt-2">Longer plans cost less: $25 for 3 months, $50 for 6 months, $95 for a year.</p>
-                    </div>
-                    <a href="/community.html" class="block text-center mt-4 text-sm font-bold text-brand-forest hover:text-brand-green">Learn more about the Community &rarr;</a>
+            <div class="rj-level">
+                <span class="rj-num">02</span>
+                <div>
+                    <h3>Evidence Synthesis</h3>
+                    <p class="rj-sub">Systematic reviews and meta-analysis</p>
+                    <p class="rj-who">You have written a narrative review or done similar work.</p>
                 </div>
+                <dl>
+                    <dt>You start with</dt><dd>Systematic review and meta-analysis training.</dd>
+                    <dt>You learn</dt><dd>Protocols, searching, screening, data extraction and risk of bias. The statistics and plots of meta-analysis. How to review a study like a professional, and how to review for journals.</dd>
+                    <dt>Next</dt><dd>You join research projects as well.</dd>
+                </dl>
+            </div>
+            <div class="rj-level">
+                <span class="rj-num">03</span>
+                <div>
+                    <h3>Research Projects</h3>
+                    <p class="rj-who">You already have real research experience, such as published work.</p>
+                </div>
+                <dl>
+                    <dt>You start with</dt><dd>A place on a team working on an active study.</dd>
+                    <dt>You learn</dt><dd>Screening, data collection, analysis and writing, side by side with the team.</dd>
+                    <dt>Next</dt><dd>You work towards authorship on a paper in a peer-reviewed journal.</dd>
+                </dl>
             </div>
         </div>
-        <div class="max-w-4xl mx-auto mt-10 bg-white border border-gray-100 rounded-3xl shadow-sm p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-10">
-            <div class="flex-grow text-center md:text-left">
-                <h3 class="text-2xl font-bold text-brand-navy mb-2">Not sure which one is for you?</h3>
-                <p class="text-gray-600 leading-relaxed">That is our job. Create your free account and take the 5-minute questionnaire. We will tell you where to start and guide you from there.</p>
+        <div class="rj-cta">
+            <div>
+                <h3>Where does your research begin?</h3>
+                <p>Create a free account and take the 5-minute questionnaire. We will tell you where to start.</p>
             </div>
-            <a href="/join.html" class="shrink-0 px-10 py-4 bg-brand-green text-white rounded-full font-bold hover:bg-brand-forest transition shadow-lg text-center">Join Research Junction</a>
+            <div class="rj-cta-links">
+                <a href="/join.html" class="rj-btn-primary">Join Research Junction</a>
+                <a href="/programmes_page.html#levels" class="rj-link">What each level includes, and fees</a>
+            </div>
         </div>
     </div>
 </section>
@@ -532,7 +579,5 @@ document.getElementById('checklistForm').addEventListener('submit', function(e) 
 })();
 
 </script>
-<script src="/lucide.min.js" defer></script>
-<script src="/parallax.js" defer></script>
 </body>
 </html>
