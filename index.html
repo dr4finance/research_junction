@@ -79,6 +79,21 @@
     .rj-phases h3 { font-size:1.6rem; color:#0D1425; margin:.4rem 0 .9rem; }
     .rj-phases ul li { color:#475569; line-height:1.9; }
     .rj-start { background:#F4F6F7; }
+    .rj-strip { background:#154982; color:#fff; }
+    .rj-strip .rj-eyebrow { color:#72AEF4; }
+    .rj-strip .rj-h2 { color:#fff; }
+    .rj-strip .rj-blue { color:#72AEF4; }
+    .rj-strip .rj-lead { color:rgba(255,255,255,.8); }
+    .rj-strip .rj-link { color:#fff; }
+    .rj-strip-list { display:grid; gap:1.75rem; margin:3rem 0 2.5rem; }
+    @media (min-width:768px) { .rj-strip-list { grid-template-columns:repeat(2,1fr); } }
+    .rj-strip-list a { display:block; height:100%; padding:2rem; border-radius:14px; background:#154982; box-shadow:0 18px 40px -18px rgba(5,15,35,.65), 0 2px 6px rgba(5,15,35,.25); transition:transform .2s, box-shadow .2s; }
+    .rj-strip-list a:hover { transform:translateY(-2px); box-shadow:0 24px 48px -18px rgba(5,15,35,.75), 0 2px 8px rgba(5,15,35,.3); }
+    .rj-strip-list a:hover .rj-strip-name { color:#72AEF4; }
+    .rj-strip-name { display:block; font-family:"Source Serif 4",Georgia,serif; font-size:2rem; font-weight:600; color:#fff; }
+    .rj-strip-kind { display:block; color:#72AEF4; font-size:.8rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin:.3rem 0 .9rem; }
+    .rj-strip-lead { display:block; color:rgba(255,255,255,.85); font-size:1.1rem; line-height:1.7; }
+    #tools-strip { scroll-margin-top:80px; }
     .rj-levels { margin-top:3rem; }
     .rj-level { display:grid; gap:1rem 2.5rem; padding:2rem 0; border-top:1px solid #d9dee5; }
     .rj-level:last-child { border-bottom:1px solid #d9dee5; }
@@ -123,6 +138,7 @@
                 <a href="about.html" class="text-gray-600 hover:text-[#2F6BE8] transition">About</a>
                 <a href="programmes_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Programmes</a>
                 <a href="partnership_page.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Partners</a>
+                <a href="tools.html" class="text-gray-600 hover:text-[#2F6BE8] transition">Tools</a>
                 <a href="pulse.html" class="text-gray-600 hover:text-[#2F6BE8] transition">The Pulse</a>
             </div>
 
@@ -145,6 +161,7 @@
             <a href="about.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">About</a>
             <a href="programmes_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Programmes</a>
             <a href="partnership_page.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Partners</a>
+            <a href="tools.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">Tools</a>
             <a href="pulse.html" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md font-medium transition">The Pulse</a>
             <a href="/join.html" class="text-center block w-full mt-3 border border-[#2F6BE8] text-[#2F6BE8] px-3 py-3 rounded-md font-bold transition">Join</a>
             <a href="donate_page.html" class="text-center block w-full mt-3 bg-[#2F6BE8] text-white px-3 py-3 rounded-md font-bold transition">Donate</a>
@@ -236,6 +253,19 @@
         </ol>
     </div>
 </section>
+<section id="tools-strip" class="rj-strip" aria-labelledby="tools-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <p class="rj-eyebrow">Research tools</p>
+        <h2 id="tools-heading" class="rj-h2"><span class="rj-blue">Every tool your study needs,</span> already inside.</h2>
+        <p class="rj-lead">One account, no extra software to buy.</p>
+        <ul class="rj-strip-list">
+            <li><a href="/tools.html#hatua"><span class="rj-strip-name">Hatua</span><span class="rj-strip-kind">Reference library</span><span class="rj-strip-lead">One shared library for your whole team, built into every project.</span></a></li>
+            <li><a href="/tools.html#sade"><span class="rj-strip-name">SADE</span><span class="rj-strip-kind">Screening</span><span class="rj-strip-lead">Decide which studies belong in your review, as a team and without bias.</span></a></li>
+        </ul>
+        <a href="/tools.html" class="rj-link">See all tools</a>
+    </div>
+</section>
+
 
 <section class="bg-brand-cream pb-24 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
@@ -363,10 +393,11 @@
 <section id="opportunities" class="py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
         <div>
-            <p class="text-brand-green font-bold text-sm uppercase tracking-widest mb-4">Free for every member</p>
+            <p class="text-brand-green font-bold text-sm uppercase tracking-widest mb-4">Opportunity Desk · Free for every member</p>
             <h2 class="text-4xl font-bold text-brand-navy mb-6">Opportunities, already found for you</h2>
-            <p class="text-gray-600 text-lg leading-relaxed mb-8">Stop searching conference websites one by one. The Opportunities page in the portal lists open calls for abstracts, posters and presentations, with the details, the deadline and where to submit, all in one place.</p>
-            <a href="/join.html" class="inline-block px-10 py-4 bg-brand-navy text-white rounded-full font-bold hover:bg-brand-green transition shadow-lg">Explore the opportunities for free</a>
+            <p class="text-gray-600 text-lg leading-relaxed mb-8">Stop searching conference websites one by one. The Opportunity Desk in the portal lists open calls for abstracts, posters and presentations, with the details, the deadline and where to submit, all in one place.</p>
+            <div class="flex flex-wrap items-center gap-6"><a href="/join.html" class="inline-block px-10 py-4 bg-brand-navy text-white rounded-full font-bold hover:bg-brand-green transition shadow-lg">Explore the opportunities for free</a>
+            <a href="/tools.html#opportunity-desk" class="rj-link">See how it works</a></div>
         </div>
         <ul class="grid sm:grid-cols-2 gap-5">
             <li class="bg-brand-cream rounded-2xl p-6 border border-gray-100"><i class="fas fa-calendar-check text-brand-green text-2xl mb-4"></i><h3 class="text-xl font-bold text-brand-navy mb-2">Deadlines first</h3><p class="text-gray-600 text-sm leading-relaxed">See what closes soon, so you never miss a call.</p></li>
@@ -442,7 +473,8 @@
             <div>
                 <h5 class="font-bold text-sm uppercase tracking-widest text-[#2F6BE8] mb-6">Community</h5>
                 <ul class="space-y-3 text-gray-400 text-sm">
-                    <li><a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
+                    <li><a href="tools.html" class="hover:text-white transition">Tools</a>
+<a href="pulse.html" class="hover:text-white transition">The Pulse</a></li>
                     <li><a href="/join.html" class="hover:text-white transition">Become a Junction Fellow</a></li>
                     <li><a href="donate_page.html" class="hover:text-white transition">Support the Mission</a></li>
                 </ul>
